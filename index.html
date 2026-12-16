@@ -111,6 +111,7 @@
             <button id="zoom-out" title="Zoom out" class="w-6 h-6 flex items-center justify-center rounded hover:bg-[var(--content)] font-semibold">&minus;</button>
             <span id="zoom-label" class="px-1.5 font-mono text-[var(--muted-foreground)]">1.0x</span>
             <button id="zoom-reset" title="Reset view" class="px-1.5 h-6 rounded hover:bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Reset</button>
+            <button id="mapbox-key-btn" title="Use a Mapbox public token (pk.*) for Mapbox Dark/Satellite/Streets" class="px-1.5 h-6 rounded hover:bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Mapbox</button>
           </div>
           <svg id="tx-map" viewBox="0 0 800 740" class="w-full h-auto block select-none cursor-grab active:cursor-grabbing"></svg>
           <div id="map-tooltip" class="hidden absolute pointer-events-none bg-[var(--card)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs shadow-md z-20 max-w-xs"></div>
@@ -206,7 +207,9 @@
       housingHeat: false
     };
 
-    const MAPBOX_TOKEN = new URLSearchParams(location.search).get("mapbox_token") || localStorage.getItem("dc_mapbox_token") || "";
+    const _urlTok = new URLSearchParams(location.search).get("mapbox_token");
+    if (_urlTok) localStorage.setItem("dc_mapbox_token", _urlTok);
+    let MAPBOX_TOKEN = _urlTok || localStorage.getItem("dc_mapbox_token") || "";
 
     // Exact Web Mercator projection mapped to 800x740 SVG viewBox
     function mercX(lon) { return (lon + 180) / 360; }
@@ -720,6 +723,23 @@
       document.getElementById("zoom-in").onclick = () => zoomAt(0.6);
       document.getElementById("zoom-out").onclick = () => zoomAt(1 / 0.6);
       document.getElementById("zoom-reset").onclick = () => { vb = { x: 0, y: 0, w: 800, h: 740 }; renderMap(filteredHubs()); };
+      const mbBtn = document.getElementById("mapbox-key-btn");
+      if (mbBtn) {
+        if (MAPBOX_TOKEN) mbBtn.classList.add("text-[var(--primary)]");
+        mbBtn.onclick = () => {
+          const val = prompt("Enter Mapbox public token (pk.*) to enable Mapbox tiles (leave blank to use free CartoDB/Esri tiles):", MAPBOX_TOKEN);
+          if (val === null) return;
+          MAPBOX_TOKEN = val.trim();
+          if (MAPBOX_TOKEN) {
+            localStorage.setItem("dc_mapbox_token", MAPBOX_TOKEN);
+            mbBtn.classList.add("text-[var(--primary)]");
+          } else {
+            localStorage.removeItem("dc_mapbox_token");
+            mbBtn.classList.remove("text-[var(--primary)]");
+          }
+          renderMap(filteredHubs());
+        };
+      }
 
       svg.addEventListener("wheel", (e) => {
         e.preventDefault();
