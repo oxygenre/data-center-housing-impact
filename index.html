@@ -207,9 +207,7 @@
       housingHeat: false
     };
 
-    const _urlTok = new URLSearchParams(location.search).get("mapbox_token");
-    if (_urlTok) localStorage.setItem("dc_mapbox_token", _urlTok);
-    let MAPBOX_TOKEN = _urlTok || localStorage.getItem("dc_mapbox_token") || "";
+    let MAPBOX_TOKEN = "pk.eyJ1IjoibG1waWNhcmQiLCJhIjoiY214cWEwYWUzMGttaTJ4cHQxb2h2dHIxdCJ9.dUJd3Oc0SqjWCGuSsWDujg";
 
     // Exact Web Mercator projection mapped to 800x740 SVG viewBox
     function mercX(lon) { return (lon + 180) / 360; }
