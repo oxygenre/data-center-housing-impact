@@ -105,21 +105,27 @@
         </div>
         <div class="relative w-full overflow-hidden rounded border border-[var(--border)] bg-[var(--content)]">
           <div class="absolute top-2 right-2 z-10 flex items-center gap-1 bg-[var(--card)]/90 backdrop-blur border border-[var(--border)] rounded-md p-1 text-xs shadow-sm">
-            <select id="basemap-select" class="bg-transparent text-xs px-1 py-0.5 rounded border border-[var(--border)] text-[var(--foreground)]">
-              <option value="dark-v11">Mapbox Dark</option>
-              <option value="navigation-night-v1">Dark + Roads</option>
-              <option value="satellite-streets-v12">Satellite</option>
-              <option value="streets-v12">Streets</option>
-              <option value="none">Counties Only</option>
-            </select>
             <button id="zoom-in" title="Zoom in" class="w-6 h-6 flex items-center justify-center rounded hover:bg-[var(--content)] font-semibold">+</button>
             <button id="zoom-out" title="Zoom out" class="w-6 h-6 flex items-center justify-center rounded hover:bg-[var(--content)] font-semibold">&minus;</button>
             <span id="zoom-label" class="px-1.5 font-mono text-[var(--muted-foreground)]">1.0x</span>
             <button id="zoom-reset" title="Reset view" class="px-1.5 h-6 rounded hover:bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Reset</button>
-            <button id="mapbox-key-btn" title="Use a Mapbox public token (pk.*) for Mapbox Dark/Satellite/Streets" class="px-1.5 h-6 rounded hover:bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Mapbox</button>
           </div>
           <svg id="tx-map" viewBox="0 0 800 740" class="w-full h-auto block select-none cursor-grab active:cursor-grabbing"></svg>
           <div id="map-tooltip" class="hidden absolute pointer-events-none bg-[var(--card)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs shadow-md z-20 max-w-xs"></div>
+
+          <!-- Google Maps-style Map Type Switcher (bottom-right) -->
+          <div id="map-style-widget" class="absolute bottom-2 right-2 z-20 flex flex-col items-end gap-1.5 text-xs">
+            <div id="map-style-popover" class="hidden bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-lg shadow-xl p-2 grid grid-cols-3 gap-1.5 w-64"></div>
+            <div class="inline-flex items-center bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-lg p-1 shadow-md gap-1">
+              <button id="map-style-toggle" type="button" title="Choose map background (Dark, Light, Streets, Terrain, Satellite)" class="inline-flex items-center gap-1.5 px-2 py-1 rounded hover:bg-[var(--content)] font-medium text-[var(--foreground)]">
+                <span id="map-style-swatch" class="w-4 h-4 rounded border border-white/20 inline-block"></span>
+                <span id="map-style-label">Dark</span>
+                <span class="text-[var(--muted-foreground)] text-[10px]">&#9652;</span>
+              </button>
+              <button id="map-style-cycle" type="button" title="Cycle map background" class="px-1.5 py-1 rounded hover:bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-semibold" aria-label="Cycle map type">&#8635;</button>
+            </div>
+          </div>
+
           <div id="heat-legend" class="hidden absolute bottom-2 left-2 z-10 flex items-center gap-2 bg-[var(--card)]/90 backdrop-blur border border-[var(--border)] rounded-md px-2.5 py-1.5 text-[11px] shadow-sm pointer-events-none">
             <span class="font-medium text-[var(--foreground)]">Housing Stock (Town Units):</span>
             <span class="text-[var(--muted-foreground)]">&lt;500 Uncolored</span>
@@ -642,8 +648,9 @@
       }
 
       // Hub town labels drawn on top with collision avoidance + crisp halo for 100% legibility
-      const haloColor = state.basemap === "streets-v12" ? "#ffffff" : "#0b1220";
-      const labelColor = state.basemap === "streets-v12" ? "#0f172a" : "#f8fafc";
+      const isLightMap = state.basemap === "streets-v12" || state.basemap === "light-v11" || state.basemap === "outdoors-v12";
+      const haloColor = isLightMap ? "#ffffff" : "#0b1220";
+      const labelColor = isLightMap ? "#0f172a" : "#f8fafc";
       const showAllLabels = state.brands.length > 0 || list.length <= 15;
       const hubMeta = list.map(h => {
         const [x, y] = proj(h.lat, h.lon);
@@ -796,29 +803,65 @@
       renderMap(filteredHubs());
     }
 
+    const MAP_STYLES = [
+      { id: "dark-v11", name: "Dark", bg: "linear-gradient(135deg,#090d16,#1e293b)" },
+      { id: "light-v11", name: "Light", bg: "linear-gradient(135deg,#f1f5f9,#cbd5e1)" },
+      { id: "streets-v12", name: "Streets", bg: "linear-gradient(135deg,#fef3c7,#bae6fd)" },
+      { id: "outdoors-v12", name: "Terrain", bg: "linear-gradient(135deg,#bbf7d0,#d6d3d1)" },
+      { id: "satellite-streets-v12", name: "Satellite", bg: "linear-gradient(135deg,#14532d,#0f172a)" },
+      { id: "none", name: "Counties", bg: "linear-gradient(135deg,#0f172a,#334155)" }
+    ];
+
+    function renderStyleWidget() {
+      const cur = MAP_STYLES.find(s => s.id === state.basemap) || MAP_STYLES[0];
+      const sw = document.getElementById("map-style-swatch");
+      const lb = document.getElementById("map-style-label");
+      const pop = document.getElementById("map-style-popover");
+      if (sw) sw.style.background = cur.bg;
+      if (lb) lb.textContent = cur.name;
+      if (pop) {
+        pop.innerHTML = MAP_STYLES.map(s => {
+          const act = s.id === state.basemap;
+          return `
+            <button data-style="${s.id}" type="button" class="flex flex-col items-center gap-1 p-1.5 rounded border ${act ? "border-[var(--primary)] bg-[var(--primary)]/15" : "border-[var(--border)] hover:bg-[var(--content)]"}">
+              <span class="w-full h-7 rounded border border-white/15" style="background:${s.bg}"></span>
+              <span class="text-[11px] font-medium ${act ? "text-[var(--primary)]" : "text-[var(--foreground)]"}">${s.name}</span>
+            </button>
+          `;
+        }).join("");
+        pop.querySelectorAll("button[data-style]").forEach(b => {
+          b.onclick = (e) => {
+            e.stopPropagation();
+            state.basemap = b.dataset.style;
+            pop.classList.add("hidden");
+            renderStyleWidget();
+            renderMap(filteredHubs());
+          };
+        });
+      }
+    }
+
     (function initZoomPan() {
       const svg = document.getElementById("tx-map");
-      document.getElementById("basemap-select").onchange = (e) => { state.basemap = e.target.value; renderMap(filteredHubs()); };
+      renderStyleWidget();
+      document.getElementById("map-style-toggle").onclick = (e) => {
+        e.stopPropagation();
+        document.getElementById("map-style-popover").classList.toggle("hidden");
+      };
+      document.getElementById("map-style-cycle").onclick = (e) => {
+        e.stopPropagation();
+        const idx = MAP_STYLES.findIndex(s => s.id === state.basemap);
+        state.basemap = MAP_STYLES[(idx + 1) % MAP_STYLES.length].id;
+        renderStyleWidget();
+        renderMap(filteredHubs());
+      };
+      window.addEventListener("click", () => {
+        const pop = document.getElementById("map-style-popover");
+        if (pop && !pop.classList.contains("hidden")) pop.classList.add("hidden");
+      });
       document.getElementById("zoom-in").onclick = () => zoomAt(0.6);
       document.getElementById("zoom-out").onclick = () => zoomAt(1 / 0.6);
       document.getElementById("zoom-reset").onclick = () => { vb = { x: 0, y: 0, w: 800, h: 740 }; renderMap(filteredHubs()); };
-      const mbBtn = document.getElementById("mapbox-key-btn");
-      if (mbBtn) {
-        if (MAPBOX_TOKEN) mbBtn.classList.add("text-[var(--primary)]");
-        mbBtn.onclick = () => {
-          const val = prompt("Enter Mapbox public token (pk.*) to enable Mapbox tiles (leave blank to use free CartoDB/Esri tiles):", MAPBOX_TOKEN);
-          if (val === null) return;
-          MAPBOX_TOKEN = val.trim();
-          if (MAPBOX_TOKEN) {
-            localStorage.setItem("dc_mapbox_token", MAPBOX_TOKEN);
-            mbBtn.classList.add("text-[var(--primary)]");
-          } else {
-            localStorage.removeItem("dc_mapbox_token");
-            mbBtn.classList.remove("text-[var(--primary)]");
-          }
-          renderMap(filteredHubs());
-        };
-      }
 
       svg.addEventListener("wheel", (e) => {
         e.preventDefault();
