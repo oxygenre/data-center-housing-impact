@@ -101,6 +101,9 @@
       <div id="kpi-tooltip" class="hidden absolute z-30 pointer-events-none bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-lg px-3 py-2 text-xs shadow-xl max-w-xs"></div>
     </div>
 
+    <!-- State Summary Comparison Strip (visible when multiple states are active) -->
+    <div id="state-compare-strip" class="hidden flex flex-wrap items-center gap-2 bg-[var(--card)]/70 border border-[var(--border)] rounded-lg px-3 py-2 text-xs"></div>
+
     <!-- Main Grid: SVG Map + Selected Hub Detail -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
       <!-- Map Card -->
@@ -157,23 +160,26 @@
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg overflow-hidden">
       <div class="p-3 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <h2 class="text-sm font-semibold">Service-Town Housing Impact Ranking <span id="table-count" class="text-xs font-normal text-[var(--muted-foreground)]"></span></h2>
-        <input id="search-box" type="text" placeholder="Filter town, brand, or MSA..." class="px-2.5 py-1 text-xs rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] w-full sm:w-64" />
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <input id="search-box" type="text" placeholder="Filter town, brand, or MSA..." class="px-2.5 py-1 text-xs rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] flex-1 sm:w-64" />
+          <button id="export-csv" type="button" title="Download currently filtered &amp; sorted table as CSV" class="px-2.5 py-1 text-xs rounded border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-[var(--foreground)] font-medium whitespace-nowrap">Export CSV &#8681;</button>
+        </div>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">
           <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--border)] select-none">
             <tr>
-              <th data-sort="t" class="py-2 px-3 cursor-pointer hover:text-[var(--foreground)]">Hub Town</th>
-              <th data-sort="p" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)]">Pop.</th>
-              <th data-sort="m_mi" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)]">MSA (mi)</th>
-              <th data-sort="op_mw" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)]">Op. MW</th>
-              <th data-sort="active_mw" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)]">Pipeline MW &#9662;</th>
-              <th data-sort="active_const" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)]">Peak Const.</th>
-              <th data-sort="active_fte" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)]">Perm. FTEs</th>
-              <th data-sort="active_wf" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)]">WF Shock</th>
-              <th class="py-2 px-3">Anchor Brands</th>
-              <th data-sort="risk_mw" class="py-2 px-2 cursor-pointer hover:text-[var(--foreground)]">Grid / Hold Risk</th>
-              <th class="py-2 px-2">Tier</th>
+              <th data-sort="t" class="py-2 px-3 cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Hub Town <span class="sort-ind opacity-45">&#8645;</span></th>
+              <th data-sort="p" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Pop. <span class="sort-ind opacity-45">&#8645;</span></th>
+              <th data-sort="m_mi" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">MSA (mi) <span class="sort-ind opacity-45">&#8645;</span></th>
+              <th data-sort="op_mw" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Op. MW <span class="sort-ind opacity-45">&#8645;</span></th>
+              <th data-sort="active_pl_mw" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Pipeline MW <span class="sort-ind text-[var(--primary)]">&#9662;</span></th>
+              <th data-sort="active_const" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Peak Const. <span class="sort-ind opacity-45">&#8645;</span></th>
+              <th data-sort="active_fte" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Perm. FTEs <span class="sort-ind opacity-45">&#8645;</span></th>
+              <th data-sort="active_wf" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">WF Shock <span class="sort-ind opacity-45">&#8645;</span></th>
+              <th data-sort="br" class="py-2 px-3 cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Anchor Brands <span class="sort-ind opacity-45">&#8645;</span></th>
+              <th data-sort="risk_mw" class="py-2 px-2 cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Grid / Hold Risk <span class="sort-ind opacity-45">&#8645;</span></th>
+              <th data-sort="tier" class="py-2 px-2 cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Tier <span class="sort-ind opacity-45">&#8645;</span></th>
             </tr>
           </thead>
           <tbody id="hub-tbody" class="divide-y divide-[var(--border)]"></tbody>
@@ -227,7 +233,7 @@
       basemap: "dark-v11",
       housingHeat: false,
       mapLayer: "impact",
-      sortKey: "active_mw",
+      sortKey: "active_pl_mw",
       sortDir: -1
     };
 
@@ -361,10 +367,16 @@
         base.active_wf = adj_wf;
         base.active_tier = computeTier(h, adj_mw, adj_wf);
       }
+      base.active_pl_mw = Math.max(0, base.active_mw - (m === "2029+" ? 0 : h.op_mw));
+      base.est_units = Math.round(base.active_fte + base.active_const * 0.35);
+      const est_hu = Math.max(500, Math.round(h.p / 2.55));
+      base.unit_deficit_pct = round1((base.est_units / est_hu) * 100);
       return base;
     }
 
     function round1(v) { return Math.round(v * 10) / 10; }
+
+    const TIER_RANK = { "Critical": 4, "High": 3, "Moderate": 2, "Metro-Absorbed": 1 };
 
     function filteredHubs() {
       const q = state.search.trim().toLowerCase();
@@ -381,9 +393,17 @@
         }
         return true;
       }).sort((a, b) => {
-        const k = state.sortKey || "active_mw";
+        const k = state.sortKey || "active_pl_mw";
         const d = state.sortDir || -1;
         if (k === "t") return d * a.t.localeCompare(b.t);
+        if (k === "br") {
+          const ba = a.br.length ? a.br.join(", ") : "zzz";
+          const bb = b.br.length ? b.br.join(", ") : "zzz";
+          return d * ba.localeCompare(bb) || (b.active_mw - a.active_mw);
+        }
+        if (k === "tier") {
+          return d * ((TIER_RANK[a.active_tier] || 0) - (TIER_RANK[b.active_tier] || 0)) || (b.active_wf - a.active_wf);
+        }
         return d * ((a[k] ?? 0) - (b[k] ?? 0)) || (b.active_mw - a.active_mw);
       });
     }
@@ -574,6 +594,39 @@
         fitViewToHubs(filteredHubs());
         render();
       };
+
+      const stStrip = document.getElementById("state-compare-strip");
+      if (stStrip) {
+        const bySt = {};
+        list.forEach(h => {
+          if (!bySt[h.st]) bySt[h.st] = { st: h.st, mw: 0, fte: 0, crit: 0, hubs: 0 };
+          bySt[h.st].mw += h.active_mw;
+          bySt[h.st].fte += h.active_fte;
+          bySt[h.st].hubs += 1;
+          if (h.active_tier === "Critical") bySt[h.st].crit += 1;
+        });
+        const stArr = Object.values(bySt).sort((a, b) => b.mw - a.mw);
+        if (stArr.length > 1) {
+          stStrip.classList.remove("hidden");
+          stStrip.innerHTML = `<span class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mr-1">Top States:</span>` +
+            stArr.slice(0, 7).map(s => `
+              <button type="button" data-st-pill="${s.st}" title="Click to focus on ${STATE_NAMES[s.st] || s.st}" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors">
+                <span class="font-semibold text-[var(--foreground)]">${s.st}</span>
+                <span class="text-[var(--muted-foreground)]">${(s.mw/1000).toFixed(1)} GW</span>
+                ${s.crit > 0 ? `<span class="text-[10px] px-1 rounded bg-red-500/20 text-red-400 font-medium">${s.crit} Crit</span>` : ""}
+              </button>
+            `).join("");
+          stStrip.querySelectorAll("[data-st-pill]").forEach(btn => {
+            btn.onclick = () => {
+              state.states = [btn.dataset.stPill];
+              fitViewToHubs(filteredHubs());
+              render();
+            };
+          });
+        } else {
+          stStrip.classList.add("hidden");
+        }
+      }
     }
 
     function renderMap(list) {
@@ -1155,6 +1208,10 @@
               <span class="text-[var(--muted-foreground)]">Worker Housing Budget (≤30% pay):</span>
               <span class="font-semibold">$${(h.aff || 1625).toLocaleString()}/mo</span>
             </div>
+            <div class="flex justify-between" title="Estimated local housing demand (100% perm FTEs + 35% peak construction) vs. estimated existing town housing stock">
+              <span class="text-[var(--muted-foreground)]">Est. Housing Units Needed:</span>
+              <span class="font-semibold ${(h.unit_deficit_pct||0) >= 15 ? "text-red-400" : (h.unit_deficit_pct||0) >= 5 ? "text-amber-300" : "text-emerald-400"}">~${(h.est_units||0).toLocaleString()} units (+${h.unit_deficit_pct||0}% stock)</span>
+            </div>
             <div class="text-[var(--muted-foreground)] pt-1">
               <span class="font-medium text-[var(--foreground)]">Anchor / Operator:</span> ${brandDisplay}
             </div>
@@ -1202,14 +1259,39 @@
       if (tc) tc.textContent = `(${list.length.toLocaleString()} hubs)`;
       document.querySelectorAll("th[data-sort]").forEach(th => {
         const k = th.dataset.sort;
-        const base = th.textContent.replace(/ [▴▾]$/, "");
-        th.textContent = k === state.sortKey ? `${base} ${state.sortDir === -1 ? "▾" : "▴"}` : base;
+        const ind = th.querySelector(".sort-ind");
+        if (ind) {
+          if (k === state.sortKey) {
+            ind.innerHTML = state.sortDir === -1 ? "&#9662;" : "&#9652;";
+            ind.className = "sort-ind text-[var(--primary)]";
+          } else {
+            ind.innerHTML = "&#8645;";
+            ind.className = "sort-ind opacity-45";
+          }
+        }
         th.onclick = () => {
           if (state.sortKey === k) state.sortDir *= -1;
-          else { state.sortKey = k; state.sortDir = k === "t" ? 1 : -1; }
+          else { state.sortKey = k; state.sortDir = (k === "t" || k === "br") ? 1 : -1; }
           render();
         };
       });
+      const expBtn = document.getElementById("export-csv");
+      if (expBtn) {
+        expBtn.onclick = () => {
+          const cols = ["Town","State","Population","MSA","MSA_Miles","Op_MW","Pipeline_MW","Peak_Const","Perm_FTEs","WF_Shock_Pct","Est_Housing_Units","Stock_Deficit_Pct","Avg_Pay","Housing_Budget_Mo","Anchor_Brands","Grid_Hold_Risk","Risk_MW","Risk_FTEs","Tier"];
+          const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+          const rows = [cols.join(",")].concat(list.map(h => [
+            h.t, h.st, h.p, h.msa, h.m_mi, h.op_mw, h.active_pl_mw, h.active_const, h.active_fte, h.active_wf,
+            h.est_units, h.unit_deficit_pct, h.pay, h.aff, h.br.join("; ") || h.devs.join("; "),
+            h.risk_status, h.risk_mw, h.risk_fte, h.active_tier
+          ].map(esc).join(",")));
+          const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "data_center_housing_impact.csv";
+          a.click();
+        };
+      }
       const tbody = document.getElementById("hub-tbody");
       tbody.innerHTML = list.map(h => {
         const isSel = hubKey(h) === state.selectedTown;
