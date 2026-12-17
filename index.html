@@ -381,12 +381,23 @@
         lbl.textContent = `Brands: ${short}`;
         btn.className = "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[var(--primary)] bg-[var(--primary)]/15 font-semibold text-[var(--foreground)]";
       }
+      const bCounts = {};
+      HUBS.map(hubAtHorizon).forEach(h => {
+        if (state.states.length > 0 && !state.states.includes(h.st)) return;
+        if (state.mode === "live" && h.op_c === 0) return;
+        if (state.mode !== "full" && h.active_mw === 0 && h.active_const === 0 && h.active_fte === 0) return;
+        (h.br || []).forEach(b => { bCounts[b] = (bCounts[b] || 0) + 1; });
+      });
       opts.innerHTML = BRAND_FILTERS.filter(b => b !== "All").map(b => {
         const chk = state.brands.includes(b) ? "checked" : "";
+        const cnt = bCounts[b] || 0;
         return `
-          <label class="flex items-center gap-2 px-2 py-1 rounded hover:bg-[var(--content)] cursor-pointer text-xs">
-            <input type="checkbox" value="${b}" ${chk} class="accent-[var(--primary)] rounded cursor-pointer" />
-            <span class="truncate">${b}</span>
+          <label class="flex items-center justify-between gap-2 px-2 py-1 rounded hover:bg-[var(--content)] cursor-pointer text-xs ${cnt === 0 ? "opacity-50" : ""}">
+            <span class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" value="${b}" ${chk} class="accent-[var(--primary)] rounded cursor-pointer shrink-0" />
+              <span class="truncate">${b}</span>
+            </span>
+            <span class="text-[11px] text-[var(--muted-foreground)] tabular-nums shrink-0">(${cnt})</span>
           </label>
         `;
       }).join("");
