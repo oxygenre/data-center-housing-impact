@@ -90,13 +90,18 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
       <!-- Map Card -->
       <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex flex-col">
-        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] mb-2">
-          <span>Click any hub circle to inspect projects &amp; housing shock</span>
-          <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] mb-2">
+          <span>Click a hub circle to inspect &bull; Double-click map to zoom in</span>
+          <div class="flex flex-wrap items-center gap-3">
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--error)] inline-block"></span> Critical</span>
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--warning)] inline-block"></span> High</span>
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--chart-1)] inline-block"></span> Moderate</span>
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--muted-foreground)] inline-block opacity-50"></span> Metro</span>
+            <span class="text-[var(--border)]">|</span>
+            <span class="inline-flex items-center gap-1.5 text-[var(--foreground)]">
+              <svg width="12" height="12" viewBox="0 0 12 12" class="inline-block"><polygon points="6,1 11,3.5 6,6 1,3.5" fill="#fff"/><polygon points="1,3.5 6,6 6,11 1,8.5" fill="#cbd5e1"/><polygon points="6,6 11,3.5 11,8.5 6,11" fill="#94a3b8"/></svg>
+              <span>3D Sites: White=Live, Amber=Building, Outline=Planned</span>
+            </span>
           </div>
         </div>
         <div class="relative w-full overflow-hidden rounded border border-[var(--border)] bg-[var(--content)]">
@@ -589,7 +594,7 @@
         html += `<circle data-town="${h.t}" cx="${x}" cy="${y}" r="${r.toFixed(2)}" fill="${tierColor(h.active_tier)}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${sw.toFixed(2)}" class="cursor-pointer" />`;
       });
 
-      // Individual data center project dots when a hub is selected (shows actual spatial spread around the service town)
+      // Individual 3D isometric data center building icons when a hub is selected
       const selHub = list.find(x => x.t === state.selectedTown);
       if (selHub && selHub.pr && selHub.pr.length > 0) {
         const [hx, hy] = proj(selHub.lat, selHub.lon);
@@ -599,12 +604,22 @@
         });
         if (pts.length > 0) {
           const maxDist = Math.max(...pts.map(pt => Math.hypot(pt.px - hx, pt.py - hy)), 18 * mScale);
-          html += `<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${(maxDist + 10*mScale).toFixed(1)}" fill="none" stroke="#38bdf8" stroke-width="${(1.1*mScale).toFixed(2)}" stroke-dasharray="${5*mScale} ${4*mScale}" opacity="0.45" pointer-events="none" />`;
+          html += `<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${(maxDist + 10*mScale).toFixed(1)}" fill="none" stroke="#94a3b8" stroke-width="${(1.0*mScale).toFixed(2)}" stroke-dasharray="${5*mScale} ${4*mScale}" opacity="0.4" pointer-events="none" />`;
           pts.forEach(({ p, px, py }, idx) => {
-            html += `<line x1="${hx.toFixed(1)}" y1="${hy.toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#94a3b8" stroke-width="${(0.9*mScale).toFixed(2)}" stroke-dasharray="${2.5*mScale} ${2.5*mScale}" opacity="0.55" pointer-events="none" />`;
-            const pCol = p[2] === "Operational" ? "#22c55e" : p[2] === "Under Construction" ? "#f59e0b" : "#38bdf8";
-            const prR = Math.max(3.8, Math.min(8.5, 3.8 + Math.sqrt(p[3] || 0) * 0.08)) * mScale;
-            html += `<circle data-proj-idx="${idx}" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${prR.toFixed(2)}" fill="${pCol}" stroke="#0b1220" stroke-width="${(1.3*mScale).toFixed(2)}" class="cursor-pointer" />`;
+            html += `<line x1="${hx.toFixed(1)}" y1="${hy.toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#94a3b8" stroke-width="${(0.85*mScale).toFixed(2)}" stroke-dasharray="${2.5*mScale} ${2.5*mScale}" opacity="0.5" pointer-events="none" />`;
+            const s = Math.max(4.5, Math.min(8.5, 4.5 + Math.sqrt(p[3] || 0) * 0.07)) * mScale;
+            const w = s * 0.95, hMid = s * 0.48, hTop = s * 0.96, hBase = s * 0.72, hSide = s * 0.24;
+            const stg = p[2];
+            const topCol = stg === "Operational" ? "#ffffff" : stg === "Under Construction" ? "#fde68a" : "#0f172a";
+            const leftCol = stg === "Operational" ? "#cbd5e1" : stg === "Under Construction" ? "#f59e0b" : "#1e293b";
+            const rightCol = stg === "Operational" ? "#64748b" : stg === "Under Construction" ? "#b45309" : "#0f172a";
+            const edgeCol = stg === "Planned" ? "#38bdf8" : "#090d16";
+            const sw = (stg === "Planned" ? 1.15 : 0.9) * mScale;
+            html += `<g data-proj-idx="${idx}" class="cursor-pointer">
+              <polygon points="${px.toFixed(1)},${(py-hTop).toFixed(1)} ${(px+w).toFixed(1)},${(py-hMid).toFixed(1)} ${px.toFixed(1)},${py.toFixed(1)} ${(px-w).toFixed(1)},${(py-hMid).toFixed(1)}" fill="${topCol}" stroke="${edgeCol}" stroke-width="${sw.toFixed(2)}" stroke-linejoin="round" />
+              <polygon points="${(px-w).toFixed(1)},${(py-hMid).toFixed(1)} ${px.toFixed(1)},${py.toFixed(1)} ${px.toFixed(1)},${(py+hBase).toFixed(1)} ${(px-w).toFixed(1)},${(py+hSide).toFixed(1)}" fill="${leftCol}" stroke="${edgeCol}" stroke-width="${sw.toFixed(2)}" stroke-linejoin="round" />
+              <polygon points="${px.toFixed(1)},${py.toFixed(1)} ${(px+w).toFixed(1)},${(py-hMid).toFixed(1)} ${(px+w).toFixed(1)},${(py+hSide).toFixed(1)} ${px.toFixed(1)},${(py+hBase).toFixed(1)}" fill="${rightCol}" stroke="${edgeCol}" stroke-width="${sw.toFixed(2)}" stroke-linejoin="round" />
+            </g>`;
           });
         }
       }
@@ -712,7 +727,7 @@
         el.onmouseleave = () => tip.classList.add("hidden");
       });
 
-      svg.querySelectorAll("circle[data-proj-idx]").forEach(el => {
+      svg.querySelectorAll("[data-proj-idx]").forEach(el => {
         el.onmousemove = (e) => {
           if (isPanning || !selHub) return;
           const p = selHub.pr[Number(el.dataset.projIdx)];
@@ -903,6 +918,17 @@
       const tbody = document.getElementById("hub-tbody");
       tbody.innerHTML = list.map(h => {
         const isSel = h.t === state.selectedTown;
+        const tVal = h.active_tier ?? h.tier;
+        const wfVal = h.active_wf ?? h.wf;
+        const tierBadge = tVal === "Critical" ? "bg-red-500/20 text-red-400 border border-red-500/40"
+                        : tVal === "High" ? "bg-orange-500/20 text-orange-400 border border-orange-500/40"
+                        : tVal === "Moderate" ? "bg-yellow-500/20 text-yellow-300 border border-yellow-500/40"
+                        : "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40";
+        const wfColor = tVal === "Metro-Absorbed" && wfVal < 5 ? "text-emerald-400"
+                      : wfVal >= 25 ? "text-red-400 font-bold"
+                      : wfVal >= 5 ? "text-orange-400 font-semibold"
+                      : wfVal >= 1 ? "text-yellow-300 font-medium"
+                      : "text-emerald-400";
         return `
           <tr data-town="${h.t}" class="cursor-pointer hover:bg-[var(--content)] ${isSel ? "bg-[var(--content)]" : ""}">
             <td class="py-2 px-3 font-medium">${h.t}, ${h.st || "TX"}</td>
@@ -912,9 +938,9 @@
             <td class="py-2 px-2 text-right tabular-nums">${Math.max(0, (h.active_mw ?? h.tot_mw) - (state.mode === "2029+" ? 0 : h.op_mw)).toLocaleString()}</td>
             <td class="py-2 px-2 text-right tabular-nums">${(h.active_const ?? h.pk_c).toLocaleString()}</td>
             <td class="py-2 px-2 text-right tabular-nums">${(h.active_fte ?? h.f_fte).toLocaleString()}</td>
-            <td class="py-2 px-2 text-right font-semibold tabular-nums">${h.active_wf ?? h.wf}%</td>
+            <td class="py-2 px-2 text-right tabular-nums ${wfColor}">${wfVal}%</td>
             <td class="py-2 px-3 text-[var(--muted-foreground)]">${h.br.slice(0,3).join(", ") || "—"}</td>
-            <td class="py-2 px-2 font-medium">${h.active_tier ?? h.tier}</td>
+            <td class="py-2 px-2"><span class="inline-block px-2 py-0.5 rounded text-[11px] font-medium whitespace-nowrap ${tierBadge}">${tVal}</span></td>
           </tr>
         `;
       }).join("");
