@@ -167,19 +167,20 @@
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">
+          <caption class="sr-only">Service-Town Housing Impact Ranking</caption>
           <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--border)] select-none">
             <tr>
-              <th data-sort="t" class="py-2 px-3 cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Hub Town <span class="sort-ind opacity-45">&#8645;</span></th>
-              <th data-sort="p" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Pop. <span class="sort-ind opacity-45">&#8645;</span></th>
-              <th data-sort="m_mi" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">MSA (mi) <span class="sort-ind opacity-45">&#8645;</span></th>
-              <th data-sort="op_mw" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Op. MW <span class="sort-ind opacity-45">&#8645;</span></th>
-              <th data-sort="active_pl_mw" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Pipeline MW <span class="sort-ind text-[var(--primary)]">&#9662;</span></th>
-              <th data-sort="active_const" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Peak Const. <span class="sort-ind opacity-45">&#8645;</span></th>
-              <th data-sort="active_fte" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Perm. FTEs <span class="sort-ind opacity-45">&#8645;</span></th>
-              <th data-sort="active_wf" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">WF Shock <span class="sort-ind opacity-45">&#8645;</span></th>
-              <th data-sort="br" class="py-2 px-3 cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Anchor Brands <span class="sort-ind opacity-45">&#8645;</span></th>
-              <th data-sort="risk_mw" class="py-2 px-2 cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Grid / Hold Risk <span class="sort-ind opacity-45">&#8645;</span></th>
-              <th data-sort="tier" class="py-2 px-2 cursor-pointer hover:text-[var(--foreground)] whitespace-nowrap">Tier <span class="sort-ind opacity-45">&#8645;</span></th>
+              <th scope="col" data-sort="t" class="p-0 whitespace-nowrap"><button type="button" aria-description="Sortable" class="w-full py-2 px-3 inline-flex items-center justify-start text-left gap-1 hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">Hub Town <span class="sort-ind opacity-45" aria-hidden="true">&#8645;</span></button></th>
+              <th scope="col" data-sort="p" class="p-0 whitespace-nowrap"><button type="button" aria-description="Sortable" class="w-full py-2 px-2 inline-flex items-center justify-end text-right gap-1 hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">Pop. <span class="sort-ind opacity-45" aria-hidden="true">&#8645;</span></button></th>
+              <th scope="col" data-sort="m_mi" class="p-0 whitespace-nowrap"><button type="button" aria-description="Sortable" class="w-full py-2 px-2 inline-flex items-center justify-end text-right gap-1 hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">MSA (mi) <span class="sort-ind opacity-45" aria-hidden="true">&#8645;</span></button></th>
+              <th scope="col" data-sort="op_mw" class="p-0 whitespace-nowrap"><button type="button" aria-description="Sortable" class="w-full py-2 px-2 inline-flex items-center justify-end text-right gap-1 hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">Op. MW <span class="sort-ind opacity-45" aria-hidden="true">&#8645;</span></button></th>
+              <th scope="col" data-sort="active_pl_mw" aria-sort="descending" class="p-0 whitespace-nowrap"><button type="button" aria-description="Sortable" class="w-full py-2 px-2 inline-flex items-center justify-end text-right gap-1 hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">Pipeline MW <span class="sort-ind text-[var(--primary)]" aria-hidden="true">&#9662;</span></button></th>
+              <th scope="col" data-sort="active_const" class="p-0 whitespace-nowrap"><button type="button" aria-description="Sortable" class="w-full py-2 px-2 inline-flex items-center justify-end text-right gap-1 hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">Peak Const. <span class="sort-ind opacity-45" aria-hidden="true">&#8645;</span></button></th>
+              <th scope="col" data-sort="active_fte" class="p-0 whitespace-nowrap"><button type="button" aria-description="Sortable" class="w-full py-2 px-2 inline-flex items-center justify-end text-right gap-1 hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">Perm. FTEs <span class="sort-ind opacity-45" aria-hidden="true">&#8645;</span></button></th>
+              <th scope="col" data-sort="active_wf" class="p-0 whitespace-nowrap"><button type="button" aria-description="Sortable" class="w-full py-2 px-2 inline-flex items-center justify-end text-right gap-1 hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">WF Shock <span class="sort-ind opacity-45" aria-hidden="true">&#8645;</span></button></th>
+              <th scope="col" data-sort="br" class="p-0 whitespace-nowrap"><button type="button" aria-description="Sortable" class="w-full py-2 px-3 inline-flex items-center justify-start text-left gap-1 hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">Anchor Brands <span class="sort-ind opacity-45" aria-hidden="true">&#8645;</span></button></th>
+              <th scope="col" data-sort="risk_mw" class="p-0 whitespace-nowrap"><button type="button" aria-description="Sortable" class="w-full py-2 px-2 inline-flex items-center justify-start text-left gap-1 hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">Grid / Hold Risk <span class="sort-ind opacity-45" aria-hidden="true">&#8645;</span></button></th>
+              <th scope="col" data-sort="tier" class="p-0 whitespace-nowrap"><button type="button" aria-description="Sortable" class="w-full py-2 px-2 inline-flex items-center justify-start text-left gap-1 hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">Tier <span class="sort-ind opacity-45" aria-hidden="true">&#8645;</span></button></th>
             </tr>
           </thead>
           <tbody id="hub-tbody" class="divide-y divide-[var(--border)]"></tbody>
@@ -528,14 +529,14 @@
             <span>${waveTitle} &#9432;</span>
           </div>
           <div class="text-lg font-semibold mt-0.5 tabular-nums">${Math.round(totMW).toLocaleString()} MW</div>
-          <div class="text-xs ${totRiskMW > 0 ? "text-amber-400" : "text-[var(--muted-foreground)]"} mt-0.5">${(totMW/1000).toFixed(1)} GW active &bull; ${(totRiskMW/1000).toFixed(1)} GW ${state.excludeRisk ? "excluded" : "at grid/hold risk"}</div>
+          <div class="text-xs ${totRiskMW > 0 ? "text-orange-300" : "text-[var(--muted-foreground)]"} mt-0.5">${(totMW/1000).toFixed(1)} GW active &bull; ${(totRiskMW/1000).toFixed(1)} GW ${state.excludeRisk ? "excluded" : "at grid/hold risk"}</div>
         </div>
         <div data-kpi="2" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 cursor-help hover:border-[var(--primary)]/60 transition-colors">
           <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
             <span>Est. Permanent FTEs &#9432;</span>
           </div>
           <div class="text-lg font-semibold mt-0.5 tabular-nums">${totFTE.toLocaleString()}</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">~$${avgAff.toLocaleString()}/mo budget &bull; <span class="${totRiskFTE > 0 ? "text-amber-400" : ""}">${totRiskFTE.toLocaleString()} FTEs ${state.excludeRisk ? "excluded" : "at risk"}</span></div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">~$${avgAff.toLocaleString()}/mo budget &bull; <span class="${totRiskFTE > 0 ? "text-orange-300" : ""}">${totRiskFTE.toLocaleString()} FTEs ${state.excludeRisk ? "excluded" : "at risk"}</span></div>
         </div>
         <div data-kpi="3" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 cursor-help hover:border-[var(--primary)]/60 transition-colors">
           <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
@@ -550,7 +551,7 @@
          <div class="space-y-0.5">
            <div class="flex justify-between gap-4"><span class="text-red-400">Critical (≥25% shock):</span><span class="font-mono">${critCount}</span></div>
            <div class="flex justify-between gap-4"><span class="text-orange-400">High (5–25% shock):</span><span class="font-mono">${highCount}</span></div>
-           <div class="flex justify-between gap-4"><span class="text-yellow-300">Moderate (1–5% shock):</span><span class="font-mono">${modCount}</span></div>
+           <div class="flex justify-between gap-4"><span class="text-blue-400">Moderate (1–5% shock):</span><span class="font-mono">${modCount}</span></div>
            <div class="flex justify-between gap-4"><span class="text-emerald-400">Metro-Absorbed (&le;35m MSA):</span><span class="font-mono">${metCount}</span></div>
          </div>
          <div class="text-[10px] text-[var(--primary)] mt-1.5">Click tile to toggle Critical-only filter</div>`,
@@ -558,14 +559,14 @@
          <div class="space-y-0.5">
            <div class="flex justify-between gap-4"><span class="text-emerald-400">Operational (Live):</span><span class="font-mono">${Math.round(opMW).toLocaleString()} MW</span></div>
            <div class="flex justify-between gap-4"><span class="text-sky-300">Active Pipeline:</span><span class="font-mono">${Math.round(Math.max(0, totMW - opMW)).toLocaleString()} MW</span></div>
-           <div class="flex justify-between gap-4"><span class="text-amber-300">Queue Risk (Planned):</span><span class="font-mono">${Math.round(queueMW).toLocaleString()} MW</span></div>
+           <div class="flex justify-between gap-4"><span class="text-orange-300">Queue Risk (Planned):</span><span class="font-mono">${Math.round(queueMW).toLocaleString()} MW</span></div>
            <div class="flex justify-between gap-4"><span class="text-red-400">On Hold / Paused:</span><span class="font-mono">${Math.round(holdMW).toLocaleString()} MW</span></div>
          </div>`,
         `<div class="font-semibold mb-1">Workforce &amp; Affordability</div>
          <div class="space-y-0.5">
            <div class="flex justify-between gap-4"><span class="text-emerald-400">Live Operations FTEs:</span><span class="font-mono">${exFTE.toLocaleString()}</span></div>
            <div class="flex justify-between gap-4"><span class="text-sky-300">Incoming Pipeline FTEs:</span><span class="font-mono">${Math.max(0, totFTE - exFTE).toLocaleString()}</span></div>
-           <div class="flex justify-between gap-4"><span class="text-amber-300">FTEs at Grid/Hold Risk:</span><span class="font-mono">${totRiskFTE.toLocaleString()}</span></div>
+           <div class="flex justify-between gap-4"><span class="text-orange-300">FTEs at Grid/Hold Risk:</span><span class="font-mono">${totRiskFTE.toLocaleString()}</span></div>
            <div class="flex justify-between gap-4"><span class="text-[var(--muted-foreground)]">Avg Pay / 30% Rent Cap:</span><span class="font-mono">$${avgPay.toLocaleString()} / $${avgAff.toLocaleString()}</span></div>
          </div>`,
         `<div class="font-semibold mb-1">Construction Surge (~2.0 / MW)</div>
@@ -795,7 +796,7 @@
         list.forEach(h => {
           const [hx, hy] = proj(h.lat, h.lon);
           const isSel = hubKey(h) === state.selectedTown;
-          html += `<circle data-town="${hubKey(h)}" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${(isSel ? 4.2 : 2.6) * mScale}" fill="${isSel ? "#fbbf24" : "#cbd5e1"}" opacity="${isSel ? "0.95" : "0.65"}" class="cursor-pointer" />`;
+          html += `<circle data-town="${hubKey(h)}" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${(isSel ? 4.2 : 2.6) * mScale}" fill="${isSel ? "#38bdf8" : "#cbd5e1"}" opacity="${isSel ? "0.95" : "0.65"}" class="cursor-pointer" />`;
         });
         list.forEach(h => {
           const [hx, hy] = proj(h.lat, h.lon);
@@ -873,7 +874,7 @@
 
       // Major Metro Landmarks (Editorial Serif + Warm Gold-Ivory + Diamond Marker, always distinct from DC towns)
       const PRIMARY_METROS = new Set(["DFW","Houston","Austin","San Antonio","El Paso","OKC","Tulsa","Albuquerque","New Orleans","Baton Rouge","Phoenix","Tucson","Columbus","Cleveland","Cincinnati","Washington","Richmond","Virginia Beach","Atlanta","Savannah","New York","Philadelphia","Boston","Pittsburgh","Baltimore","Miami","Tampa","Orlando","Jacksonville","Charlotte","Raleigh","Nashville","Memphis","Louisville","Birmingham","Chicago","Indianapolis","Des Moines","Milwaukee","Detroit","Minneapolis","Kansas City","St. Louis","Omaha","Sioux Falls","Fargo","San Jose","San Francisco","Los Angeles","Sacramento","Portland","Seattle","Las Vegas","Reno","Salt Lake City","Denver","Cheyenne","Boise City","Billings"]);
-      const metroColor = isLightMap ? "#1e293b" : "#fde68a";
+      const metroColor = isLightMap ? "#1e293b" : "#cbd5e1";
       const metroStroke = isLightMap ? "#ffffff" : "#090d16";
       const placedMetroNames = new Set();
       const metroFont = (zoom < 2.2 ? 9.8 : 10.6) * mScale;
@@ -959,9 +960,9 @@
           const deliv = hubDelivery(h);
           const wfCol = tierVal === "Critical" || wfVal >= 25 ? "text-red-400"
                       : tierVal === "High" || wfVal >= 5 ? "text-orange-400"
-                      : tierVal === "Moderate" || wfVal >= 1 ? "text-yellow-300" : "text-emerald-400";
+                      : tierVal === "Moderate" || wfVal >= 1 ? "text-blue-400" : "text-emerald-400";
           const rkTxt = h.risk_status === "On Hold" ? `<span class="text-red-400 font-medium">On Hold (${h.risk_mw.toLocaleString()} MW)</span>`
-                      : h.risk_status === "Queue Risk" ? `<span class="text-amber-300 font-medium">Queue Risk (${h.risk_mw.toLocaleString()} MW)</span>`
+                      : h.risk_status === "Queue Risk" ? `<span class="text-orange-300 font-medium">Queue Risk (${h.risk_mw.toLocaleString()} MW)</span>`
                       : `<span class="text-emerald-400">Cleared</span>`;
           tip.innerHTML = `
             <div class="flex items-center justify-between gap-2">
@@ -1154,7 +1155,7 @@
       const wfVal = h.active_wf ?? h.wf;
       const shockCls = tierVal === "Critical" || wfVal >= 25 ? "text-red-400"
                      : tierVal === "High" || wfVal >= 5 ? "text-orange-400"
-                     : tierVal === "Moderate" || wfVal >= 1 ? "text-yellow-300"
+                     : tierVal === "Moderate" || wfVal >= 1 ? "text-blue-400"
                      : "text-emerald-400";
       const delivStr = hubDelivery(h);
       const delivHtml = delivStr.includes("Live")
@@ -1210,7 +1211,7 @@
             </div>
             <div class="flex justify-between" title="Estimated local housing demand (100% perm FTEs + 35% peak construction) vs. estimated existing town housing stock">
               <span class="text-[var(--muted-foreground)]">Est. Housing Units Needed:</span>
-              <span class="font-semibold ${(h.unit_deficit_pct||0) >= 15 ? "text-red-400" : (h.unit_deficit_pct||0) >= 5 ? "text-amber-300" : "text-emerald-400"}">~${(h.est_units||0).toLocaleString()} units (+${h.unit_deficit_pct||0}% stock)</span>
+              <span class="font-semibold ${(h.unit_deficit_pct||0) >= 15 ? "text-red-400" : (h.unit_deficit_pct||0) >= 5 ? "text-orange-300" : "text-emerald-400"}">~${(h.est_units||0).toLocaleString()} units (+${h.unit_deficit_pct||0}% stock)</span>
             </div>
             <div class="text-[var(--muted-foreground)] pt-1">
               <span class="font-medium text-[var(--foreground)]">Anchor / Operator:</span> ${brandDisplay}
@@ -1226,7 +1227,7 @@
               ${(state.showAllProjs ? h.pr : h.pr.slice(0, 6)).map(p => {
                 const rk = projRisk(p, h.st);
                 const rkTag = rk === "On Hold" ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px]">On Hold</span>`
-                            : rk === "Queue Risk" ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 text-[10px]">Queue Risk</span>` : "";
+                            : rk === "Queue Risk" ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300 text-[10px]">Queue Risk</span>` : "";
                 const del = projDelivery(p);
                 const isLive = p[2] === "Operational";
                 const isUC = p[2] === "Under Construction";
@@ -1260,16 +1261,15 @@
       document.querySelectorAll("th[data-sort]").forEach(th => {
         const k = th.dataset.sort;
         const ind = th.querySelector(".sort-ind");
-        if (ind) {
-          if (k === state.sortKey) {
-            ind.innerHTML = state.sortDir === -1 ? "&#9662;" : "&#9652;";
-            ind.className = "sort-ind text-[var(--primary)]";
-          } else {
-            ind.innerHTML = "&#8645;";
-            ind.className = "sort-ind opacity-45";
-          }
+        if (k === state.sortKey) {
+          th.setAttribute("aria-sort", state.sortDir === -1 ? "descending" : "ascending");
+          if (ind) { ind.innerHTML = state.sortDir === -1 ? "&#9662;" : "&#9652;"; ind.className = "sort-ind text-[var(--primary)]"; }
+        } else {
+          th.removeAttribute("aria-sort");
+          if (ind) { ind.innerHTML = "&#8645;"; ind.className = "sort-ind opacity-45"; }
         }
-        th.onclick = () => {
+        const btn = th.querySelector("button");
+        if (btn) btn.onclick = () => {
           if (state.sortKey === k) state.sortDir *= -1;
           else { state.sortKey = k; state.sortDir = (k === "t" || k === "br") ? 1 : -1; }
           render();
@@ -1299,17 +1299,17 @@
         const wfVal = h.active_wf ?? h.wf;
         const tierBadge = tVal === "Critical" ? "bg-red-500/20 text-red-400 border border-red-500/40"
                         : tVal === "High" ? "bg-orange-500/20 text-orange-400 border border-orange-500/40"
-                        : tVal === "Moderate" ? "bg-yellow-500/20 text-yellow-300 border border-yellow-500/40"
+                        : tVal === "Moderate" ? "bg-blue-500/20 text-blue-300 border border-blue-500/40"
                         : "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40";
         const wfColor = tVal === "Metro-Absorbed" && wfVal < 5 ? "text-emerald-400"
                       : wfVal >= 25 ? "text-red-400 font-bold"
                       : wfVal >= 5 ? "text-orange-400 font-semibold"
-                      : wfVal >= 1 ? "text-yellow-300 font-medium"
+                      : wfVal >= 1 ? "text-blue-400 font-medium"
                       : "text-emerald-400";
         const rkBadge = h.risk_status === "On Hold"
           ? `<span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-medium whitespace-nowrap bg-red-500/20 text-red-400 border border-red-500/40">Hold &bull; ${h.risk_mw.toLocaleString()} MW / ${h.risk_fte.toLocaleString()} FTE</span>`
           : h.risk_status === "Queue Risk"
-          ? `<span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-medium whitespace-nowrap bg-amber-500/15 text-amber-300 border border-amber-500/35">Queue &bull; ${h.risk_mw.toLocaleString()} MW / ${h.risk_fte.toLocaleString()} FTE</span>`
+          ? `<span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-medium whitespace-nowrap bg-orange-500/15 text-orange-300 border border-orange-500/35">Queue &bull; ${h.risk_mw.toLocaleString()} MW / ${h.risk_fte.toLocaleString()} FTE</span>`
           : `<span class="inline-block px-1.5 py-0.5 rounded text-[11px] whitespace-nowrap bg-emerald-500/10 text-emerald-400/90 border border-emerald-500/25">Cleared</span>`;
         return `
           <tr data-town="${hubKey(h)}" class="cursor-pointer hover:bg-[var(--content)] ${isSel ? "bg-[var(--content)]" : ""}">
@@ -1452,7 +1452,7 @@
       state.housingHeat = !state.housingHeat;
       e.target.textContent = `Housing Heat: ${state.housingHeat ? "ON" : "OFF"}`;
       e.target.className = state.housingHeat
-        ? "px-2.5 py-1.5 rounded-md border border-amber-500 bg-amber-500 text-slate-950 font-semibold"
+        ? "px-2.5 py-1.5 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold"
         : "px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]";
       document.getElementById("heat-legend").classList.toggle("hidden", !state.housingHeat);
       renderMap(filteredHubs());
@@ -1470,7 +1470,7 @@
       state.excludeRisk = !state.excludeRisk;
       e.target.textContent = `De-Risked (Excl. Hold/Queue): ${state.excludeRisk ? "ON" : "OFF"}`;
       e.target.className = state.excludeRisk
-        ? "px-2.5 py-1.5 rounded-md border border-amber-500 bg-amber-500 text-slate-950 font-semibold"
+        ? "px-2.5 py-1.5 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold"
         : "px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]";
       fitViewToHubs(filteredHubs());
       render();
