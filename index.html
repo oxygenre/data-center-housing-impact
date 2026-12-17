@@ -455,7 +455,7 @@
       const tip = document.getElementById("map-tooltip");
 
       const zoom = 800 / vb.w;
-      const mScale = 1 / Math.pow(zoom, 0.55);
+      const mScale = 1 / Math.pow(zoom, 0.92);
 
       let html = `
         <defs>
@@ -478,7 +478,7 @@
         const ty0 = Math.max(0, Math.floor(myTop * nT));
         const ty1 = Math.min(nT - 1, Math.floor(myBot * nT));
         const tw = (1 / nT) * MERC_SCALE;
-        const tileFilter = state.basemap === "dark-v11" ? ` style="filter:brightness(0.88) contrast(1.45) saturate(0.7)"` : "";
+        const tileFilter = state.basemap === "dark-v11" ? ` style="filter:contrast(1.18) brightness(1.04)"` : "";
         html += `<g id="mapbox-tiles"${tileFilter}>`;
         for (let tx = tx0; tx <= tx1; tx++) {
           for (let ty = ty0; ty <= ty1; ty++) {
