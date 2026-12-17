@@ -872,35 +872,44 @@
         return Math.hypot(nx - cx, ny - cy) < cr + 2.0 * mScale;
       };
 
-      // Major Metro Landmarks (Editorial Serif + Warm Gold-Ivory + Diamond Marker, always distinct from DC towns)
+      // Major Metro Landmarks (Editorial Serif + Platinum Silver + Diamond Marker, strictly collision-checked)
       const PRIMARY_METROS = new Set(["DFW","Houston","Austin","San Antonio","El Paso","OKC","Tulsa","Albuquerque","New Orleans","Baton Rouge","Phoenix","Tucson","Columbus","Cleveland","Cincinnati","Washington","Richmond","Virginia Beach","Atlanta","Savannah","New York","Philadelphia","Boston","Pittsburgh","Baltimore","Miami","Tampa","Orlando","Jacksonville","Charlotte","Raleigh","Nashville","Memphis","Louisville","Birmingham","Chicago","Indianapolis","Des Moines","Milwaukee","Detroit","Minneapolis","Kansas City","St. Louis","Omaha","Sioux Falls","Fargo","San Jose","San Francisco","Los Angeles","Sacramento","Portland","Seattle","Las Vegas","Reno","Salt Lake City","Denver","Cheyenne","Boise City","Billings"]);
-      const metroColor = isLightMap ? "#1e293b" : "#cbd5e1";
+      const metroColor = isLightMap ? "#334155" : "#cbd5e1";
       const metroStroke = isLightMap ? "#ffffff" : "#090d16";
       const placedMetroNames = new Set();
-      const metroFont = (zoom < 2.2 ? 9.8 : 10.6) * mScale;
-      const mlh = 12.5 * mScale;
-      METROS.forEach(m => {
-        if (zoom < 2.2 && !PRIMARY_METROS.has(m.n)) return;
+      const metroFont = (zoom < 2.2 ? 9.2 : 10.0) * mScale;
+      const mlh = 15.0 * mScale;
+      const sortedMetros = [...METROS].sort((a, b) => (PRIMARY_METROS.has(b.n) ? 1 : 0) - (PRIMARY_METROS.has(a.n) ? 1 : 0));
+      sortedMetros.forEach(m => {
+        if (zoom < 4.5 && !PRIMARY_METROS.has(m.n)) return;
         const [mx, my] = proj(m.lat, m.lon);
         if (mx < vxMin || mx > vxMax || my < vyMin || my > vyMax) return;
         const mLabel = m.n.toUpperCase();
-        const mlw = mLabel.length * 6.5 * mScale + 6 * mScale;
-        const d = 3.2 * mScale;
-        const box = { x1: mx + 5 * mScale, y1: my - mlh * 0.55, x2: mx + 5 * mScale + mlw, y2: my + mlh * 0.45 };
-        if (placedBoxes.some(pb => boxOverlap(box, pb) > 0)) return;
+        const mlw = mLabel.length * 8.8 * mScale + 14 * mScale;
+        const d = 3.0 * mScale;
+        const boxRight = { x1: mx - 4 * mScale, y1: my - mlh * 0.55, x2: mx + 6 * mScale + mlw, y2: my + mlh * 0.45 };
+        const boxLeft  = { x1: mx - 6 * mScale - mlw, y1: my - mlh * 0.55, x2: mx + 4 * mScale, y2: my + mlh * 0.45 };
+        let useRight = !placedBoxes.some(pb => boxOverlap(boxRight, pb) > 0);
+        let box = boxRight;
+        if (!useRight) {
+          if (!placedBoxes.some(pb => boxOverlap(boxLeft, pb) > 0)) box = boxLeft;
+          else return;
+        }
         placedBoxes.push(box);
         placedMetroNames.add(m.n.toLowerCase());
-        html += `<polygon points="${mx.toFixed(1)},${(my-d).toFixed(1)} ${(mx+d).toFixed(1)},${my.toFixed(1)} ${mx.toFixed(1)},${(my+d).toFixed(1)} ${(mx-d).toFixed(1)},${my.toFixed(1)}" fill="${metroColor}" stroke="${metroStroke}" stroke-width="${(0.9*mScale).toFixed(2)}" opacity="0.92" pointer-events="none" />`;
-        html += `<text x="${(mx + 6 * mScale).toFixed(1)}" y="${(my + 3.4 * mScale).toFixed(1)}" font-family="Georgia, 'Times New Roman', serif" font-size="${metroFont.toFixed(1)}" font-weight="700" letter-spacing="${(0.65 * mScale).toFixed(2)}" fill="${metroColor}" stroke="${metroStroke}" stroke-width="${(3.4 * mScale).toFixed(2)}" stroke-linejoin="round" style="paint-order:stroke" opacity="0.95" pointer-events="none">${mLabel}</text>`;
+        const tx = useRight ? (mx + 6 * mScale) : (mx - 6 * mScale);
+        const anc = useRight ? "start" : "end";
+        html += `<polygon points="${mx.toFixed(1)},${(my-d).toFixed(1)} ${(mx+d).toFixed(1)},${my.toFixed(1)} ${mx.toFixed(1)},${(my+d).toFixed(1)} ${(mx-d).toFixed(1)},${my.toFixed(1)}" fill="${metroColor}" stroke="${metroStroke}" stroke-width="${(0.9*mScale).toFixed(2)}" opacity="0.88" pointer-events="none" />`;
+        html += `<text x="${tx.toFixed(1)}" y="${(my + 3.4 * mScale).toFixed(1)}" text-anchor="${anc}" font-family="Georgia, 'Times New Roman', serif" font-size="${metroFont.toFixed(1)}" font-weight="700" letter-spacing="${(0.55 * mScale).toFixed(2)}" fill="${metroColor}" stroke="${metroStroke}" stroke-width="${(3.4 * mScale).toFixed(2)}" stroke-linejoin="round" style="paint-order:stroke" opacity="0.90" pointer-events="none">${mLabel}</text>`;
       });
 
       const fontSize = 9.5 * mScale;
-      const lh = 11.5 * mScale;
+      const lh = 13.5 * mScale;
       labelTargets.forEach(({ h, x, y, r }) => {
         const isSel = hubKey(h) === state.selectedTown;
         if (!isSel && placedMetroNames.has(h.t.toLowerCase())) return;
-        const lw = h.t.length * 5.7 * mScale + 5 * mScale;
-        const pad = r + 4.5 * mScale;
+        const lw = h.t.length * 6.3 * mScale + 10 * mScale;
+        const pad = r + 5.0 * mScale;
         const cands = [
           { tx: x + pad,        ty: y + 3.5 * mScale,      anc: "start",  x1: x + pad,             y1: y - lh * 0.55 },
           { tx: x - pad,        ty: y + 3.5 * mScale,      anc: "end",    x1: x - pad - lw,        y1: y - lh * 0.55 },
