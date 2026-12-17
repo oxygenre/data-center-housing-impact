@@ -86,6 +86,9 @@
         <button id="btn-rural" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]">
           Non-Metro Only: OFF
         </button>
+        <button id="btn-risk" title="Exclude On-Hold and Queue-Constrained Planned projects to see de-risked near-term housing demand" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]">
+          De-Risked (Excl. Hold/Queue): OFF
+        </button>
         <button id="btn-heat" title="Toggle U.S. Census existing housing stock density heatmap (1,857 Texas cities/towns/CDPs + 254 counties)" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]">
           Housing Heat: OFF
         </button>
@@ -166,6 +169,7 @@
               <th class="py-2 px-2 text-right">Perm. FTEs</th>
               <th class="py-2 px-2 text-right">WF Shock</th>
               <th class="py-2 px-3">Anchor Brands</th>
+              <th class="py-2 px-2">Grid / Hold Risk</th>
               <th class="py-2 px-2">Tier</th>
             </tr>
           </thead>
@@ -213,6 +217,7 @@
       showRings: true,
       ruralOnly: false,
       criticalOnly: false,
+      excludeRisk: false,
       brands: [], // empty = All
       search: "",
       selectedTown: "Fort Stockton, TX",
@@ -285,34 +290,73 @@
       return "Moderate";
     }
 
+    const CONGESTED_GRIDS = new Set(["TX","NM","OK","VA","PA","OH","MD","WV","AZ","NV","UT","FL","WY"]);
+    function projRisk(p, st) {
+      const [name, dev, stage, mw] = p;
+      const n = (name + " " + dev).toLowerCase();
+      if (n.includes("nscale monarch") || n.includes("point pleasant") || n.includes("adams fork") || n.includes("fighting pike")) return "On Hold";
+      if (stage === "Planned" && ((mw || 0) >= 500 || ((mw || 0) >= 200 && CONGESTED_GRIDS.has(st)))) return "Queue Risk";
+      return "Cleared";
+    }
+
     function hubAtHorizon(h) {
       const m = state.mode;
+      const prs = h.pr || [];
+      let risk_mw = 0, hasHold = false;
+      const prSum = prs.reduce((s, p) => s + (p[3] || 0), 0);
+      prs.forEach(p => {
+        const rk = projRisk(p, h.st);
+        if (rk !== "Cleared") {
+          if (rk === "On Hold") hasHold = true;
+          risk_mw += (p[3] || 0);
+        }
+      });
+      if (risk_mw === 0 && hasHold) risk_mw = h.pl_mw;
+      risk_mw = Math.min(h.pl_mw, Math.round(risk_mw));
+      const risk_share = h.pl_mw > 0 ? Math.min(1, risk_mw / h.pl_mw) : 0;
+      const risk_fte = Math.round(Math.max(0, h.f_fte - h.ex_fte) * risk_share);
+      const risk_status = hasHold ? "On Hold" : (risk_mw > 0 ? "Queue Risk" : "Cleared");
+
+      let base;
       if (m === "full") {
-        return { ...h, active_mw: h.tot_mw, active_const: h.pk_c, active_fte: h.f_fte, active_wf: h.wf, active_tier: h.tier };
-      }
-      if (m === "live") {
+        base = { ...h, active_mw: h.tot_mw, active_const: h.pk_c, active_fte: h.f_fte, active_wf: h.wf, active_tier: h.tier };
+      } else if (m === "live") {
         const wf = round1((h.ex_fte / Math.max(h.p, 1)) * 100);
-        return { ...h, active_mw: h.op_mw, active_const: 0, active_fte: h.ex_fte, active_wf: wf, active_tier: computeTier(h, h.op_mw, wf) };
+        base = { ...h, active_mw: h.op_mw, active_const: 0, active_fte: h.ex_fte, active_wf: wf, active_tier: computeTier(h, h.op_mw, wf) };
+      } else {
+        const pipe = prs.filter(p => p[2] !== "Operational");
+        const totPrMW = pipe.reduce((s, p) => s + (p[3] || 0), 0);
+        const matchFn = m === "2027" ? (p => projYear(p) <= 2027)
+                      : m === "2028" ? (p => projYear(p) <= 2028)
+                      : (p => projYear(p) >= 2029);
+        const wavePipe = pipe.filter(matchFn);
+        let share = 0;
+        if (totPrMW > 0) share = Math.min(1, wavePipe.reduce((s, p) => s + (p[3] || 0), 0) / totPrMW);
+        else if (pipe.length > 0) share = wavePipe.length / pipe.length;
+        const active_pl = Math.round(h.pl_mw * share);
+        const active_mw = m === "2029+" ? active_pl : Math.round(h.op_mw + active_pl);
+        const active_const = Math.round(h.pk_c * share);
+        const added_fte = Math.max(0, h.f_fte - h.ex_fte);
+        const active_fte = m === "2029+" ? Math.round(added_fte * share) : Math.round(h.ex_fte + added_fte * share);
+        const active_wf = round1(((active_const * 0.5 + active_fte) / Math.max(h.p, 1)) * 100);
+        base = { ...h, active_mw, active_const, active_fte, active_wf, active_tier: computeTier(h, active_mw, active_wf) };
       }
-      const pipe = (h.pr || []).filter(p => p[2] !== "Operational");
-      const totPrMW = pipe.reduce((s, p) => s + (p[3] || 0), 0);
-      const matchFn = m === "2027" ? (p => projYear(p) <= 2027)
-                    : m === "2028" ? (p => projYear(p) <= 2028)
-                    : (p => projYear(p) >= 2029);
-      const wavePipe = pipe.filter(matchFn);
-      let share = 0;
-      if (totPrMW > 0) {
-        share = Math.min(1, wavePipe.reduce((s, p) => s + (p[3] || 0), 0) / totPrMW);
-      } else if (pipe.length > 0) {
-        share = wavePipe.length / pipe.length;
+      base.risk_mw = m === "live" ? 0 : risk_mw;
+      base.risk_fte = m === "live" ? 0 : risk_fte;
+      base.risk_status = m === "live" ? "Cleared" : risk_status;
+      if (state.excludeRisk && base.risk_mw > 0 && m !== "live") {
+        const adj_mw = Math.max(m === "2029+" ? 0 : h.op_mw, base.active_mw - base.risk_mw);
+        const adj_fte = Math.max(m === "2029+" ? 0 : h.ex_fte, base.active_fte - base.risk_fte);
+        const const_ratio = base.active_mw > 0 ? Math.max(0, adj_mw - (m === "2029+" ? 0 : h.op_mw)) / Math.max(1, base.active_mw - (m === "2029+" ? 0 : h.op_mw)) : 0;
+        const adj_const = Math.round(base.active_const * Math.min(1, const_ratio));
+        const adj_wf = round1(((adj_const * 0.5 + adj_fte) / Math.max(h.p, 1)) * 100);
+        base.active_mw = adj_mw;
+        base.active_fte = adj_fte;
+        base.active_const = adj_const;
+        base.active_wf = adj_wf;
+        base.active_tier = computeTier(h, adj_mw, adj_wf);
       }
-      const active_pl = Math.round(h.pl_mw * share);
-      const active_mw = m === "2029+" ? active_pl : Math.round(h.op_mw + active_pl);
-      const active_const = Math.round(h.pk_c * share);
-      const added_fte = Math.max(0, h.f_fte - h.ex_fte);
-      const active_fte = m === "2029+" ? Math.round(added_fte * share) : Math.round(h.ex_fte + added_fte * share);
-      const active_wf = round1(((active_const * 0.5 + active_fte) / Math.max(h.p, 1)) * 100);
-      return { ...h, active_mw, active_const, active_fte, active_wf, active_tier: computeTier(h, active_mw, active_wf) };
+      return base;
     }
 
     function round1(v) { return Math.round(v * 10) / 10; }
@@ -416,6 +460,8 @@
       const totMW = list.reduce((s, h) => s + h.active_mw, 0);
       const totFTE = list.reduce((s, h) => s + h.active_fte, 0);
       const totConst = list.reduce((s, h) => s + h.active_const, 0);
+      const totRiskMW = list.reduce((s, h) => s + (h.risk_mw || 0), 0);
+      const totRiskFTE = list.reduce((s, h) => s + (h.risk_fte || 0), 0);
       const critCount = list.filter(h => h.active_tier === "Critical").length;
       const avgAff = list.length ? Math.round(list.reduce((s, h) => s + (h.aff || 1625), 0) / list.length) : 1625;
 
@@ -423,7 +469,7 @@
                       : state.mode === "2027" ? "Capacity Through 2027"
                       : state.mode === "2028" ? "Capacity Through 2028"
                       : state.mode === "2029+" ? "2029–2030+ Wave Capacity"
-                      : "Total Buildout Capacity";
+                      : state.excludeRisk ? "De-Risked Buildout Capacity" : "Total Buildout Capacity";
 
       const hubCardCls = state.criticalOnly
         ? "bg-[var(--card)] border-2 border-[var(--error)] rounded-lg p-3 cursor-pointer hover:bg-[var(--content)] transition-colors"
@@ -443,12 +489,12 @@
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
           <div class="text-xs text-[var(--muted-foreground)]">${waveTitle}</div>
           <div class="text-lg font-semibold mt-0.5 tabular-nums">${Math.round(totMW).toLocaleString()} MW</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${(totMW/1000).toFixed(1)} GW across filtered hubs</div>
+          <div class="text-xs ${totRiskMW > 0 ? "text-amber-400" : "text-[var(--muted-foreground)]"} mt-0.5">${(totMW/1000).toFixed(1)} GW active &bull; ${(totRiskMW/1000).toFixed(1)} GW ${state.excludeRisk ? "excluded" : "at grid/hold risk"}</div>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3" title="Standard housing affordability rule: workers can spend at most 30% of gross pay on rent/mortgage.">
           <div class="text-xs text-[var(--muted-foreground)]">Est. Permanent FTEs</div>
           <div class="text-lg font-semibold mt-0.5 tabular-nums">${totFTE.toLocaleString()}</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Worker housing budget: ~$${avgAff.toLocaleString()}/mo (≤30% of pay)</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">~$${avgAff.toLocaleString()}/mo budget &bull; <span class="${totRiskFTE > 0 ? "text-amber-400" : ""}">${totRiskFTE.toLocaleString()} FTEs ${state.excludeRisk ? "excluded" : "at risk"}</span></div>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
           <div class="text-xs text-[var(--muted-foreground)]">Est. Peak Construction</div>
@@ -988,15 +1034,19 @@
           <div>
             <div class="text-xs font-medium text-[var(--muted-foreground)] mb-1.5">Top Projects in ${h.t} Commute Shed</div>
             <div class="space-y-1.5">
-              ${h.pr.map(p => `
+              ${h.pr.map(p => {
+                const rk = projRisk(p, h.st);
+                const rkTag = rk === "On Hold" ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px]">On Hold</span>`
+                            : rk === "Queue Risk" ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 text-[10px]">Queue Risk</span>` : "";
+                return `
                 <div class="flex items-center justify-between text-xs p-1.5 rounded border border-[var(--border)] bg-[var(--background)]">
                   <div class="min-w-0 pr-2">
-                    <div class="font-medium truncate">${p[0]}</div>
+                    <div class="font-medium truncate">${p[0]}${rkTag}</div>
                     <div class="text-[var(--muted-foreground)] truncate">${p[1]} &bull; ${p[2]} &bull; <span class="text-[var(--foreground)]">${projDelivery(p)}</span></div>
                   </div>
                   <div class="font-mono font-semibold whitespace-nowrap">${p[3] > 0 ? p[3] + " MW" : "—"}</div>
                 </div>
-              `).join("")}
+              `;}).join("")}
             </div>
           </div>
         </div>
@@ -1018,6 +1068,11 @@
                       : wfVal >= 5 ? "text-orange-400 font-semibold"
                       : wfVal >= 1 ? "text-yellow-300 font-medium"
                       : "text-emerald-400";
+        const rkBadge = h.risk_status === "On Hold"
+          ? `<span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-medium whitespace-nowrap bg-red-500/20 text-red-400 border border-red-500/40">Hold &bull; ${h.risk_mw.toLocaleString()} MW / ${h.risk_fte.toLocaleString()} FTE</span>`
+          : h.risk_status === "Queue Risk"
+          ? `<span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-medium whitespace-nowrap bg-amber-500/15 text-amber-300 border border-amber-500/35">Queue &bull; ${h.risk_mw.toLocaleString()} MW / ${h.risk_fte.toLocaleString()} FTE</span>`
+          : `<span class="inline-block px-1.5 py-0.5 rounded text-[11px] whitespace-nowrap bg-emerald-500/10 text-emerald-400/90 border border-emerald-500/25">Cleared</span>`;
         return `
           <tr data-town="${hubKey(h)}" class="cursor-pointer hover:bg-[var(--content)] ${isSel ? "bg-[var(--content)]" : ""}">
             <td class="py-2 px-3 font-medium">${h.t}, ${h.st || "TX"}</td>
@@ -1029,6 +1084,7 @@
             <td class="py-2 px-2 text-right tabular-nums">${(h.active_fte ?? h.f_fte).toLocaleString()}</td>
             <td class="py-2 px-2 text-right tabular-nums ${wfColor}">${wfVal}%</td>
             <td class="py-2 px-3 text-[var(--muted-foreground)]">${h.br.slice(0,3).join(", ") || "—"}</td>
+            <td class="py-2 px-2">${rkBadge}</td>
             <td class="py-2 px-2"><span class="inline-block px-2 py-0.5 rounded text-[11px] font-medium whitespace-nowrap ${tierBadge}">${tVal}</span></td>
           </tr>
         `;
@@ -1168,6 +1224,15 @@
       e.target.textContent = `Non-Metro Only: ${state.ruralOnly ? "ON" : "OFF"}`;
       e.target.className = state.ruralOnly
         ? "px-2.5 py-1.5 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium"
+        : "px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]";
+      fitViewToHubs(filteredHubs());
+      render();
+    };
+    document.getElementById("btn-risk").onclick = (e) => {
+      state.excludeRisk = !state.excludeRisk;
+      e.target.textContent = `De-Risked (Excl. Hold/Queue): ${state.excludeRisk ? "ON" : "OFF"}`;
+      e.target.className = state.excludeRisk
+        ? "px-2.5 py-1.5 rounded-md border border-amber-500 bg-amber-500 text-slate-950 font-semibold"
         : "px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]";
       fitViewToHubs(filteredHubs());
       render();
