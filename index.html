@@ -42,7 +42,7 @@
             <span id="state-btn-label">States: Continental US</span>
             <span class="text-[var(--muted-foreground)]">&#9662;</span>
           </button>
-          <div id="state-menu" class="hidden absolute left-0 sm:right-0 sm:left-auto mt-1 w-80 bg-[var(--card)] border border-[var(--border)] rounded-lg shadow-xl p-2.5 z-30 space-y-2">
+          <div id="state-menu" class="hidden absolute left-0 sm:right-0 sm:left-auto mt-1 w-72 sm:w-80 bg-[var(--card)] border border-[var(--border)] rounded-lg shadow-xl p-2.5 z-30 space-y-2">
             <div class="flex items-center justify-between pb-1.5 border-b border-[var(--border)]">
               <span class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Regions &amp; States</span>
               <button id="state-clear" type="button" class="text-[11px] text-[var(--primary)] hover:underline">Continental US (All)</button>
@@ -51,7 +51,7 @@
             <div id="state-options" class="grid grid-cols-2 gap-0.5 max-h-64 overflow-y-auto pr-1"></div>
           </div>
         </div>
-                <label class="inline-flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-md px-2 py-1">
+        <label class="inline-flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-md px-2 py-1">
           <span class="text-[var(--muted-foreground)] font-medium">Impact Wave:</span>
           <select id="timeline-select" class="bg-transparent font-semibold text-[var(--foreground)] focus:outline-none cursor-pointer">
             <option value="full">Full Buildout (All)</option>
@@ -67,7 +67,7 @@
             <span id="brand-btn-label">Brands: All</span>
             <span class="text-[var(--muted-foreground)]">&#9662;</span>
           </button>
-          <div id="brand-menu" class="hidden absolute right-0 mt-1 w-60 bg-[var(--card)] border border-[var(--border)] rounded-lg shadow-xl p-2 z-30 space-y-1">
+          <div id="brand-menu" class="hidden absolute left-0 sm:right-0 sm:left-auto mt-1 w-60 bg-[var(--card)] border border-[var(--border)] rounded-lg shadow-xl p-2 z-30 space-y-1">
             <div class="flex items-center justify-between pb-1.5 mb-1 border-b border-[var(--border)]">
               <span class="font-semibold text-[var(--foreground)]">Hyperscaler / Brand</span>
               <button id="brand-clear" type="button" class="text-[11px] text-[var(--primary)] hover:underline">Reset All</button>
@@ -80,18 +80,23 @@
           <button id="layer-impact" class="px-2.5 py-1 rounded font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">Housing Impact</button>
           <button id="layer-sites" class="px-2.5 py-1 rounded font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Data Center Sites</button>
         </div>
-        <button id="btn-rings" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--foreground)]">
-          30 / 45 mi Rings: ON
+        <button id="mobile-filters-toggle" type="button" class="sm:hidden px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--primary)]">
+          Map Options &#9662;
         </button>
-        <button id="btn-rural" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]">
-          Non-Metro Only: OFF
-        </button>
-        <button id="btn-risk" title="Exclude On-Hold and Queue-Constrained Planned projects to see de-risked near-term housing demand" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]">
-          De-Risked (Excl. Hold/Queue): OFF
-        </button>
-        <button id="btn-heat" title="Toggle U.S. Census existing housing stock density heatmap (14,462 places & 3,109 counties across the Continental US)" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]">
-          Housing Heat: OFF
-        </button>
+        <div id="secondary-filters" class="hidden sm:contents flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <button id="btn-rings" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--foreground)]">
+            30 / 45 mi Rings: ON
+          </button>
+          <button id="btn-rural" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]">
+            Non-Metro Only: OFF
+          </button>
+          <button id="btn-risk" title="Exclude On-Hold and Queue-Constrained Planned projects to see de-risked near-term housing demand" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]">
+            De-Risked (Excl. Hold/Queue): OFF
+          </button>
+          <button id="btn-heat" title="Toggle U.S. Census existing housing stock density heatmap (14,462 places & 3,109 counties across the Continental US)" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]">
+            Housing Heat: OFF
+          </button>
+        </div>
       </div>
     </div>
 
@@ -109,23 +114,23 @@
       <!-- Map Card -->
       <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex flex-col">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] mb-2">
-          <span>Click a hub or site to inspect &bull; Double-click map to zoom in</span>
-          <div id="map-legend-items" class="flex flex-wrap items-center gap-3">
+          <span><span class="hidden sm:inline">Click a hub or site to inspect &bull; Double-click map to zoom in</span><span class="sm:hidden">Tap a hub to inspect &bull; Pinch/drag map</span></span>
+          <div id="map-legend-items" class="flex flex-wrap items-center gap-2 sm:gap-3">
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--error)] inline-block"></span> Critical</span>
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--warning)] inline-block"></span> High</span>
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--chart-1)] inline-block"></span> Moderate</span>
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--muted-foreground)] inline-block opacity-50"></span> Metro</span>
-            <span class="inline-flex items-center gap-1.5 pl-2 border-l border-[var(--border)] text-[11px]"><span class="w-2 h-2 rounded-full border border-slate-400 inline-block"></span>500MW <span class="w-3 h-3 rounded-full border border-slate-400 inline-block"></span>2.5GW <span class="w-4 h-4 rounded-full border border-slate-400 inline-block"></span>10GW</span>
+            <span class="hidden sm:inline-flex items-center gap-1.5 pl-2 border-l border-[var(--border)] text-[11px]"><span class="w-2 h-2 rounded-full border border-slate-400 inline-block"></span>500MW <span class="w-3 h-3 rounded-full border border-slate-400 inline-block"></span>2.5GW <span class="w-4 h-4 rounded-full border border-slate-400 inline-block"></span>10GW</span>
           </div>
         </div>
         <div class="relative w-full overflow-hidden rounded border border-[var(--border)] bg-[var(--content)]">
           <div class="absolute top-2 right-2 z-10 flex items-center gap-1 bg-[var(--card)]/90 backdrop-blur border border-[var(--border)] rounded-md p-1 text-xs shadow-sm">
-            <button id="zoom-in" title="Zoom in" class="w-6 h-6 flex items-center justify-center rounded hover:bg-[var(--content)] font-semibold">+</button>
-            <button id="zoom-out" title="Zoom out" class="w-6 h-6 flex items-center justify-center rounded hover:bg-[var(--content)] font-semibold">&minus;</button>
+            <button id="zoom-in" title="Zoom in" class="w-7 h-7 sm:w-6 sm:h-6 flex items-center justify-center rounded hover:bg-[var(--content)] font-semibold">+</button>
+            <button id="zoom-out" title="Zoom out" class="w-7 h-7 sm:w-6 sm:h-6 flex items-center justify-center rounded hover:bg-[var(--content)] font-semibold">&minus;</button>
             <span id="zoom-label" class="px-1.5 font-mono text-[var(--muted-foreground)]">1.0x</span>
-            <button id="zoom-reset" title="Reset view" class="px-1.5 h-6 rounded hover:bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Reset</button>
+            <button id="zoom-reset" title="Reset view" class="px-1.5 h-7 sm:h-6 rounded hover:bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Reset</button>
           </div>
-          <svg id="tx-map" viewBox="0 0 800 740" class="w-full h-auto block select-none cursor-grab active:cursor-grabbing"></svg>
+          <svg id="tx-map" viewBox="0 0 800 740" class="w-full h-auto block select-none touch-none cursor-grab active:cursor-grabbing"></svg>
           <div id="map-tooltip" class="hidden absolute pointer-events-none bg-[var(--card)] border border-[var(--border)] rounded px-2.5 py-1.5 text-xs shadow-md z-20 max-w-xs"></div>
 
           <!-- Google Maps-style Map Type Switcher (bottom-right) -->
@@ -141,8 +146,8 @@
             </div>
           </div>
 
-          <div id="heat-legend" class="hidden absolute bottom-2 left-2 z-10 flex items-center gap-2 bg-[var(--card)]/90 backdrop-blur border border-[var(--border)] rounded-md px-2.5 py-1.5 text-[11px] shadow-sm pointer-events-none">
-            <span class="font-medium text-[var(--foreground)]">Housing Stock (Town Units):</span>
+          <div id="heat-legend" class="hidden absolute bottom-2 left-2 z-10 flex flex-wrap items-center gap-1.5 sm:gap-2 max-w-[calc(100%-7.5rem)] bg-[var(--card)]/90 backdrop-blur border border-[var(--border)] rounded-md px-2.5 py-1.5 text-[11px] shadow-sm pointer-events-none">
+            <span class="font-medium text-[var(--foreground)]">Housing Stock:</span>
             <span class="text-[var(--muted-foreground)]">&lt;500 Uncolored</span>
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#38bdf8"></span> 500–5k</span>
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#2dd4bf"></span> 5k–35k</span>
@@ -171,7 +176,7 @@
           <caption class="sr-only">Service-Town Housing Impact Ranking</caption>
           <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--border)] select-none">
             <tr>
-              <th scope="col" data-sort="t" class="p-0 whitespace-nowrap"><button type="button" aria-description="Sortable" class="w-full py-2 px-3 inline-flex items-center justify-start text-left gap-1 hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">Hub Town <span class="sort-ind opacity-45" aria-hidden="true">&#8645;</span></button></th>
+              <th scope="col" data-sort="t" class="p-0 whitespace-nowrap sticky left-0 bg-[var(--content)] z-10"><button type="button" aria-description="Sortable" class="w-full py-2 px-3 inline-flex items-center justify-start text-left gap-1 hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">Hub Town <span class="sort-ind opacity-45" aria-hidden="true">&#8645;</span></button></th>
               <th scope="col" data-sort="p" class="p-0 whitespace-nowrap"><button type="button" aria-description="Sortable" class="w-full py-2 px-2 inline-flex items-center justify-end text-right gap-1 hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">Pop. <span class="sort-ind opacity-45" aria-hidden="true">&#8645;</span></button></th>
               <th scope="col" data-sort="m_mi" class="p-0 whitespace-nowrap"><button type="button" aria-description="Sortable" class="w-full py-2 px-2 inline-flex items-center justify-end text-right gap-1 hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">MSA (mi) <span class="sort-ind opacity-45" aria-hidden="true">&#8645;</span></button></th>
               <th scope="col" data-sort="op_mw" class="p-0 whitespace-nowrap"><button type="button" aria-description="Sortable" class="w-full py-2 px-2 inline-flex items-center justify-end text-right gap-1 hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">Op. MW <span class="sort-ind opacity-45" aria-hidden="true">&#8645;</span></button></th>
@@ -1186,6 +1191,60 @@
         isPanning = false;
         setTimeout(() => { didDrag = false; }, 0);
       });
+
+      let touchPinchDist = null;
+      svg.addEventListener("touchstart", (e) => {
+        document.getElementById("map-tooltip").classList.add("hidden");
+        if (e.touches.length === 1) {
+          isPanning = true;
+          didDrag = false;
+          touchPinchDist = null;
+          panStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, vbx: vb.x, vby: vb.y };
+        } else if (e.touches.length === 2) {
+          isPanning = false;
+          const t1 = e.touches[0], t2 = e.touches[1];
+          touchPinchDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+        }
+      }, { passive: true });
+      svg.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 1 && isPanning) {
+          e.preventDefault();
+          const rect = svg.getBoundingClientRect();
+          const dx = e.touches[0].clientX - panStart.x;
+          const dy = e.touches[0].clientY - panStart.y;
+          if (Math.hypot(dx, dy) > 4) didDrag = true;
+          vb.x = panStart.vbx - (dx / rect.width) * vb.w;
+          vb.y = panStart.vby - (dy / rect.height) * vb.h;
+          clampVB();
+          svg.setAttribute("viewBox", `${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`);
+        } else if (e.touches.length === 2 && touchPinchDist) {
+          e.preventDefault();
+          const t1 = e.touches[0], t2 = e.touches[1];
+          const newDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+          if (newDist > 10) {
+            const rect = svg.getBoundingClientRect();
+            const cx = ((t1.clientX + t2.clientX) / 2 - rect.left) / rect.width;
+            const cy = ((t1.clientY + t2.clientY) / 2 - rect.top) / rect.height;
+            zoomAt(touchPinchDist / newDist, cx, cy);
+            touchPinchDist = newDist;
+          }
+        }
+      }, { passive: false });
+      svg.addEventListener("touchend", () => {
+        if (isPanning && didDrag && state.basemap !== "none") renderMap(filteredHubs());
+        isPanning = false;
+        touchPinchDist = null;
+        setTimeout(() => { didDrag = false; }, 0);
+      });
+
+      const mft = document.getElementById("mobile-filters-toggle");
+      if (mft) {
+        mft.onclick = () => {
+          const sf = document.getElementById("secondary-filters");
+          const open = sf.classList.toggle("hidden");
+          mft.innerHTML = open ? "Map Options &#9662;" : "Map Options &#9652;";
+        };
+      }
     })();
 
     function renderDetail(list) {
@@ -1275,25 +1334,35 @@
             <div class="space-y-1.5 max-h-72 overflow-y-auto pr-0.5">
               ${(state.showAllProjs ? h.pr : h.pr.slice(0, 6)).map(p => {
                 const rk = projRisk(p, h.st);
-                const rkTag = rk === "On Hold" ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px]">On Hold</span>`
-                            : rk === "Queue Risk" ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300 text-[10px]">Queue Risk</span>` : "";
+                const rkTag = rk === "On Hold" ? `<span class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px] font-medium">On Hold</span>`
+                            : rk === "Queue Risk" ? `<span class="px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300 text-[10px] font-medium">Queue Risk</span>` : "";
                 const del = projDelivery(p);
                 const isLive = p[2] === "Operational";
                 const isUC = p[2] === "Under Construction";
                 const cardAccent = isLive ? "border-l-2 border-l-emerald-400"
                                  : isUC ? "border-l-2 border-l-sky-400" : "";
-                const schedBadge = isLive
-                  ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-semibold">${del}</span>`
+                const statusBadge = isLive
+                  ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">Operational</span>`
                   : isUC
-                  ? `<span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-medium">${del}</span>`
-                  : `<span class="text-[var(--foreground)]">${del}</span>`;
+                  ? `<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-semibold">Under Construction</span>`
+                  : `<span class="px-1.5 py-0.5 rounded bg-slate-500/20 text-slate-300 text-[10px] font-medium">${p[2]}</span>`;
+                const schedBadge = isLive
+                  ? `<span class="text-emerald-400 font-medium">${del}</span>`
+                  : isUC
+                  ? `<span class="text-sky-200 font-medium">${del}</span>`
+                  : `<span class="text-[var(--muted-foreground)]">${del}</span>`;
                 return `
-                <div class="flex items-center justify-between text-xs p-1.5 rounded border border-[var(--border)] ${cardAccent} bg-[var(--background)]">
-                  <div class="min-w-0 pr-2">
-                    <div class="font-medium truncate">${p[0]}${rkTag}</div>
-                    <div class="text-[var(--muted-foreground)] truncate">${p[1]} &bull; ${p[2]} &bull; ${schedBadge}</div>
+                <div class="text-xs p-2 rounded border border-[var(--border)] ${cardAccent} bg-[var(--background)] space-y-1">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="font-medium leading-snug text-[var(--foreground)]">${p[0]}</div>
+                    <div class="font-mono font-semibold whitespace-nowrap tabular-nums text-[var(--foreground)]">${p[3] > 0 ? p[3].toLocaleString() + " MW" : "—"}</div>
                   </div>
-                  <div class="font-mono font-semibold whitespace-nowrap">${p[3] > 0 ? p[3] + " MW" : "—"}</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)] truncate">${p[1]}</div>
+                  <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                    ${statusBadge}
+                    <span class="text-[11px]">${schedBadge}</span>
+                    ${rkTag}
+                  </div>
                 </div>
               `;}).join("")}
             </div>
@@ -1362,7 +1431,7 @@
           : `<span class="inline-block px-1.5 py-0.5 rounded text-[11px] whitespace-nowrap bg-emerald-500/10 text-emerald-400/90 border border-emerald-500/25">Cleared</span>`;
         return `
           <tr data-town="${hubKey(h)}" class="cursor-pointer hover:bg-[var(--content)] ${isSel ? "bg-[var(--content)]" : ""}">
-            <td class="py-2 px-3 font-medium">${h.t}, ${h.st || "TX"}</td>
+            <td class="py-2 px-3 font-medium sticky left-0 z-10 ${isSel ? "bg-[var(--content)]" : "bg-[var(--card)]"} whitespace-nowrap">${h.t}, ${h.st || "TX"}</td>
             <td class="py-2 px-2 text-right tabular-nums">${h.p.toLocaleString()}</td>
             <td class="py-2 px-2 text-right tabular-nums">${h.m_mi}</td>
             <td class="py-2 px-2 text-right tabular-nums">${h.op_mw.toLocaleString()}</td>
