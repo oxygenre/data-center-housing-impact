@@ -716,30 +716,56 @@
       const isLightMap = state.basemap === "streets-v12" || state.basemap === "light-v11" || state.basemap === "outdoors-v12";
       const haloColor = isLightMap ? "#ffffff" : "#0b1220";
       const labelColor = isLightMap ? "#0f172a" : "#f8fafc";
-      const showAllLabels = state.brands.length > 0 || list.length <= 15;
+      const showAllLabels = state.brands.length > 0 || list.length <= 12;
+      const vPad = 40 * mScale;
+      const vxMin = vb.x - vPad, vxMax = vb.x + vb.w + vPad;
+      const vyMin = vb.y - vPad, vyMax = vb.y + vb.h + vPad;
       const hubMeta = list.map(h => {
         const [x, y] = proj(h.lat, h.lon);
         const mwVal = h.active_mw;
         const r = Math.max(4.5, Math.min(22, 4 + Math.sqrt(mwVal) * 0.19)) * mScale;
         return { h, x, y, r };
-      });
+      }).filter(m => m.x >= vxMin && m.x <= vxMax && m.y >= vyMin && m.y <= vyMax);
+
+      const labelPriority = (m) => {
+        const h = m.h;
+        if (hubKey(h) === state.selectedTown) return 1000000;
+        let s = (h.active_mw || 0) * 0.1;
+        if (h.active_tier === "Critical") s += 5000;
+        else if (h.p >= 250000) s += 3500; // major metro anchors first
+        else if (h.active_tier === "High") s += 2000;
+        else if (h.p >= 100000) s += 1200;
+        return s;
+      };
+
       const labelTargets = hubMeta
-        .filter(m => showAllLabels || hubKey(m.h) === state.selectedTown || m.h.active_tier === "Critical" || (zoom >= 1.8 && m.h.m_min > 15) || zoom >= 3.0)
-        .sort((a, b) => (hubKey(b.h) === state.selectedTown ? 1 : 0) - (hubKey(a.h) === state.selectedTown ? 1 : 0) || b.h.active_mw - a.h.active_mw);
+        .filter(m => {
+          const h = m.h;
+          if (showAllLabels || hubKey(h) === state.selectedTown) return true;
+          if (zoom < 2.2) {
+            return h.active_tier === "Critical" || h.p >= 250000 || (h.active_mw || 0) >= 2500;
+          }
+          if (zoom < 5.0) {
+            return h.active_tier === "Critical" || h.active_tier === "High" || h.p >= 100000 || (h.active_mw || 0) >= 500;
+          }
+          return true;
+        })
+        .sort((a, b) => labelPriority(b) - labelPriority(a));
 
       const placedBoxes = [];
       const boxOverlap = (a, b) => Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)) * Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
       const circleBoxHit = (b, cx, cy, cr) => {
         const nx = Math.max(b.x1, Math.min(cx, b.x2));
         const ny = Math.max(b.y1, Math.min(cy, b.y2));
-        return Math.hypot(nx - cx, ny - cy) < cr + 1.5 * mScale;
+        return Math.hypot(nx - cx, ny - cy) < cr + 2.0 * mScale;
       };
 
       const fontSize = 9.5 * mScale;
       const lh = 11.5 * mScale;
       labelTargets.forEach(({ h, x, y, r }) => {
-        const lw = h.t.length * 5.7 * mScale + 4 * mScale;
-        const pad = r + 4 * mScale;
+        const isSel = hubKey(h) === state.selectedTown;
+        const lw = h.t.length * 5.7 * mScale + 5 * mScale;
+        const pad = r + 4.5 * mScale;
         const cands = [
           { tx: x + pad,        ty: y + 3.5 * mScale,      anc: "start",  x1: x + pad,             y1: y - lh * 0.55 },
           { tx: x - pad,        ty: y + 3.5 * mScale,      anc: "end",    x1: x - pad - lw,        y1: y - lh * 0.55 },
@@ -748,29 +774,31 @@
           { tx: x + pad * 0.8,  ty: y - pad * 0.8,         anc: "start",  x1: x + pad * 0.8,       y1: y - pad * 0.8 - lh * 0.8 },
           { tx: x - pad * 0.8,  ty: y - pad * 0.8,         anc: "end",    x1: x - pad * 0.8 - lw,  y1: y - pad * 0.8 - lh * 0.8 },
           { tx: x + pad * 0.8,  ty: y + pad * 0.8 + 8 * mScale, anc: "start", x1: x + pad * 0.8,  y1: y + pad * 0.8 },
-          { tx: x - pad * 0.8,  ty: y + pad * 0.8 + 8 * mScale, anc: "end",   x1: x - pad * 0.8 - lw, y1: y + pad * 0.8 },
-          { tx: x,              ty: y - pad - 14 * mScale, anc: "middle", x1: x - lw / 2,          y1: y - pad - 12 * mScale - lh },
-          { tx: x,              ty: y + pad + 20 * mScale, anc: "middle", x1: x - lw / 2,          y1: y + pad + 11 * mScale }
+          { tx: x - pad * 0.8,  ty: y + pad * 0.8 + 8 * mScale, anc: "end",   x1: x - pad * 0.8 - lw, y1: y + pad * 0.8 }
         ];
 
-        let best = null, bestScore = Infinity;
+        let best = null, bestScore = Infinity, bestOverlap = Infinity;
         for (let idx = 0; idx < cands.length; idx++) {
           const c = cands[idx];
           const box = { x1: c.x1, y1: c.y1, x2: c.x1 + lw, y2: c.y1 + lh };
-          let score = idx * 0.5;
-          for (const pb of placedBoxes) score += boxOverlap(box, pb) * 10;
+          let ov = 0;
+          for (const pb of placedBoxes) ov += boxOverlap(box, pb);
+          let circPen = 0;
           for (const om of hubMeta) {
-            if (om.h.t === h.t) continue;
-            if (circleBoxHit(box, om.x, om.y, om.r)) score += 250;
+            if (hubKey(om.h) === hubKey(h)) continue;
+            if (circleBoxHit(box, om.x, om.y, om.r)) circPen += 250;
           }
-          if (score < bestScore) { bestScore = score; best = { ...c, box }; }
-          if (score < 10) break;
+          const score = idx * 0.5 + ov * 10 + circPen;
+          if (score < bestScore) { bestScore = score; bestOverlap = ov; best = { ...c, box }; }
+          if (ov === 0 && circPen === 0) break;
         }
+        // Strict collision culling: never pile overlapping labels unless it's the active selected town
+        if (!isSel && bestOverlap > 0) return;
         placedBoxes.push(best.box);
-        if (Math.hypot((best.box.x1 + best.box.x2) / 2 - x, (best.box.y1 + best.box.y2) / 2 - y) > r + lw * 0.7 + 10 * mScale) {
-          html += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${best.tx.toFixed(1)}" y2="${(best.ty - 3*mScale).toFixed(1)}" stroke="${labelColor}" stroke-width="${(0.8*mScale).toFixed(2)}" opacity="0.45" pointer-events="none" />`;
-        }
-        html += `<text x="${best.tx.toFixed(1)}" y="${best.ty.toFixed(1)}" text-anchor="${best.anc}" font-size="${fontSize.toFixed(1)}" font-weight="600" fill="${labelColor}" stroke="${haloColor}" stroke-width="${(3.2 * mScale).toFixed(2)}" stroke-linejoin="round" style="paint-order:stroke" pointer-events="none">${h.t}</text>`;
+        const isMajor = h.p >= 250000 && h.active_tier === "Metro-Absorbed";
+        const fSz = isSel ? fontSize * 1.08 : isMajor ? fontSize * 1.02 : fontSize * 0.94;
+        const fillCol = isSel ? "#38bdf8" : isMajor ? "#e2e8f0" : labelColor;
+        html += `<text x="${best.tx.toFixed(1)}" y="${best.ty.toFixed(1)}" text-anchor="${best.anc}" font-size="${fSz.toFixed(1)}" font-weight="${isSel || isMajor ? "700" : "600"}" fill="${fillCol}" stroke="${haloColor}" stroke-width="${(3.2 * mScale).toFixed(2)}" stroke-linejoin="round" style="paint-order:stroke" pointer-events="none">${h.t}</text>`;
       });
 
       svg.innerHTML = html;
@@ -787,30 +815,38 @@
         };
         el.onmousemove = (e) => {
           if (isPanning) return;
-          const h = list.find(x => x.t === el.dataset.town) || HUBS.find(x => x.t === el.dataset.town);
+          const h = list.find(x => hubKey(x) === el.dataset.town) || HUBS.find(x => hubKey(x) === el.dataset.town);
           if (!h) return;
           const mwVal = h.active_mw ?? h.tot_mw;
           const fteVal = h.active_fte ?? h.f_fte;
           const tierVal = h.active_tier ?? h.tier;
           const wfVal = h.active_wf ?? h.wf;
-          const brandsTxt = h.br.length ? h.br.join(", ") : "Colocation / Enterprise";
-          const devsTxt = (h.devs && h.devs.length) ? h.devs.join(", ") : "—";
+          const brandsTxt = h.br.length ? h.br.join(", ") : ((h.devs && h.devs.length) ? h.devs.slice(0,2).join(", ") + " (Dev)" : "Colocation / Enterprise");
           const deliv = hubDelivery(h);
-          const fteLine = state.mode === "live"
-            ? `${h.ex_fte.toLocaleString()} FTEs (Live now)`
-            : `${fteVal.toLocaleString()} FTEs (${deliv})`;
+          const wfCol = tierVal === "Critical" || wfVal >= 25 ? "text-red-400"
+                      : tierVal === "High" || wfVal >= 5 ? "text-orange-400"
+                      : tierVal === "Moderate" || wfVal >= 1 ? "text-yellow-300" : "text-emerald-400";
+          const rkTxt = h.risk_status === "On Hold" ? `<span class="text-red-400 font-medium">On Hold (${h.risk_mw.toLocaleString()} MW)</span>`
+                      : h.risk_status === "Queue Risk" ? `<span class="text-amber-300 font-medium">Queue Risk (${h.risk_mw.toLocaleString()} MW)</span>`
+                      : `<span class="text-emerald-400">Cleared</span>`;
           tip.innerHTML = `
-            <div class="font-semibold">${h.t}, ${h.st || "TX"} (${tierVal})</div>
-            <div class="text-[var(--muted-foreground)]">Pop: ${h.p.toLocaleString()} &bull; ${h.m_mi} mi (${h.m_min}m) to MSA</div>
-            <div class="mt-1"><span class="font-medium">Anchor Brands:</span> ${brandsTxt}</div>
-            <div class="text-[var(--muted-foreground)]"><span class="font-medium text-[var(--foreground)]">Operators:</span> ${devsTxt}</div>
-            <div class="mt-1"><span class="font-medium">Delivery:</span> ${deliv}</div>
-            <div><span class="font-medium">FTE Demand:</span> ${fteLine}</div>
-            <div class="mt-0.5">${mwVal.toLocaleString()} MW &bull; Shock: <span class="font-semibold">${wfVal}%</span></div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold">${h.t}, ${h.st || "TX"}</span>
+              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[var(--content)] ${wfCol}">${tierVal}</span>
+            </div>
+            <div class="text-[var(--muted-foreground)]">Pop. ${h.p.toLocaleString()} &bull; ${h.m_mi} mi (${h.m_min}m) to MSA</div>
+            <div class="mt-1"><span class="font-medium">Anchor / Dev:</span> ${brandsTxt}</div>
+            <div class="mt-0.5"><span class="font-medium">Capacity:</span> ${mwVal.toLocaleString()} MW &bull; <span class="font-medium">FTEs:</span> ${fteVal.toLocaleString()}</div>
+            <div><span class="font-medium">Delivery:</span> <span class="${deliv.includes("Live") ? "text-emerald-400 font-medium" : ""}">${deliv}</span></div>
+            <div class="flex items-center justify-between gap-2 mt-0.5">
+              <span>Shock: <span class="font-bold ${wfCol}">${wfVal}%</span></span>
+              <span>Grid: ${rkTxt}</span>
+            </div>
+            <div class="text-[10px] text-[var(--primary)] mt-1">Click to pin &amp; inspect ${(h.pr||[]).length} project${(h.pr||[]).length===1?"":"s"} &rarr;</div>
           `;
           tip.classList.remove("hidden");
           const rect = svg.getBoundingClientRect();
-          tip.style.left = Math.min(rect.width - 210, e.clientX - rect.left + 12) + "px";
+          tip.style.left = Math.min(rect.width - 235, e.clientX - rect.left + 12) + "px";
           tip.style.top = Math.max(8, e.clientY - rect.top - 12) + "px";
         };
         el.onmouseleave = () => tip.classList.add("hidden");
@@ -1044,9 +1080,12 @@
           </div>
 
           <div>
-            <div class="text-xs font-medium text-[var(--muted-foreground)] mb-1.5">Top Projects in ${h.t} Commute Shed</div>
-            <div class="space-y-1.5">
-              ${h.pr.map(p => {
+            <div class="flex items-center justify-between text-xs font-medium text-[var(--muted-foreground)] mb-1.5">
+              <span>Top Projects in ${h.t} Commute Shed (${h.pr.length})</span>
+              ${h.pr.length > 6 ? `<button id="toggle-all-projs" type="button" class="text-[11px] text-[var(--primary)] hover:underline">${state.showAllProjs ? "Show top 6" : `Show all ${h.pr.length}`}</button>` : ""}
+            </div>
+            <div class="space-y-1.5 max-h-72 overflow-y-auto pr-0.5">
+              ${(state.showAllProjs ? h.pr : h.pr.slice(0, 6)).map(p => {
                 const rk = projRisk(p, h.st);
                 const rkTag = rk === "On Hold" ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 text-[10px]">On Hold</span>`
                             : rk === "Queue Risk" ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 text-[10px]">Queue Risk</span>` : "";
@@ -1073,6 +1112,8 @@
           </div>
         </div>
       `;
+      const tp = document.getElementById("toggle-all-projs");
+      if (tp) tp.onclick = () => { state.showAllProjs = !state.showAllProjs; renderDetail(list); };
     }
 
     function renderTable(list) {
