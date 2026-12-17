@@ -37,58 +37,20 @@
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
-        <label class="inline-flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-md px-2 py-1">
-          <span class="text-[var(--muted-foreground)] font-medium">State:</span>
-          <select id="state-select" class="bg-transparent font-semibold text-[var(--foreground)] focus:outline-none cursor-pointer">
-            <option value="ALL">Continental US (576 hubs)</option>
-            <option value="TX">Texas (106)</option>
-            <option value="PA">Pennsylvania (33)</option>
-            <option value="OH">Ohio (27)</option>
-            <option value="VA">Virginia (25)</option>
-            <option value="OK">Oklahoma (19)</option>
-            <option value="CA">California (17)</option>
-            <option value="IL">Illinois (17)</option>
-            <option value="NC">North Carolina (16)</option>
-            <option value="FL">Florida (15)</option>
-            <option value="IN">Indiana (15)</option>
-            <option value="NY">New York (15)</option>
-            <option value="AZ">Arizona (14)</option>
-            <option value="GA">Georgia (14)</option>
-            <option value="IA">Iowa (12)</option>
-            <option value="AL">Alabama (11)</option>
-            <option value="KY">Kentucky (11)</option>
-            <option value="MD">Maryland (11)</option>
-            <option value="MN">Minnesota (11)</option>
-            <option value="MO">Missouri (11)</option>
-            <option value="NM">New Mexico (11)</option>
-            <option value="UT">Utah (11)</option>
-            <option value="KS">Kansas (10)</option>
-            <option value="MI">Michigan (10)</option>
-            <option value="NV">Nevada (10)</option>
-            <option value="NJ">New Jersey (10)</option>
-            <option value="WI">Wisconsin (10)</option>
-            <option value="CO">Colorado (9)</option>
-            <option value="WV">West Virginia (8)</option>
-            <option value="MS">Mississippi (7)</option>
-            <option value="OR">Oregon (7)</option>
-            <option value="TN">Tennessee (7)</option>
-            <option value="WA">Washington (7)</option>
-            <option value="ID">Idaho (6)</option>
-            <option value="MA">Massachusetts (6)</option>
-            <option value="MT">Montana (6)</option>
-            <option value="ND">North Dakota (6)</option>
-            <option value="SC">South Carolina (6)</option>
-            <option value="CT">Connecticut (5)</option>
-            <option value="LA">Louisiana (5)</option>
-            <option value="NE">Nebraska (5)</option>
-            <option value="AR">Arkansas (3)</option>
-            <option value="SD">South Dakota (3)</option>
-            <option value="WY">Wyoming (3)</option>
-            <option value="DE">Delaware (2)</option>
-            <option value="ME">Maine (2)</option>
-            <option value="NH">New Hampshire (1)</option>
-          </select>
-        </label>
+        <div class="relative" id="state-dropdown">
+          <button id="state-btn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--foreground)] hover:border-[var(--primary)]">
+            <span id="state-btn-label">States: Continental US</span>
+            <span class="text-[var(--muted-foreground)]">&#9662;</span>
+          </button>
+          <div id="state-menu" class="hidden absolute left-0 sm:right-0 sm:left-auto mt-1 w-80 bg-[var(--card)] border border-[var(--border)] rounded-lg shadow-xl p-2.5 z-30 space-y-2">
+            <div class="flex items-center justify-between pb-1.5 border-b border-[var(--border)]">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Regions &amp; States</span>
+              <button id="state-clear" type="button" class="text-[11px] text-[var(--primary)] hover:underline">Continental US (All)</button>
+            </div>
+            <div id="region-pills" class="flex flex-wrap gap-1 pb-1.5 border-b border-[var(--border)]"></div>
+            <div id="state-options" class="grid grid-cols-2 gap-0.5 max-h-64 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
                 <label class="inline-flex items-center gap-1.5 bg-[var(--card)] border border-[var(--border)] rounded-md px-2 py-1">
           <span class="text-[var(--muted-foreground)] font-medium">Impact Wave:</span>
           <select id="timeline-select" class="bg-transparent font-semibold text-[var(--foreground)] focus:outline-none cursor-pointer">
@@ -228,8 +190,25 @@
 
     const BRAND_FILTERS = ["All", "Google", "Amazon AWS", "Microsoft", "Meta", "OpenAI (Stargate)", "Crusoe / Stargate", "Vantage", "QTS", "STACK", "EdgeCore", "Digital Realty", "Poolside AI", "Fermi America", "IREN", "Riot Platforms", "Cipher Digital"];
 
+    const REGIONS = {
+      "Southwest": ["TX","OK","NM","LA","AR"],
+      "Southeast": ["VA","GA","NC","SC","TN","KY","WV","AL","MS","FL"],
+      "Midwest": ["OH","IN","IA","IL","WI","MI","MN","MO","NE","KS","SD","ND"],
+      "West": ["AZ","CA","OR","WA","NV","UT","CO","WY","ID","MT"],
+      "Northeast": ["PA","NY","NJ","MD","MA","CT","DE","NH","ME"]
+    };
+    const STATE_NAMES = {
+      AL:"Alabama",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",
+      FL:"Florida",GA:"Georgia",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",
+      LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",
+      MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",
+      NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",
+      SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VA:"Virginia",WA:"Washington",
+      WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"
+    };
+
     let state = {
-      stateFilter: "ALL",
+      states: [], // empty = Continental US (All)
       mode: "full",
       showRings: true,
       ruralOnly: false,
@@ -341,14 +320,14 @@
     function filteredHubs() {
       const q = state.search.trim().toLowerCase();
       return HUBS.map(hubAtHorizon).filter(h => {
-        if (state.stateFilter !== "ALL" && h.st !== state.stateFilter) return false;
+        if (state.states.length > 0 && !state.states.includes(h.st)) return false;
         if (state.mode === "live" && h.op_c === 0) return false;
         if (state.mode !== "full" && h.active_mw === 0 && h.active_const === 0 && h.active_fte === 0) return false;
         if (state.ruralOnly && h.m_min <= 40) return false;
         if (state.criticalOnly && h.active_tier !== "Critical") return false;
         if (state.brands.length > 0 && !state.brands.some(b => h.br.includes(b))) return false;
         if (q) {
-          const hay = `${h.t} ${h.msa} ${h.br.join(" ")} ${(h.devs||[]).join(" ")}`.toLowerCase();
+          const hay = `${h.t} ${h.st} ${h.msa} ${h.br.join(" ")} ${(h.devs||[]).join(" ")}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -356,7 +335,7 @@
     }
 
     function fitViewToHubs(list) {
-      if (!list || list.length === 0 || (state.stateFilter === "ALL" && state.brands.length === 0 && !state.ruralOnly && !state.criticalOnly && !state.search.trim() && state.mode === "full")) {
+      if (!list || list.length === 0 || (state.states.length === 0 && state.brands.length === 0 && !state.ruralOnly && !state.criticalOnly && !state.search.trim() && state.mode === "full")) {
         vb = { x: 0, y: 0, w: 800, h: 740 };
         return;
       }
@@ -688,8 +667,8 @@
         return { h, x, y, r };
       });
       const labelTargets = hubMeta
-        .filter(m => showAllLabels || m.hubKey(h) === state.selectedTown || m.h.active_tier === "Critical" || (zoom >= 1.8 && m.h.m_min > 15) || zoom >= 3.0)
-        .sort((a, b) => (b.hubKey(h) === state.selectedTown ? 1 : 0) - (a.hubKey(h) === state.selectedTown ? 1 : 0) || b.h.active_mw - a.h.active_mw);
+        .filter(m => showAllLabels || hubKey(m.h) === state.selectedTown || m.h.active_tier === "Critical" || (zoom >= 1.8 && m.h.m_min > 15) || zoom >= 3.0)
+        .sort((a, b) => (hubKey(b.h) === state.selectedTown ? 1 : 0) - (hubKey(a.h) === state.selectedTown ? 1 : 0) || b.h.active_mw - a.h.active_mw);
 
       const placedBoxes = [];
       const boxOverlap = (a, b) => Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)) * Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
@@ -1048,8 +1027,59 @@
       });
     }
 
+    function renderStateBar() {
+      const lbl = document.getElementById("state-btn-label");
+      const btn = document.getElementById("state-btn");
+      const matchedRegion = Object.entries(REGIONS).find(([, arr]) => arr.length === state.states.length && arr.every(s => state.states.includes(s)));
+      if (state.states.length === 0) {
+        lbl.textContent = "States: Continental US";
+        btn.className = "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--foreground)] hover:border-[var(--primary)]";
+      } else {
+        const short = matchedRegion ? `Region: ${matchedRegion[0]}`
+          : state.states.length <= 2 ? `States: ${state.states.join(", ")}`
+          : `States: ${state.states[0]} +${state.states.length - 1}`;
+        lbl.textContent = short;
+        btn.className = "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[var(--primary)] bg-[var(--primary)]/15 font-semibold text-[var(--foreground)]";
+      }
+      const pills = document.getElementById("region-pills");
+      pills.innerHTML = Object.entries(REGIONS).map(([rName, rStates]) => {
+        const active = rStates.length === state.states.length && rStates.every(s => state.states.includes(s));
+        return `<button type="button" data-region="${rName}" class="px-2 py-0.5 rounded text-[11px] font-medium border ${active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]"}">${rName}</button>`;
+      }).join("");
+      pills.querySelectorAll("button[data-region]").forEach(b => {
+        b.onclick = () => {
+          const rStates = REGIONS[b.dataset.region];
+          const isSame = rStates.length === state.states.length && rStates.every(s => state.states.includes(s));
+          state.states = isSame ? [] : [...rStates];
+          fitViewToHubs(filteredHubs());
+          render();
+        };
+      });
+      const counts = {};
+      HUBS.forEach(h => { counts[h.st] = (counts[h.st] || 0) + 1; });
+      const sortedSt = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const opts = document.getElementById("state-options");
+      opts.innerHTML = sortedSt.map(([st, cnt]) => {
+        const chk = state.states.includes(st) ? "checked" : "";
+        return `<label class="flex items-center gap-1.5 px-1.5 py-1 rounded hover:bg-[var(--content)] cursor-pointer text-[11px] truncate">
+          <input type="checkbox" value="${st}" ${chk} class="rounded border-[var(--border)] accent-sky-400 shrink-0" />
+          <span class="truncate">${STATE_NAMES[st] || st} <span class="text-[var(--muted-foreground)]">(${cnt})</span></span>
+        </label>`;
+      }).join("");
+      opts.querySelectorAll("input[type=checkbox]").forEach(cb => {
+        cb.onchange = () => {
+          const v = cb.value;
+          if (cb.checked) { if (!state.states.includes(v)) state.states.push(v); }
+          else { state.states = state.states.filter(x => x !== v); }
+          fitViewToHubs(filteredHubs());
+          render();
+        };
+      });
+    }
+
     function render() {
       const list = filteredHubs();
+      renderStateBar();
       renderBrandBar();
       renderKPIs(list);
       renderMap(list);
@@ -1057,18 +1087,25 @@
       renderTable(list);
     }
 
-    document.getElementById("state-select").onchange = (e) => {
-      state.stateFilter = e.target.value;
+    document.getElementById("state-btn").onclick = (e) => {
+      e.stopPropagation();
+      document.getElementById("brand-menu")?.classList.add("hidden");
+      document.getElementById("state-menu").classList.toggle("hidden");
+    };
+    document.getElementById("state-menu").onclick = (e) => e.stopPropagation();
+    document.getElementById("state-clear").onclick = () => {
+      state.states = [];
       fitViewToHubs(filteredHubs());
       render();
     };
-        document.getElementById("timeline-select").onchange = (e) => {
+    document.getElementById("timeline-select").onchange = (e) => {
       state.mode = e.target.value;
       fitViewToHubs(filteredHubs());
       render();
     };
     document.getElementById("brand-btn").onclick = (e) => {
       e.stopPropagation();
+      document.getElementById("state-menu")?.classList.add("hidden");
       document.getElementById("brand-menu").classList.toggle("hidden");
     };
     document.getElementById("brand-menu").onclick = (e) => e.stopPropagation();
@@ -1078,6 +1115,8 @@
       render();
     };
     window.addEventListener("click", () => {
+      const sm = document.getElementById("state-menu");
+      if (sm && !sm.classList.contains("hidden")) sm.classList.add("hidden");
       const m = document.getElementById("brand-menu");
       if (m && !m.classList.contains("hidden")) m.classList.add("hidden");
     });
