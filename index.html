@@ -96,7 +96,10 @@
     </div>
 
     <!-- KPI Strip -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="kpi-strip"></div>
+    <div class="relative">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="kpi-strip"></div>
+      <div id="kpi-tooltip" class="hidden absolute z-30 pointer-events-none bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] rounded-lg px-3 py-2 text-xs shadow-xl max-w-xs"></div>
+    </div>
 
     <!-- Main Grid: SVG Map + Selected Hub Detail -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -153,23 +156,23 @@
     <!-- Ranked Table -->
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg overflow-hidden">
       <div class="p-3 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <h2 class="text-sm font-semibold">Service-Town Housing Impact Ranking (Deduplicated)</h2>
+        <h2 class="text-sm font-semibold">Service-Town Housing Impact Ranking <span id="table-count" class="text-xs font-normal text-[var(--muted-foreground)]"></span></h2>
         <input id="search-box" type="text" placeholder="Filter town, brand, or MSA..." class="px-2.5 py-1 text-xs rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] w-full sm:w-64" />
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">
-          <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--border)]">
+          <thead class="bg-[var(--content)] text-[var(--muted-foreground)] border-b border-[var(--border)] select-none">
             <tr>
-              <th class="py-2 px-3">Hub Town</th>
-              <th class="py-2 px-2 text-right">Pop.</th>
-              <th class="py-2 px-2 text-right">MSA (mi)</th>
-              <th class="py-2 px-2 text-right">Op. MW</th>
-              <th class="py-2 px-2 text-right">Pipeline MW</th>
-              <th class="py-2 px-2 text-right">Peak Const.</th>
-              <th class="py-2 px-2 text-right">Perm. FTEs</th>
-              <th class="py-2 px-2 text-right">WF Shock</th>
+              <th data-sort="t" class="py-2 px-3 cursor-pointer hover:text-[var(--foreground)]">Hub Town</th>
+              <th data-sort="p" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)]">Pop.</th>
+              <th data-sort="m_mi" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)]">MSA (mi)</th>
+              <th data-sort="op_mw" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)]">Op. MW</th>
+              <th data-sort="active_mw" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)]">Pipeline MW &#9662;</th>
+              <th data-sort="active_const" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)]">Peak Const.</th>
+              <th data-sort="active_fte" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)]">Perm. FTEs</th>
+              <th data-sort="active_wf" class="py-2 px-2 text-right cursor-pointer hover:text-[var(--foreground)]">WF Shock</th>
               <th class="py-2 px-3">Anchor Brands</th>
-              <th class="py-2 px-2">Grid / Hold Risk</th>
+              <th data-sort="risk_mw" class="py-2 px-2 cursor-pointer hover:text-[var(--foreground)]">Grid / Hold Risk</th>
               <th class="py-2 px-2">Tier</th>
             </tr>
           </thead>
@@ -223,7 +226,9 @@
       selectedTown: "Fort Stockton, TX",
       basemap: "dark-v11",
       housingHeat: false,
-      mapLayer: "impact"
+      mapLayer: "impact",
+      sortKey: "active_mw",
+      sortDir: -1
     };
 
     let MAPBOX_TOKEN = "pk.eyJ1IjoibG1waWNhcmQiLCJhIjoiY214cWEwYWUzMGttaTJ4cHQxb2h2dHIxdCJ9.dUJd3Oc0SqjWCGuSsWDujg";
@@ -375,7 +380,12 @@
           if (!hay.includes(q)) return false;
         }
         return true;
-      }).sort((a, b) => b.active_mw - a.active_mw || b.active_wf - a.active_wf);
+      }).sort((a, b) => {
+        const k = state.sortKey || "active_mw";
+        const d = state.sortDir || -1;
+        if (k === "t") return d * a.t.localeCompare(b.t);
+        return d * ((a[k] ?? 0) - (b[k] ?? 0)) || (b.active_mw - a.active_mw);
+      });
     }
 
     function fitViewToHubs(list) {
@@ -462,8 +472,17 @@
       const totConst = list.reduce((s, h) => s + h.active_const, 0);
       const totRiskMW = list.reduce((s, h) => s + (h.risk_mw || 0), 0);
       const totRiskFTE = list.reduce((s, h) => s + (h.risk_fte || 0), 0);
+      const opMW = list.reduce((s, h) => s + (h.op_mw || 0), 0);
+      const exFTE = list.reduce((s, h) => s + (h.ex_fte || 0), 0);
       const critCount = list.filter(h => h.active_tier === "Critical").length;
+      const highCount = list.filter(h => h.active_tier === "High").length;
+      const modCount = list.filter(h => h.active_tier === "Moderate").length;
+      const metCount = list.filter(h => h.active_tier === "Metro-Absorbed").length;
+      const holdMW = list.filter(h => h.risk_status === "On Hold").reduce((s, h) => s + (h.risk_mw || 0), 0);
+      const queueMW = Math.max(0, totRiskMW - holdMW);
       const avgAff = list.length ? Math.round(list.reduce((s, h) => s + (h.aff || 1625), 0) / list.length) : 1625;
+      const avgPay = list.length ? Math.round(list.reduce((s, h) => s + (h.pay || 65000), 0) / list.length) : 65000;
+      const topSurge = [...list].sort((a, b) => b.active_const - a.active_const).slice(0, 3);
 
       const waveTitle = state.mode === "live" ? "Operational Capacity"
                       : state.mode === "2027" ? "Capacity Through 2027"
@@ -475,10 +494,8 @@
         ? "bg-[var(--card)] border-2 border-[var(--error)] rounded-lg p-3 cursor-pointer hover:bg-[var(--content)] transition-colors"
         : "bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 cursor-pointer hover:border-[var(--primary)] transition-colors";
 
-      const critTip = "Critical Housing-Stress Hub = Non-metro town (>35 min from MSA) where estimated workers (50% peak construction + permanent FTEs) are ≥25% of town population, or ≥1,000 MW is >60 min from a metro.";
-
       document.getElementById("kpi-strip").innerHTML = `
-        <div id="kpi-hubs-tile" title="${critTip}" class="${hubCardCls}">
+        <div id="kpi-hubs-tile" data-kpi="0" class="${hubCardCls}">
           <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
             <span>Matching Service Hubs &#9432;</span>
             <span class="text-[var(--primary)] font-medium">${state.criticalOnly ? "Critical Only ✓" : (critCount > 0 ? "Filter Critical ↗" : "0 Critical")}</span>
@@ -486,22 +503,71 @@
           <div class="text-lg font-semibold mt-0.5 tabular-nums">${list.length.toLocaleString()}</div>
           <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${critCount} Critical housing-stress hubs (≥25% pop shock)</div>
         </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">${waveTitle}</div>
+        <div data-kpi="1" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 cursor-help hover:border-[var(--primary)]/60 transition-colors">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>${waveTitle} &#9432;</span>
+          </div>
           <div class="text-lg font-semibold mt-0.5 tabular-nums">${Math.round(totMW).toLocaleString()} MW</div>
           <div class="text-xs ${totRiskMW > 0 ? "text-amber-400" : "text-[var(--muted-foreground)]"} mt-0.5">${(totMW/1000).toFixed(1)} GW active &bull; ${(totRiskMW/1000).toFixed(1)} GW ${state.excludeRisk ? "excluded" : "at grid/hold risk"}</div>
         </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3" title="Standard housing affordability rule: workers can spend at most 30% of gross pay on rent/mortgage.">
-          <div class="text-xs text-[var(--muted-foreground)]">Est. Permanent FTEs</div>
+        <div data-kpi="2" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 cursor-help hover:border-[var(--primary)]/60 transition-colors">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>Est. Permanent FTEs &#9432;</span>
+          </div>
           <div class="text-lg font-semibold mt-0.5 tabular-nums">${totFTE.toLocaleString()}</div>
           <div class="text-xs text-[var(--muted-foreground)] mt-0.5">~$${avgAff.toLocaleString()}/mo budget &bull; <span class="${totRiskFTE > 0 ? "text-amber-400" : ""}">${totRiskFTE.toLocaleString()} FTEs ${state.excludeRisk ? "excluded" : "at risk"}</span></div>
         </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">Est. Peak Construction</div>
+        <div data-kpi="3" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 cursor-help hover:border-[var(--primary)]/60 transition-colors">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>Est. Peak Construction &#9432;</span>
+          </div>
           <div class="text-lg font-semibold mt-0.5 tabular-nums">${state.mode === "live" ? "N/A (Ops Only)" : totConst.toLocaleString()}</div>
           <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Temporary surge workforce</div>
         </div>
       `;
+      const kpiTips = [
+        `<div class="font-semibold mb-1">Housing Stress Breakdown</div>
+         <div class="space-y-0.5">
+           <div class="flex justify-between gap-4"><span class="text-red-400">Critical (≥25% shock):</span><span class="font-mono">${critCount}</span></div>
+           <div class="flex justify-between gap-4"><span class="text-orange-400">High (5–25% shock):</span><span class="font-mono">${highCount}</span></div>
+           <div class="flex justify-between gap-4"><span class="text-yellow-300">Moderate (1–5% shock):</span><span class="font-mono">${modCount}</span></div>
+           <div class="flex justify-between gap-4"><span class="text-emerald-400">Metro-Absorbed (&le;35m MSA):</span><span class="font-mono">${metCount}</span></div>
+         </div>
+         <div class="text-[10px] text-[var(--primary)] mt-1.5">Click tile to toggle Critical-only filter</div>`,
+        `<div class="font-semibold mb-1">Capacity &amp; Grid Risk Mix</div>
+         <div class="space-y-0.5">
+           <div class="flex justify-between gap-4"><span class="text-emerald-400">Operational (Live):</span><span class="font-mono">${Math.round(opMW).toLocaleString()} MW</span></div>
+           <div class="flex justify-between gap-4"><span class="text-sky-300">Active Pipeline:</span><span class="font-mono">${Math.round(Math.max(0, totMW - opMW)).toLocaleString()} MW</span></div>
+           <div class="flex justify-between gap-4"><span class="text-amber-300">Queue Risk (Planned):</span><span class="font-mono">${Math.round(queueMW).toLocaleString()} MW</span></div>
+           <div class="flex justify-between gap-4"><span class="text-red-400">On Hold / Paused:</span><span class="font-mono">${Math.round(holdMW).toLocaleString()} MW</span></div>
+         </div>`,
+        `<div class="font-semibold mb-1">Workforce &amp; Affordability</div>
+         <div class="space-y-0.5">
+           <div class="flex justify-between gap-4"><span class="text-emerald-400">Live Operations FTEs:</span><span class="font-mono">${exFTE.toLocaleString()}</span></div>
+           <div class="flex justify-between gap-4"><span class="text-sky-300">Incoming Pipeline FTEs:</span><span class="font-mono">${Math.max(0, totFTE - exFTE).toLocaleString()}</span></div>
+           <div class="flex justify-between gap-4"><span class="text-amber-300">FTEs at Grid/Hold Risk:</span><span class="font-mono">${totRiskFTE.toLocaleString()}</span></div>
+           <div class="flex justify-between gap-4"><span class="text-[var(--muted-foreground)]">Avg Pay / 30% Rent Cap:</span><span class="font-mono">$${avgPay.toLocaleString()} / $${avgAff.toLocaleString()}</span></div>
+         </div>`,
+        `<div class="font-semibold mb-1">Construction Surge (~2.0 / MW)</div>
+         <div class="text-[var(--muted-foreground)] mb-1">Temporary multi-year trades &amp; lodging demand:</div>
+         <div class="space-y-0.5">
+           ${topSurge.map(h => `<div class="flex justify-between gap-4"><span>${h.t}, ${h.st}</span><span class="font-mono">${h.active_const.toLocaleString()}</span></div>`).join("")}
+         </div>`
+      ];
+      const kTip = document.getElementById("kpi-tooltip");
+      const kStrip = document.getElementById("kpi-strip");
+      kStrip.querySelectorAll("[data-kpi]").forEach(card => {
+        card.onmouseenter = () => {
+          const idx = Number(card.dataset.kpi);
+          kTip.innerHTML = kpiTips[idx];
+          kTip.classList.remove("hidden");
+          const cRect = card.getBoundingClientRect();
+          const sRect = kStrip.getBoundingClientRect();
+          kTip.style.left = Math.min(sRect.width - 260, Math.max(0, cRect.left - sRect.left)) + "px";
+          kTip.style.top = (cRect.height + 6) + "px";
+        };
+        card.onmouseleave = () => kTip.classList.add("hidden");
+      });
       document.getElementById("kpi-hubs-tile").onclick = () => {
         if (!state.criticalOnly && critCount === 0) return;
         state.criticalOnly = !state.criticalOnly;
@@ -632,15 +698,7 @@
         });
       }
 
-      // Metro reference labels (only in Counties Only mode so they don't collide with Mapbox labels)
-      if (state.basemap === "none") {
-        METROS.forEach(m => {
-          const [x, y] = proj(m.lat, m.lon);
-          const s = 5 * mScale;
-          html += `<rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}" fill="var(--muted-foreground)" opacity="0.6" />`;
-          html += `<text x="${x+5*mScale}" y="${y+3*mScale}" font-size="${(10.5 * mScale).toFixed(1)}" font-weight="600" fill="var(--muted-foreground)" opacity="0.9" pointer-events="none">${m.n}</text>`;
-        });
-      }
+      // Metro reference landmarks are rendered in the unified label layer below
 
       const allProjs = [];
       if (state.mapLayer === "impact") {
@@ -760,10 +818,33 @@
         return Math.hypot(nx - cx, ny - cy) < cr + 2.0 * mScale;
       };
 
+      // Major Metro Landmarks (Editorial Serif + Warm Gold-Ivory + Diamond Marker, always distinct from DC towns)
+      const PRIMARY_METROS = new Set(["DFW","Houston","Austin","San Antonio","El Paso","OKC","Tulsa","Albuquerque","New Orleans","Baton Rouge","Phoenix","Tucson","Columbus","Cleveland","Cincinnati","Washington","Richmond","Virginia Beach","Atlanta","Savannah","New York","Philadelphia","Boston","Pittsburgh","Baltimore","Miami","Tampa","Orlando","Jacksonville","Charlotte","Raleigh","Nashville","Memphis","Louisville","Birmingham","Chicago","Indianapolis","Des Moines","Milwaukee","Detroit","Minneapolis","Kansas City","St. Louis","Omaha","Sioux Falls","Fargo","San Jose","San Francisco","Los Angeles","Sacramento","Portland","Seattle","Las Vegas","Reno","Salt Lake City","Denver","Cheyenne","Boise City","Billings"]);
+      const metroColor = isLightMap ? "#1e293b" : "#fde68a";
+      const metroStroke = isLightMap ? "#ffffff" : "#090d16";
+      const placedMetroNames = new Set();
+      const metroFont = (zoom < 2.2 ? 9.8 : 10.6) * mScale;
+      const mlh = 12.5 * mScale;
+      METROS.forEach(m => {
+        if (zoom < 2.2 && !PRIMARY_METROS.has(m.n)) return;
+        const [mx, my] = proj(m.lat, m.lon);
+        if (mx < vxMin || mx > vxMax || my < vyMin || my > vyMax) return;
+        const mLabel = m.n.toUpperCase();
+        const mlw = mLabel.length * 6.5 * mScale + 6 * mScale;
+        const d = 3.2 * mScale;
+        const box = { x1: mx + 5 * mScale, y1: my - mlh * 0.55, x2: mx + 5 * mScale + mlw, y2: my + mlh * 0.45 };
+        if (placedBoxes.some(pb => boxOverlap(box, pb) > 0)) return;
+        placedBoxes.push(box);
+        placedMetroNames.add(m.n.toLowerCase());
+        html += `<polygon points="${mx.toFixed(1)},${(my-d).toFixed(1)} ${(mx+d).toFixed(1)},${my.toFixed(1)} ${mx.toFixed(1)},${(my+d).toFixed(1)} ${(mx-d).toFixed(1)},${my.toFixed(1)}" fill="${metroColor}" stroke="${metroStroke}" stroke-width="${(0.9*mScale).toFixed(2)}" opacity="0.92" pointer-events="none" />`;
+        html += `<text x="${(mx + 6 * mScale).toFixed(1)}" y="${(my + 3.4 * mScale).toFixed(1)}" font-family="Georgia, 'Times New Roman', serif" font-size="${metroFont.toFixed(1)}" font-weight="700" letter-spacing="${(0.65 * mScale).toFixed(2)}" fill="${metroColor}" stroke="${metroStroke}" stroke-width="${(3.4 * mScale).toFixed(2)}" stroke-linejoin="round" style="paint-order:stroke" opacity="0.95" pointer-events="none">${mLabel}</text>`;
+      });
+
       const fontSize = 9.5 * mScale;
       const lh = 11.5 * mScale;
       labelTargets.forEach(({ h, x, y, r }) => {
         const isSel = hubKey(h) === state.selectedTown;
+        if (!isSel && placedMetroNames.has(h.t.toLowerCase())) return;
         const lw = h.t.length * 5.7 * mScale + 5 * mScale;
         const pad = r + 4.5 * mScale;
         const cands = [
@@ -1117,6 +1198,18 @@
     }
 
     function renderTable(list) {
+      const tc = document.getElementById("table-count");
+      if (tc) tc.textContent = `(${list.length.toLocaleString()} hubs)`;
+      document.querySelectorAll("th[data-sort]").forEach(th => {
+        const k = th.dataset.sort;
+        const base = th.textContent.replace(/ [▴▾]$/, "");
+        th.textContent = k === state.sortKey ? `${base} ${state.sortDir === -1 ? "▾" : "▴"}` : base;
+        th.onclick = () => {
+          if (state.sortKey === k) state.sortDir *= -1;
+          else { state.sortKey = k; state.sortDir = k === "t" ? 1 : -1; }
+          render();
+        };
+      });
       const tbody = document.getElementById("hub-tbody");
       tbody.innerHTML = list.map(h => {
         const isSel = hubKey(h) === state.selectedTown;
