@@ -112,15 +112,18 @@
     <!-- Main Grid: SVG Map + Selected Hub Detail -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
       <!-- Map Card -->
-      <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex flex-col">
+      <div id="map-card" class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 flex flex-col">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] mb-2">
           <span><span class="hidden sm:inline">Click a hub or site to inspect &bull; Double-click map to zoom in</span><span class="sm:hidden">Tap a hub to inspect &bull; Pinch/drag map</span></span>
-          <div id="map-legend-items" class="flex flex-wrap items-center gap-2 sm:gap-3">
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--error)] inline-block"></span> Critical</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--warning)] inline-block"></span> High</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--chart-1)] inline-block"></span> Moderate</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--muted-foreground)] inline-block opacity-50"></span> Metro</span>
-            <span class="hidden sm:inline-flex items-center gap-1.5 pl-2 border-l border-[var(--border)] text-[11px]"><span class="w-2 h-2 rounded-full border border-slate-400 inline-block"></span>500MW <span class="w-3 h-3 rounded-full border border-slate-400 inline-block"></span>2.5GW <span class="w-4 h-4 rounded-full border border-slate-400 inline-block"></span>10GW</span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div id="map-legend-items" class="flex flex-wrap items-center gap-2 sm:gap-3">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--error)] inline-block"></span> Critical</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--warning)] inline-block"></span> High</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--chart-1)] inline-block"></span> Moderate</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[var(--muted-foreground)] inline-block opacity-50"></span> Metro</span>
+              <span class="hidden sm:inline-flex items-center gap-1.5 pl-2 border-l border-[var(--border)] text-[11px]"><span class="w-2 h-2 rounded-full border border-slate-400 inline-block"></span>500MW <span class="w-3 h-3 rounded-full border border-slate-400 inline-block"></span>2.5GW <span class="w-4 h-4 rounded-full border border-slate-400 inline-block"></span>10GW</span>
+            </div>
+            <button id="reopen-panel-btn" type="button" class="hidden px-2.5 py-1 rounded border border-[var(--primary)]/50 bg-[var(--primary)]/15 text-[var(--foreground)] font-medium hover:bg-[var(--primary)]/25 transition-colors">Credit &amp; Hub Panel &#9666;</button>
           </div>
         </div>
         <div class="relative w-full overflow-hidden rounded border border-[var(--border)] bg-[var(--content)]">
@@ -237,7 +240,9 @@
       brands: [], // empty = All
       search: "",
       selectedTown: "Fort Stockton, TX",
+      panelOpen: true,
       detailTab: "credit",
+      compareMode: false,
       selectedOperatorId: null,
       newsFilter: "all",
       basemap: "dark-v11",
@@ -448,6 +453,7 @@
       const h = HUBS.find(x => hubKey(x) === townName || x.t === townName);
       if (!h) return;
       state.selectedTown = townName;
+      state.panelOpen = true;
       state.detailTab = "hub";
       const [px, py] = proj(h.lat, h.lon);
       if (vb.w > 240) {
@@ -1010,6 +1016,7 @@
           if (didDrag) return;
           e.stopPropagation();
           state.selectedTown = el.dataset.town;
+          state.panelOpen = true;
           state.detailTab = "hub";
           render();
         };
@@ -1059,6 +1066,7 @@
           const item = allProjs[Number(el.dataset.projIdx)];
           if (item) {
             state.selectedTown = hubKey(item.h);
+            state.panelOpen = true;
             state.detailTab = "hub";
             render();
           }
@@ -1311,8 +1319,22 @@
     }
 
     function renderDetail(list) {
-      let h = list.find(x => hubKey(x) === state.selectedTown) || list[0];
+      const mapCard = document.getElementById("map-card");
       const panel = document.getElementById("detail-panel");
+      const reopenBtn = document.getElementById("reopen-panel-btn");
+
+      if (mapCard) {
+        mapCard.classList.toggle("lg:col-span-2", state.panelOpen);
+        mapCard.classList.toggle("lg:col-span-3", !state.panelOpen);
+      }
+      if (panel) panel.classList.toggle("hidden", !state.panelOpen);
+      if (reopenBtn) {
+        reopenBtn.classList.toggle("hidden", state.panelOpen);
+        reopenBtn.onclick = () => { state.panelOpen = true; renderDetail(list); };
+      }
+      if (!state.panelOpen) return;
+
+      let h = list.find(x => hubKey(x) === state.selectedTown) || list[0];
       if (!h && state.detailTab === "hub") {
         panel.innerHTML = `<div class="text-xs text-[var(--muted-foreground)]">No towns match your current filter.</div>`;
         return;
@@ -1325,13 +1347,22 @@
             <button id="tab-credit" type="button" class="px-2.5 py-1 rounded font-medium transition-colors ${state.detailTab === "credit" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">Credit &amp; News</button>
             <button id="tab-hub" type="button" class="px-2.5 py-1 rounded font-medium transition-colors ${state.detailTab === "hub" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">${h ? `Hub: ${h.t}` : "Hub Drill-Down"}</button>
           </div>
-          <span class="text-[10px] text-[var(--muted-foreground)]">${CREDIT_DATA ? `Updated ${CREDIT_DATA.generated_at.slice(0,10)}` : "Loading credit feed..."}</span>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] text-[var(--muted-foreground)] hidden sm:inline">${CREDIT_DATA ? `${CREDIT_DATA.generated_at.slice(0,10)}` : ""}</span>
+            <button id="close-detail-panel" type="button" title="Collapse panel &amp; expand map full-width" class="w-6 h-6 inline-flex items-center justify-center rounded border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--primary)] text-xs leading-none">&times;</button>
+          </div>
         </div>
       `;
+
+      const bindClose = () => {
+        const cb = document.getElementById("close-detail-panel");
+        if (cb) cb.onclick = () => { state.panelOpen = false; renderDetail(list); };
+      };
 
       if (state.detailTab === "credit") {
         if (!CREDIT_DATA) {
           panel.innerHTML = `${tabBar}<div class="py-8 text-center text-xs text-[var(--muted-foreground)]">Loading live equity, SEC EDGAR &amp; credit news...</div>`;
+          bindClose();
           document.getElementById("tab-hub").onclick = () => { state.detailTab = "hub"; renderDetail(list); };
           return;
         }
@@ -1346,16 +1377,46 @@
         const chgCls = eq.change_pct > 0 ? "text-emerald-400" : eq.change_pct < 0 ? "text-red-400" : "text-[var(--muted-foreground)]";
         const chgStr = eq.change_pct != null ? `${eq.change_pct >= 0 ? "+" : ""}${eq.change_pct.toFixed(2)}%` : "";
 
-        // Operator quick-select pills (prioritize top brands + watch/at_risk neoclouds)
-        const pillOps = CREDIT_DATA.operators.slice(0, 10);
-        const pillsHtml = pillOps.map(o => {
-          const active = o.id === op.id;
-          const b = creditBandMeta(o);
-          const dotCol = o.credit_band === "at_risk" ? "bg-red-400" : o.credit_band === "watch" ? "bg-amber-400" : o.credit_band === "strong" ? "bg-emerald-400" : "bg-sky-400";
-          return `<button data-op-id="${o.id}" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] border transition-colors ${active ? "bg-[var(--primary)]/20 border-[var(--primary)] text-[var(--foreground)] font-semibold" : "bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">
-            <span class="w-1.5 h-1.5 rounded-full ${dotCol}"></span>${o.name.split(" ")[0]}${o.ticker ? ` <span class="opacity-70">${o.ticker}</span>` : ""}
-          </button>`;
+        const opOptionsHtml = CREDIT_DATA.operators.map(o => {
+          const sel = o.id === op.id ? "selected" : "";
+          const tag = o.ticker ? `${o.ticker} · ${o.sp_rating}` : `Private · ${creditBandMeta(o).label}`;
+          return `<option value="${o.id}" ${sel}>${o.name} (${tag})</option>`;
         }).join("");
+
+        const compareTableHtml = `
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--content)] overflow-hidden">
+            <div class="max-h-64 overflow-y-auto">
+              <table class="w-full text-[11px] text-left">
+                <thead class="bg-[var(--background)] text-[var(--muted-foreground)] border-b border-[var(--border)] sticky top-0">
+                  <tr>
+                    <th class="py-1.5 px-2 font-medium">Operator</th>
+                    <th class="py-1.5 px-1.5 font-medium text-right">Stock</th>
+                    <th class="py-1.5 px-1.5 font-medium">Rating / Band</th>
+                    <th class="py-1.5 px-2 font-medium text-right">LT Debt</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]/60">
+                  ${CREDIT_DATA.operators.map(o => {
+                    const bm = creditBandMeta(o);
+                    const oeq = o.equity || {};
+                    const osec = o.sec || {};
+                    const isAct = o.id === op.id;
+                    const pxTxt = o.ticker && oeq.price != null ? `$${oeq.price.toFixed(0)}` : "Priv.";
+                    const chgTxt = o.ticker && oeq.change_pct != null ? ` <span class="${oeq.change_pct >= 0 ? "text-emerald-400" : "text-red-400"}">${oeq.change_pct >= 0 ? "+" : ""}${oeq.change_pct.toFixed(1)}%</span>` : "";
+                    return `
+                      <tr data-cmp-op="${o.id}" class="cursor-pointer hover:bg-[var(--background)] transition-colors ${isAct ? "bg-[var(--primary)]/10" : ""}">
+                        <td class="py-1.5 px-2 font-medium text-[var(--foreground)] truncate max-w-[115px]">${o.name.replace(" (Alphabet)", "").replace(" Data Centers", "").replace(" Platforms", "")}</td>
+                        <td class="py-1.5 px-1.5 text-right font-mono tabular-nums whitespace-nowrap">${pxTxt}${chgTxt}</td>
+                        <td class="py-1.5 px-1.5 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded border text-[9px] font-semibold ${bm.cls}">${o.sp_rating.replace("Private (NR)", "NR")} · ${bm.label}</span></td>
+                        <td class="py-1.5 px-2 text-right font-mono tabular-nums text-[var(--muted-foreground)]">${osec.long_term_debt_b != null ? `$${osec.long_term_debt_b}B` : "—"}</td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
 
         const allNews = CREDIT_DATA.news || [];
         const filteredNews = allNews.filter(n => {
@@ -1366,77 +1427,86 @@
         });
 
         panel.innerHTML = `
-          <div class="space-y-3">
+          <div class="space-y-2.5">
             ${tabBar}
 
-            <!-- Macro Credit Benchmark (FRED) -->
+            <!-- Macro Credit Benchmark (FRED) with hover explanations -->
             <div class="grid grid-cols-3 gap-1.5 text-[11px]">
-              <div class="px-2 py-1.5 rounded bg-[var(--content)] border border-[var(--border)]">
-                <div class="text-[10px] text-[var(--muted-foreground)]">10Y UST</div>
+              <div class="px-2 py-1.5 rounded bg-[var(--content)] border border-[var(--border)] cursor-help" title="10-Year US Treasury Yield (FRED: DGS10) — the risk-free benchmark rate used to price corporate &amp; data-center project debt.">
+                <div class="text-[10px] text-[var(--muted-foreground)] flex items-center justify-between"><span>10Y UST</span><span>&#9432;</span></div>
                 <div class="font-semibold tabular-nums">${ust}</div>
               </div>
-              <div class="px-2 py-1.5 rounded bg-[var(--content)] border border-[var(--border)]">
-                <div class="text-[10px] text-[var(--muted-foreground)]">IG Corp OAS</div>
+              <div class="px-2 py-1.5 rounded bg-[var(--content)] border border-[var(--border)] cursor-help" title="Investment-Grade Corporate Option-Adjusted Spread (FRED: BAMLC0A0CM) — extra yield in bps that IG hyperscalers (Google, Microsoft, Meta) pay over Treasuries.">
+                <div class="text-[10px] text-[var(--muted-foreground)] flex items-center justify-between"><span>IG Corp OAS</span><span>&#9432;</span></div>
                 <div class="font-semibold tabular-nums text-sky-300">${ig}</div>
               </div>
-              <div class="px-2 py-1.5 rounded bg-[var(--content)] border border-[var(--border)]">
-                <div class="text-[10px] text-[var(--muted-foreground)]">HY Corp OAS</div>
+              <div class="px-2 py-1.5 rounded bg-[var(--content)] border border-[var(--border)] cursor-help" title="High-Yield (Non-Investment-Grade) Corporate Option-Adjusted Spread (FRED: BAMLH0A0HYM2) — extra yield in bps that leveraged/sub-IG borrowers like CoreWeave pay over Treasuries. Rising bps = tighter credit.">
+                <div class="text-[10px] text-[var(--muted-foreground)] flex items-center justify-between"><span>HY Corp OAS</span><span>&#9432;</span></div>
                 <div class="font-semibold tabular-nums text-amber-300">${hy}</div>
               </div>
             </div>
 
-            <!-- Operator Quick Pills -->
-            <div class="flex flex-wrap gap-1">${pillsHtml}</div>
-
-            <!-- Featured Operator Financial & Credit Card -->
-            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2 text-xs">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-sm font-semibold text-[var(--foreground)]">${op.name}</span>
-                    <span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[9px] uppercase tracking-wide text-[var(--muted-foreground)]">${op.entity_type.replace("_", " ")}</span>
-                  </div>
-                  <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">
-                    S&amp;P: <span class="text-[var(--foreground)] font-medium">${op.sp_rating}</span> &bull; Moody's: <span class="text-[var(--foreground)] font-medium">${op.moodys_rating}</span>
-                  </div>
-                </div>
-                <div class="text-right shrink-0">
-                  ${op.ticker && eq.price != null
-                    ? `<div class="font-mono font-bold text-sm tabular-nums">$${eq.price.toFixed(2)} <span class="text-[11px] ${chgCls}">${chgStr}</span></div>
-                       <div class="text-[10px] text-[var(--muted-foreground)]">${op.ticker} &bull; ${eq.as_of || "Daily"}</div>`
-                    : `<div class="text-xs font-semibold text-[var(--muted-foreground)]">Private Entity</div>`}
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between gap-2 pt-1 border-t border-[var(--border)]/60">
-                <span class="px-2 py-0.5 rounded border text-[10px] font-semibold ${band.cls}">${band.label}</span>
-                <span class="text-[11px] text-[var(--foreground)] text-right">${op.bond_trading_summary}</span>
-              </div>
-
-              <div class="grid grid-cols-3 gap-1.5 pt-1 text-[11px]">
-                <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--border)]">
-                  <div class="text-[10px] text-[var(--muted-foreground)]">LT Debt (SEC)</div>
-                  <div class="font-semibold tabular-nums">${sec.long_term_debt_b != null ? `$${sec.long_term_debt_b}B` : "—"}</div>
-                </div>
-                <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--border)]">
-                  <div class="text-[10px] text-[var(--muted-foreground)]">Cash (SEC)</div>
-                  <div class="font-semibold tabular-nums">${sec.cash_b != null ? `$${sec.cash_b}B` : "—"}</div>
-                </div>
-                <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--border)]">
-                  <div class="text-[10px] text-[var(--muted-foreground)]">Latest Filing</div>
-                  ${sec.latest_8k_or_10q
-                    ? `<a href="${sec.latest_8k_or_10q.url}" target="_blank" rel="noopener" class="font-semibold text-[var(--primary)] hover:underline">${sec.latest_8k_or_10q.form} &#8599;</a>`
-                    : `<span class="text-[var(--muted-foreground)]">—</span>`}
-                </div>
-              </div>
-
-              <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">
-                <span class="text-[var(--foreground)] font-medium">Capital Backers:</span> ${op.capital_backers}
-              </div>
-              <div class="text-[11px] text-[var(--muted-foreground)] leading-snug italic">
-                ${op.risk_note}
-              </div>
+            <!-- Company Dropdown + Compare Ratings Toggle -->
+            <div class="flex items-center gap-1.5">
+              <select id="op-select" aria-label="Select Data Center Operator" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] text-xs font-medium">
+                ${opOptionsHtml}
+              </select>
+              <button id="toggle-compare-ops" type="button" class="px-2.5 py-1.5 rounded-md border text-[11px] font-medium whitespace-nowrap transition-colors ${state.compareMode ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--content)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]"}">
+                ${state.compareMode ? "Hide Compare" : "Compare All"}
+              </button>
             </div>
+
+            ${state.compareMode ? compareTableHtml : `
+              <!-- Featured Operator Financial & Credit Card -->
+              <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2 text-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-sm font-semibold text-[var(--foreground)]">${op.name}</span>
+                      <span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[9px] uppercase tracking-wide text-[var(--muted-foreground)]">${op.entity_type.replace("_", " ")}</span>
+                    </div>
+                    <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">
+                      S&amp;P: <span class="text-[var(--foreground)] font-medium">${op.sp_rating}</span> &bull; Moody's: <span class="text-[var(--foreground)] font-medium">${op.moodys_rating}</span>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    ${op.ticker && eq.price != null
+                      ? `<div class="font-mono font-bold text-sm tabular-nums">$${eq.price.toFixed(2)} <span class="text-[11px] ${chgCls}">${chgStr}</span></div>
+                         <div class="text-[10px] text-[var(--muted-foreground)]">${op.ticker} &bull; ${eq.as_of || "Daily"}</div>`
+                      : `<div class="text-xs font-semibold text-[var(--muted-foreground)]">Private Entity</div>`}
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-1 border-t border-[var(--border)]/60">
+                  <span class="px-2 py-0.5 rounded border text-[10px] font-semibold ${band.cls}">${band.label}</span>
+                  <span class="text-[11px] text-[var(--foreground)] text-right">${op.bond_trading_summary}</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-1.5 pt-1 text-[11px]">
+                  <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--border)]">
+                    <div class="text-[10px] text-[var(--muted-foreground)]">LT Debt (SEC)</div>
+                    <div class="font-semibold tabular-nums">${sec.long_term_debt_b != null ? `$${sec.long_term_debt_b}B` : "—"}</div>
+                  </div>
+                  <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--border)]">
+                    <div class="text-[10px] text-[var(--muted-foreground)]">Cash (SEC)</div>
+                    <div class="font-semibold tabular-nums">${sec.cash_b != null ? `$${sec.cash_b}B` : "—"}</div>
+                  </div>
+                  <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--border)]">
+                    <div class="text-[10px] text-[var(--muted-foreground)]">Latest Filing</div>
+                    ${sec.latest_8k_or_10q
+                      ? `<a href="${sec.latest_8k_or_10q.url}" target="_blank" rel="noopener" class="font-semibold text-[var(--primary)] hover:underline">${sec.latest_8k_or_10q.form} &#8599;</a>`
+                      : `<span class="text-[var(--muted-foreground)]">—</span>`}
+                  </div>
+                </div>
+
+                <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">
+                  <span class="text-[var(--foreground)] font-medium">Capital Backers:</span> ${op.capital_backers}
+                </div>
+                <div class="text-[11px] text-[var(--muted-foreground)] leading-snug italic">
+                  ${op.risk_note}
+                </div>
+              </div>
+            `}
 
             <!-- Credit & Financing News Feed -->
             <div class="space-y-1.5">
@@ -1472,9 +1542,23 @@
           </div>
         `;
 
+        bindClose();
         document.getElementById("tab-hub").onclick = () => { state.detailTab = "hub"; renderDetail(list); };
-        panel.querySelectorAll("[data-op-id]").forEach(btn => {
-          btn.onclick = () => { state.selectedOperatorId = btn.dataset.opId; renderDetail(list); };
+        document.getElementById("op-select").onchange = (e) => {
+          state.selectedOperatorId = e.target.value;
+          state.compareMode = false;
+          renderDetail(list);
+        };
+        document.getElementById("toggle-compare-ops").onclick = () => {
+          state.compareMode = !state.compareMode;
+          renderDetail(list);
+        };
+        panel.querySelectorAll("[data-cmp-op]").forEach(row => {
+          row.onclick = () => {
+            state.selectedOperatorId = row.dataset.cmpOp;
+            state.compareMode = false;
+            renderDetail(list);
+          };
         });
         panel.querySelectorAll("[data-news-f]").forEach(btn => {
           btn.onclick = () => { state.newsFilter = btn.dataset.newsF; renderDetail(list); };
@@ -1603,6 +1687,7 @@
           </div>
         </div>
       `;
+      bindClose();
       document.getElementById("tab-credit").onclick = () => { state.detailTab = "credit"; renderDetail(list); };
       panel.querySelectorAll("[data-jump-op]").forEach(btn => {
         btn.onclick = () => { state.selectedOperatorId = btn.dataset.jumpOp; state.detailTab = "credit"; renderDetail(list); };
