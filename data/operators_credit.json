@@ -1,0 +1,897 @@
+{
+  "generated_at": "2026-12-18 15:38 UTC",
+  "sources": {
+    "equity": "Tiingo EOD / Yahoo Finance (Daily)",
+    "sec": "SEC EDGAR data.sec.gov (picard@oxygenre.com)",
+    "credit_macro": "St. Louis Fed FRED (DGS10, IG OAS, HY OAS)",
+    "news": "Google News RSS"
+  },
+  "macro": {
+    "ust_10y": {
+      "series": "DGS10",
+      "label": "10Y US Treasury",
+      "value": 4.9,
+      "as_of": "2026-12-16"
+    },
+    "ig_oas": {
+      "series": "BAMLC0A0CM",
+      "label": "US IG Corp OAS",
+      "value": 1.03,
+      "as_of": "2026-12-16"
+    },
+    "hy_oas": {
+      "series": "BAMLH0A0HYM2",
+      "label": "US HY Corp OAS",
+      "value": 3.89,
+      "as_of": "2026-12-16"
+    }
+  },
+  "operators": [
+    {
+      "id": "google",
+      "name": "Google (Alphabet)",
+      "aliases": [
+        "Google",
+        "Google LLC",
+        "Google / Tallgrass Energy / Related Digital",
+        "Google / Related Digital"
+      ],
+      "entity_type": "hyperscaler",
+      "ticker": "GOOGL",
+      "cik": "0001652044",
+      "is_public": true,
+      "sp_rating": "AA+",
+      "moodys_rating": "Aa2",
+      "credit_band": "strong",
+      "bond_trading_summary": "IG Benchmark \u00b7 10Y notes ~+52 bps over UST",
+      "capital_backers": "Self-funded balance sheet; co-dev partners Intersect (acq. by Alphabet), Crusoe, AES",
+      "funding_status": "healthy",
+      "risk_note": "Fortress IG balance sheet; partner-led behind-the-meter power & build-to-suit campuses.",
+      "equity": {
+        "price": 279.14,
+        "change_pct": 3.83,
+        "as_of": "2026-12-18",
+        "source": "Yahoo Finance (Daily)"
+      },
+      "sec": {
+        "latest_filing": {
+          "form": "8-K",
+          "date": "2026-11-24",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm"
+        },
+        "latest_8k_or_10q": {
+          "form": "10-Q",
+          "date": "2026-10-29",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
+        },
+        "long_term_debt_b": 49.09,
+        "cash_b": 56.33
+      }
+    },
+    {
+      "id": "aws",
+      "name": "Amazon AWS",
+      "aliases": [
+        "Amazon AWS",
+        "Amazon Web Services",
+        "Amazon Web Services / NorthPoint",
+        "Homer City Redevelopment / AWS",
+        "Amazon AWS / Panattoni"
+      ],
+      "entity_type": "hyperscaler",
+      "ticker": "AMZN",
+      "cik": "0001018724",
+      "is_public": true,
+      "sp_rating": "AA",
+      "moodys_rating": "A1",
+      "credit_band": "strong",
+      "bond_trading_summary": "IG Benchmark \u00b7 10Y notes ~+58 bps over UST",
+      "capital_backers": "Self-funded balance sheet; nuclear/gas JV partners (Talen, Homer City, Rowan)",
+      "funding_status": "healthy",
+      "risk_note": "Highest total US pipeline MW; execution pace gated mainly by utility/ERCOT/PJM interconnect.",
+      "equity": {
+        "price": 264.47,
+        "change_pct": 4.79,
+        "as_of": "2026-12-18",
+        "source": "Yahoo Finance (Daily)"
+      },
+      "sec": {
+        "latest_filing": {
+          "form": "8-K",
+          "date": "2026-12-04",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_8k.htm"
+        },
+        "latest_8k_or_10q": {
+          "form": "10-Q",
+          "date": "2026-10-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+        },
+        "long_term_debt_b": 180.89,
+        "cash_b": 55.78
+      }
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "aliases": [
+        "Microsoft"
+      ],
+      "entity_type": "hyperscaler",
+      "ticker": "MSFT",
+      "cik": "0000789019",
+      "is_public": true,
+      "sp_rating": "AAA",
+      "moodys_rating": "Aaa",
+      "credit_band": "strong",
+      "bond_trading_summary": "AAA Benchmark \u00b7 10Y notes ~+38 bps over UST",
+      "capital_backers": "Self-funded + $30B+ BlackRock/MGX AI Infrastructure Partnership",
+      "funding_status": "healthy",
+      "risk_note": "Only AAA-rated hyperscaler; selective lease pauses/reallocations tied to OpenAI capacity.",
+      "equity": {
+        "price": 448.26,
+        "change_pct": 1.9,
+        "as_of": "2026-12-18",
+        "source": "Yahoo Finance (Daily)"
+      },
+      "sec": {
+        "latest_filing": {
+          "form": "8-K",
+          "date": "2026-12-09",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm"
+        },
+        "latest_8k_or_10q": {
+          "form": "10-Q",
+          "date": "2026-10-28",
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+        },
+        "long_term_debt_b": 35.48,
+        "cash_b": 20.28
+      }
+    },
+    {
+      "id": "meta",
+      "name": "Meta Platforms",
+      "aliases": [
+        "Meta",
+        "Meta Platforms"
+      ],
+      "entity_type": "hyperscaler",
+      "ticker": "META",
+      "cik": "0001326801",
+      "is_public": true,
+      "sp_rating": "AA-",
+      "moodys_rating": "Aa3",
+      "credit_band": "strong",
+      "bond_trading_summary": "IG Benchmark \u00b7 10Y notes ~+64 bps over UST",
+      "capital_backers": "Self-funded + Blue Owl Capital / PIMCO JV structures (e.g. Hyperion LA)",
+      "funding_status": "healthy",
+      "risk_note": "Using off-balance-sheet JVs with private credit (Blue Owl) for multi-GW AI campuses.",
+      "equity": {
+        "price": 713.7,
+        "change_pct": 3.84,
+        "as_of": "2026-12-18",
+        "source": "Yahoo Finance (Daily)"
+      },
+      "sec": {
+        "latest_filing": {
+          "form": "8-K",
+          "date": "2026-12-08",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm"
+        },
+        "latest_8k_or_10q": {
+          "form": "10-Q",
+          "date": "2026-10-22",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"
+        },
+        "long_term_debt_b": 83.66,
+        "cash_b": 11.22
+      }
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle",
+      "aliases": [
+        "Oracle",
+        "OpenAI / Oracle / Related Digital",
+        "OpenAI / Oracle / STACK"
+      ],
+      "entity_type": "hyperscaler",
+      "ticker": "ORCL",
+      "cik": "0001341439",
+      "is_public": true,
+      "sp_rating": "BBB",
+      "moodys_rating": "Baa2",
+      "credit_band": "stable",
+      "bond_trading_summary": "Low-IG \u00b7 10Y notes ~+125 bps over UST (elevated capex leverage)",
+      "capital_backers": "Public IG debt + Stargate JV partners (OpenAI, SoftBank, Crusoe, Vantage, Related)",
+      "funding_status": "healthy",
+      "risk_note": "Lowest IG rating among hyperscalers; heavy capex & Stargate lease commitments under rating watch.",
+      "equity": {
+        "price": 119.58,
+        "change_pct": 23.05,
+        "as_of": "2026-12-18",
+        "source": "Yahoo Finance (Daily)"
+      },
+      "sec": {
+        "latest_filing": {
+          "form": "10-Q",
+          "date": "2026-12-15",
+          "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm"
+        },
+        "latest_8k_or_10q": {
+          "form": "10-Q",
+          "date": "2026-12-15",
+          "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm"
+        },
+        "long_term_debt_b": 41.96,
+        "cash_b": 33.88
+      }
+    },
+    {
+      "id": "coreweave",
+      "name": "CoreWeave",
+      "aliases": [
+        "CoreWeave",
+        "Related Digital / CoreWeave"
+      ],
+      "entity_type": "neocloud",
+      "ticker": "CRWV",
+      "cik": "0001769628",
+      "is_public": true,
+      "sp_rating": "B+",
+      "moodys_rating": "B1",
+      "credit_band": "watch",
+      "bond_trading_summary": "High-Yield Neocloud \u00b7 Senior notes ~9.25%\u201310.5% YTM (+520\u2013640 bps)",
+      "capital_backers": "Blackstone, Magnetar Capital, Coatue, Fidelity; $4.3B+ GPU-backed credit facilities",
+      "funding_status": "watch",
+      "risk_note": "High leverage & GPU-collateralized debt; bond spreads sensitive to OpenAI/Microsoft backlog.",
+      "equity": {
+        "price": 52.96,
+        "change_pct": 29.96,
+        "as_of": "2026-12-18",
+        "source": "Yahoo Finance (Daily)"
+      },
+      "sec": {
+        "latest_filing": {
+          "form": "8-K",
+          "date": "2026-12-14",
+          "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm"
+        },
+        "latest_8k_or_10q": {
+          "form": "10-Q",
+          "date": "2026-11-12",
+          "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm"
+        },
+        "long_term_debt_b": 24.86,
+        "cash_b": 4.12
+      }
+    },
+    {
+      "id": "lambda",
+      "name": "Lambda",
+      "aliases": [
+        "Lambda",
+        "Lambda Labs"
+      ],
+      "entity_type": "neocloud",
+      "ticker": null,
+      "cik": null,
+      "is_public": false,
+      "sp_rating": "Private (NR)",
+      "moodys_rating": "NR",
+      "credit_band": "at_risk",
+      "bond_trading_summary": "Private Neocloud \u00b7 Project-finance & GPU-lease dependent",
+      "capital_backers": "US Innovative Technology (USIT), Macquarie; Blackstone & Coatue pulled site funding",
+      "funding_status": "stalled_funding",
+      "risk_note": "Sponsor pullback risk: Blackstone & Coatue walked away from proposed site financing.",
+      "equity": {
+        "price": null,
+        "change_pct": null,
+        "as_of": null,
+        "source": "Private"
+      },
+      "sec": {
+        "latest_filing": null,
+        "latest_8k_or_10q": null,
+        "long_term_debt_b": null,
+        "cash_b": null
+      }
+    },
+    {
+      "id": "nscale",
+      "name": "Nscale",
+      "aliases": [
+        "Nscale",
+        "Nscale / Fidelis New Energy"
+      ],
+      "entity_type": "neocloud",
+      "ticker": null,
+      "cik": null,
+      "is_public": false,
+      "sp_rating": "Private (NR)",
+      "moodys_rating": "NR",
+      "credit_band": "watch",
+      "bond_trading_summary": "Private Neocloud \u00b7 Venture & project-debt funded",
+      "capital_backers": "Point72, Blue Owl, Fidelis New Energy",
+      "funding_status": "watch",
+      "risk_note": "Recent data-center pause headlines rattled neocloud peers; watch project-level drawdowns.",
+      "equity": {
+        "price": null,
+        "change_pct": null,
+        "as_of": null,
+        "source": "Private"
+      },
+      "sec": {
+        "latest_filing": null,
+        "latest_8k_or_10q": null,
+        "long_term_debt_b": null,
+        "cash_b": null
+      }
+    },
+    {
+      "id": "crusoe",
+      "name": "Crusoe",
+      "aliases": [
+        "Crusoe",
+        "Crusoe / Stargate",
+        "Crusoe Inc."
+      ],
+      "entity_type": "developer",
+      "ticker": null,
+      "cik": null,
+      "is_public": false,
+      "sp_rating": "Private (NR)",
+      "moodys_rating": "NR",
+      "credit_band": "stable",
+      "bond_trading_summary": "Private Dev \u00b7 Backed by Blue Owl / Primary Digital project JV debt",
+      "capital_backers": "Founders Fund, Blue Owl Capital, Primary Digital Infrastructure, Valor",
+      "funding_status": "healthy",
+      "risk_note": "Lead Stargate Abilene & Google Armstrong builder; credit relies on investment-grade offtakers.",
+      "equity": {
+        "price": null,
+        "change_pct": null,
+        "as_of": null,
+        "source": "Private"
+      },
+      "sec": {
+        "latest_filing": null,
+        "latest_8k_or_10q": null,
+        "long_term_debt_b": null,
+        "cash_b": null
+      }
+    },
+    {
+      "id": "digital_realty",
+      "name": "Digital Realty",
+      "aliases": [
+        "Digital Realty"
+      ],
+      "entity_type": "colo_reit",
+      "ticker": "DLR",
+      "cik": "0001297996",
+      "is_public": true,
+      "sp_rating": "BBB",
+      "moodys_rating": "Baa2",
+      "credit_band": "stable",
+      "bond_trading_summary": "IG REIT \u00b7 10Y senior notes ~+115 bps over UST",
+      "capital_backers": "Public REIT equity/debt + Blackstone, Brookfield, GI Partners JVs",
+      "funding_status": "healthy",
+      "risk_note": "Institutional REIT balance sheet; uses private-capital JVs to fund hyperscale shells.",
+      "equity": {
+        "price": 174.62,
+        "change_pct": 7.36,
+        "as_of": "2026-12-18",
+        "source": "Yahoo Finance (Daily)"
+      },
+      "sec": {
+        "latest_filing": {
+          "form": "8-K",
+          "date": "2026-12-09",
+          "url": "https://www.sec.gov/Archives/edgar/data/1297996/000119312526492021/d158533d8k.htm"
+        },
+        "latest_8k_or_10q": {
+          "form": "10-Q",
+          "date": "2026-10-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926120710/dlr-20260930x10q.htm"
+        },
+        "long_term_debt_b": 3.27,
+        "cash_b": 2.43
+      }
+    },
+    {
+      "id": "equinix",
+      "name": "Equinix",
+      "aliases": [
+        "Equinix"
+      ],
+      "entity_type": "colo_reit",
+      "ticker": "EQIX",
+      "cik": "0001101239",
+      "is_public": true,
+      "sp_rating": "BBB+",
+      "moodys_rating": "Baa2",
+      "credit_band": "strong",
+      "bond_trading_summary": "IG REIT \u00b7 10Y senior notes ~+98 bps over UST",
+      "capital_backers": "Public REIT + $15B xScale JV with GIC & CPP Investments",
+      "funding_status": "healthy",
+      "risk_note": "Strongest colo REIT credit profile; xScale hyperscale builds co-funded by sovereign wealth.",
+      "equity": {
+        "price": 1067.59,
+        "change_pct": 8.3,
+        "as_of": "2026-12-18",
+        "source": "Yahoo Finance (Daily)"
+      },
+      "sec": {
+        "latest_filing": {
+          "form": "8-K",
+          "date": "2026-12-14",
+          "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110465926136948/tm2631772d1_8k.htm"
+        },
+        "latest_8k_or_10q": {
+          "form": "10-Q",
+          "date": "2026-10-28",
+          "url": "https://www.sec.gov/Archives/edgar/data/1101239/000110123926000180/eqix-20260930.htm"
+        },
+        "long_term_debt_b": 22.84,
+        "cash_b": 2.36
+      }
+    },
+    {
+      "id": "qts",
+      "name": "QTS (Blackstone)",
+      "aliases": [
+        "QTS",
+        "QTS Data Centers"
+      ],
+      "entity_type": "developer",
+      "ticker": "BX",
+      "cik": "0001393818",
+      "is_public": true,
+      "sp_rating": "A+ (Parent BX)",
+      "moodys_rating": "A1 (Parent BX)",
+      "credit_band": "strong",
+      "bond_trading_summary": "Private OpCo / BX-backed \u00b7 CMBS & project-finance ABS market",
+      "capital_backers": "Blackstone Infrastructure & BREIT (100% sponsor)",
+      "funding_status": "healthy",
+      "risk_note": "Deepest private-equity balance sheet; ticker/filings reflect parent Blackstone (BX).",
+      "equity": {
+        "price": 114.08,
+        "change_pct": 0.73,
+        "as_of": "2026-12-18",
+        "source": "Yahoo Finance (Daily)"
+      },
+      "sec": {
+        "latest_filing": {
+          "form": "10-Q",
+          "date": "2026-11-06",
+          "url": "https://www.sec.gov/Archives/edgar/data/1393818/000119312526451802/d179995d10q.htm"
+        },
+        "latest_8k_or_10q": {
+          "form": "10-Q",
+          "date": "2026-11-06",
+          "url": "https://www.sec.gov/Archives/edgar/data/1393818/000119312526451802/d179995d10q.htm"
+        },
+        "long_term_debt_b": 13.52,
+        "cash_b": 3.04
+      }
+    },
+    {
+      "id": "applied_digital",
+      "name": "Applied Digital",
+      "aliases": [
+        "Applied Digital"
+      ],
+      "entity_type": "neocloud",
+      "ticker": "APLD",
+      "cik": "0001144879",
+      "is_public": true,
+      "sp_rating": "B- / NR",
+      "moodys_rating": "NR",
+      "credit_band": "watch",
+      "bond_trading_summary": "High-Yield / Project Debt \u00b7 Convertible & secured notes ~9%\u201311% cost",
+      "capital_backers": "Macquarie Asset Management ($5B facility), NVIDIA",
+      "funding_status": "watch",
+      "risk_note": "Transitioning from crypto hosting to AI factories; heavy reliance on Macquarie project equity.",
+      "equity": {
+        "price": 11.66,
+        "change_pct": 9.33,
+        "as_of": "2026-12-18",
+        "source": "Yahoo Finance (Daily)"
+      },
+      "sec": {
+        "latest_filing": {
+          "form": "8-K",
+          "date": "2026-12-14",
+          "url": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/form8-k.htm"
+        },
+        "latest_8k_or_10q": {
+          "form": "10-Q",
+          "date": "2026-10-07",
+          "url": "https://www.sec.gov/Archives/edgar/data/1144879/000114487926000059/apld-20260831.htm"
+        },
+        "long_term_debt_b": 0.01,
+        "cash_b": 2.95
+      }
+    },
+    {
+      "id": "iren",
+      "name": "IREN (Iris Energy)",
+      "aliases": [
+        "IREN",
+        "IREN (Iris Energy)"
+      ],
+      "entity_type": "developer",
+      "ticker": "IREN",
+      "cik": "0001878848",
+      "is_public": true,
+      "sp_rating": "NR",
+      "moodys_rating": "NR",
+      "credit_band": "watch",
+      "bond_trading_summary": "Convertible Notes \u00b7 Equity-linked & equipment-finance funded",
+      "capital_backers": "Public equity/convertibles + Sweetwater/Childress power assets",
+      "funding_status": "watch",
+      "risk_note": "Large West Texas GW interconnect portfolio (Sweetwater/Childress); capex needs hyperscaler JVs.",
+      "equity": {
+        "price": 13.3,
+        "change_pct": 10.3,
+        "as_of": "2026-12-18",
+        "source": "Yahoo Finance (Daily)"
+      },
+      "sec": {
+        "latest_filing": {
+          "form": "8-K",
+          "date": "2026-12-01",
+          "url": "https://www.sec.gov/Archives/edgar/data/1878848/000114036126046374/ef20086906_8k.htm"
+        },
+        "latest_8k_or_10q": {
+          "form": "10-Q",
+          "date": "2026-11-05",
+          "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm"
+        },
+        "long_term_debt_b": 9.9,
+        "cash_b": 3.52
+      }
+    },
+    {
+      "id": "cipher",
+      "name": "Cipher Digital",
+      "aliases": [
+        "Cipher Digital",
+        "Cipher Digital Inc."
+      ],
+      "entity_type": "developer",
+      "ticker": "CIFR",
+      "cik": "0001819989",
+      "is_public": true,
+      "sp_rating": "NR",
+      "moodys_rating": "NR",
+      "credit_band": "watch",
+      "bond_trading_summary": "Equity/Convertible Funded \u00b7 Minimal traditional bond debt",
+      "capital_backers": "Public equity + SoftBank / Bitfury backing",
+      "funding_status": "watch",
+      "risk_note": "Pivoting Texas BTC/ERCOT sites (Barber Lake, Black Pearl) toward AI colocation.",
+      "equity": {
+        "price": 7.64,
+        "change_pct": 15.41,
+        "as_of": "2026-12-18",
+        "source": "Yahoo Finance (Daily)"
+      },
+      "sec": {
+        "latest_filing": {
+          "form": "10-Q",
+          "date": "2026-11-02",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000050/cifr-20260930.htm"
+        },
+        "latest_8k_or_10q": {
+          "form": "10-Q",
+          "date": "2026-11-02",
+          "url": "https://www.sec.gov/Archives/edgar/data/1819989/000181998926000050/cifr-20260930.htm"
+        },
+        "long_term_debt_b": 5.45,
+        "cash_b": 0.66
+      }
+    },
+    {
+      "id": "mara",
+      "name": "MARA Holdings",
+      "aliases": [
+        "MARA",
+        "MARA Holdings Inc."
+      ],
+      "entity_type": "developer",
+      "ticker": "MARA",
+      "cik": "0001507605",
+      "is_public": true,
+      "sp_rating": "NR",
+      "moodys_rating": "NR",
+      "credit_band": "watch",
+      "bond_trading_summary": "Convertible Senior Notes \u00b7 0%\u20132.125% equity-linked converts",
+      "capital_backers": "Public convertible market + BTC treasury",
+      "funding_status": "watch",
+      "risk_note": "Power-rich Texas footprint (Granbury, Matagorda); credit tied to BTC/AI conversion execution.",
+      "equity": {
+        "price": 4.75,
+        "change_pct": 2.44,
+        "as_of": "2026-12-18",
+        "source": "Yahoo Finance (Daily)"
+      },
+      "sec": {
+        "latest_filing": {
+          "form": "8-K",
+          "date": "2026-11-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1507605/000095014226003169/eh260859260_8k.htm"
+        },
+        "latest_8k_or_10q": {
+          "form": "10-Q",
+          "date": "2026-11-09",
+          "url": "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000028/mara-20260930.htm"
+        },
+        "long_term_debt_b": 3.02,
+        "cash_b": 0.95
+      }
+    },
+    {
+      "id": "nebius",
+      "name": "Nebius Group",
+      "aliases": [
+        "Nebius"
+      ],
+      "entity_type": "neocloud",
+      "ticker": "NBIS",
+      "cik": "0001513845",
+      "is_public": true,
+      "sp_rating": "NR",
+      "moodys_rating": "NR",
+      "credit_band": "stable",
+      "bond_trading_summary": "Net-Cash Equity Funded \u00b7 NVIDIA & Accel backed",
+      "capital_backers": "Public equity, NVIDIA, Accel, Orbis",
+      "funding_status": "healthy",
+      "risk_note": "Lower debt burden than CoreWeave; scaling US AI factories (NJ, PA, MO).",
+      "equity": {
+        "price": 103.68,
+        "change_pct": 23.0,
+        "as_of": "2026-12-18",
+        "source": "Yahoo Finance (Daily)"
+      },
+      "sec": {
+        "latest_filing": {
+          "form": "6-K",
+          "date": "2026-11-12",
+          "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-20261112x6k.htm"
+        },
+        "latest_8k_or_10q": {
+          "form": "20-F",
+          "date": "2026-04-30",
+          "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm"
+        },
+        "long_term_debt_b": 4.1,
+        "cash_b": 3.68
+      }
+    },
+    {
+      "id": "vantage",
+      "name": "Vantage Data Centers",
+      "aliases": [
+        "Vantage",
+        "Vantage Data Centers"
+      ],
+      "entity_type": "developer",
+      "ticker": null,
+      "cik": null,
+      "is_public": false,
+      "sp_rating": "ABS / Private",
+      "moodys_rating": "NR",
+      "credit_band": "stable",
+      "bond_trading_summary": "Securitized ABS \u00b7 Data center ABS tranches ~+165\u2013210 bps",
+      "capital_backers": "DigitalBridge, Silver Lake, AustralianSuper ($9.2B+ equity)",
+      "funding_status": "healthy",
+      "risk_note": "Leading issuer in data-center ABS market; building Stargate Frontier (Shackelford, TX).",
+      "equity": {
+        "price": null,
+        "change_pct": null,
+        "as_of": null,
+        "source": "Private"
+      },
+      "sec": {
+        "latest_filing": null,
+        "latest_8k_or_10q": null,
+        "long_term_debt_b": null,
+        "cash_b": null
+      }
+    },
+    {
+      "id": "tract",
+      "name": "Tract",
+      "aliases": [
+        "Tract"
+      ],
+      "entity_type": "developer",
+      "ticker": null,
+      "cik": null,
+      "is_public": false,
+      "sp_rating": "Private (NR)",
+      "moodys_rating": "NR",
+      "credit_band": "stable",
+      "bond_trading_summary": "Private Land & Power Dev \u00b7 Equity-funded land banking",
+      "capital_backers": "TPG Rise Climate, Ruttenberg",
+      "funding_status": "healthy",
+      "risk_note": "Master-planned gigawatt land/power parks sold/leased to hyperscalers.",
+      "equity": {
+        "price": null,
+        "change_pct": null,
+        "as_of": null,
+        "source": "Private"
+      },
+      "sec": {
+        "latest_filing": null,
+        "latest_8k_or_10q": null,
+        "long_term_debt_b": null,
+        "cash_b": null
+      }
+    }
+  ],
+  "news": [
+    {
+      "operator_id": "coreweave",
+      "headline": "This Little-Known Company Is Propping Up the A.I. Boom. What if It Collapses?",
+      "source": "The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5iTFBTVUVtYy1XYm4tSHg2ODE2bVg2X3NkMEg2cUhBbTB2WFNUUUljOXBVdy04QVY3TXZXSHFuQ0V2Tkt1dm1QcWdJcVU3RnQ3ZjRMMTFldk5LRXdzcTRKLWk1TVg5S1dxNDVub1J3ckF1SjFx?oc=5",
+      "published_at": "Fri, 18 Dec 2026",
+      "category": "financing_pulled",
+      "severity": "critical"
+    },
+    {
+      "operator_id": "coreweave",
+      "headline": "Wall Street is growing wary of AI debt. Here\u2019s what it will still finance",
+      "source": "CNBC",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1YX3EtdlpOSGlJRFNkekdIWEFtN3NQUlRpYTJxR1h0a2E4QTZaZ1ZFWWpTbzVZMm9xU0VBMUhLY1JzallSZC1RbGx4RkpKWmtBM2lxYUQwWjh1eXpGcVEtU3Y4ZjhYRVkyX2xaQ0Rfd1E2YlRKd2J3aDVWcWvSAYIBQVVfeXFMT3BMQ0hBQ0RvUTktc19YZGF4TlJUNUV1cjFrd0dOalYyYllQTS1ENWJSeGdpT0lwQktTRFZTeFRsdXllcGx5cndESjd1UDIwdXRHN0R4UExrRUI1SWwwX2ktT21mSEhoZkgySWl0YS1zY0xxM2czM3dZTlNwWFZtLXg1UQ?oc=5",
+      "published_at": "Thu, 17 Dec 2026",
+      "category": "financing_pulled",
+      "severity": "critical"
+    },
+    {
+      "operator_id": "nscale",
+      "headline": "WSAZ Investigates | Gov. Morrisey says Nscale told him data center pause is a \u2018temporary blip\u2019",
+      "source": "WSAZ",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ092X1k2Q3FHTGFfZEJwTFFpeFRlUkN3NkE4N3B4aXdCMURNdkxOSnlGblc3X2VLbm1WaHFVNzIyeEZZazJZWGktYjJ0WjU2ZFNWZUZwMHRsVi1NVVFQYzUxb1NXU056TERBcjZmVW1PVmNfMHBWYjRfZDBGb3FnbWFSQ1NoeHRXeWlqS2s1SkxieGJhV1JxVXlqNlR1YzlIelREekI1Vzh6RGhUZnlxV3phVUhCMm81cEJiZtIB0AFBVV95cUxPdnY0U3g0UWlBUUM2M3B3VmZzLWV0elBDM255QVFuUldyZmxQX2lybmkzTXM1R1lGSXlqV0lkX2JHRERWajdsY0dKT3VVbm9CbEhiZ3N0b1dESHFwcTZVZFZoS0pYelJUcTRzX09XTUdESms2WE9wcnNFN3Z6TGNiZm40ZTRRdUt0aGc2ZExJOUZ3b0RkMGdyV0NFb2xEcER4d19pVWd1dmVDaGdILVFxVE4tNG1vSG5fdjJicnJySGVIVlZHUHZ2YlYyOVVvbnh2?oc=5",
+      "published_at": "Thu, 17 Dec 2026",
+      "category": "financing_pulled",
+      "severity": "critical"
+    },
+    {
+      "operator_id": "nscale",
+      "headline": "Nvidia-Backed Nscale Pauses Anthropic Data-Center Work Over Financing Holdup",
+      "source": "WSJ",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZDhrMjhFVHZBWkVLNVBNQ1lfNUhNNjZlWUN3NjZrWFZqa0dnRHlQOVdQVEpxRl92ZjZnWER5Y2wwNmNrbFV0SlpfZWxTY1BqaVRaZUt1ME1zX2dSVzRfZjhqTG5SX191UmJOcXpCcXhudVFzUTF0cnA2TjhTOEVNcjhKY0UwRUJqVjJ2eGQ2WDVYZW5xQkhZVTdzOVRtS0lHUkdFeWZoMmdzeEQ5QmR5bjRQZw?oc=5",
+      "published_at": "Fri, 11 Dec 2026",
+      "category": "financing_pulled",
+      "severity": "critical"
+    },
+    {
+      "operator_id": "nscale",
+      "headline": "Nvidia-backed Nscale halts work on Anthropic data center over funding crunch",
+      "source": "Reuters",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMFdwQ1hZNjZFSll1OGNwYk90MmV5YnRPX25YMkJjTG5EWXdQSjdqekJocWQwS2ZYbXJVUHN5bXdla1dlbkdBOVdmd0tfSWU2a2tHeEJvMHdPQUM0bHVmajJEQXB6NjlaVUpJb1BoaGh1RF9TU3Y5MkxJazhpcTlNVThxSXV1eUc5LUVnSWQyZ1NkWXJfZmFOWWR5WlhqWVg4R2pxU01KNWctZ2JaYnAxMmppTmZTVFhDN2ZNNw?oc=5",
+      "published_at": "Mon, 14 Dec 2026",
+      "category": "financing_pulled",
+      "severity": "critical"
+    },
+    {
+      "operator_id": "coreweave",
+      "headline": "CoreWeave secures further $4.3 billion credit facility for GPU purchases",
+      "source": "Data Center Dynamics",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNR2xYQXhvMkY5Y1BJWlJMNG5LTkp4d2thWVNpTjVUSWhFaHVDT01MN3Rqa042WkpuYU96N1Bqb0hCckxUU3FvQ2VBeFl0LUd5c1RvaGZXdk0yaFlJQWEwSUVRMTlPYkY2d1FKWTB1X09fbWtLZWMyWEJZYy1pb2RkWEMwdUJJSnJNNUJRY0RiRDBNaTZGUnNJZEVmLUUtcFJFVjBhUlhlbkhRclE4YnpUNkZ5S3E?oc=5",
+      "published_at": "Tue, 15 Dec 2026",
+      "category": "debt_raise",
+      "severity": "neutral"
+    },
+    {
+      "operator_id": "coreweave",
+      "headline": "News | CoreWeave gains $4.3 billion in new financing as challenges facing data centers mount",
+      "source": "CoStar",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPaFVTUWVnaGljYTFyYjFGN0plN2VqQVJ4ajl6V3pZc1hZSjFhSUdyYkk5WU5lTkstckpNSnpvTWhlQUFrSG9jbFVnMkNfbVR5bGx4QzdNd1FtZ09Ca1V6WjgyOHlMdDZLNWktSmFzLW9QWEZIOHRIMjllSzNrWnE1MjEyajQ4TnpYUDVIV2IzX3pTNzBOdU5leXBFUzRZaTJzeFZ4aHJYdTQxTVVhOHVFTFROSHVaUW02dXRJaGJ3b0Y?oc=5",
+      "published_at": "Tue, 15 Dec 2026",
+      "category": "debt_raise",
+      "severity": "neutral"
+    },
+    {
+      "operator_id": "tract",
+      "headline": "How Contracts Turn GPUs Into Investment-Grade Debt",
+      "source": "Global Data Center Hub",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE8tQWY2X0lsQWY4NWhtMU9jUUFZXzF2bU56bkZXWXhuaHBuYVhGS3ZURmZKdVZfV3FSVnQ5Q1ZqdS1pM25ZZ0VKenByMWR0SU1YVGtFS1Q1ckNIaTZhM25pTFNpVWhfSUpYMDBkUkJITVNhYXNRaVUtTlEtVQ?oc=5",
+      "published_at": "Tue, 06 Oct 2026",
+      "category": "debt_raise",
+      "severity": "neutral"
+    },
+    {
+      "operator_id": "lambda",
+      "headline": "Sharon AI and Lambda secure GPU-backed debt funding",
+      "source": "Data Center Dynamics",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxORkg1UzFjWm81OW5XMGhhSEU1Ty0tR0FLYjFxclF0bEpJUEVsUTE0SWZqcmhFZUNnZS1MVmRFa1MwVXVFM0V0TERMQ3RHLTJTSWh4dm1wZ1V2UEJEa1F4UlA5blRYNHlEVFB0NG9CSG0yZEF2N0hadmJkdjk5dDEwOHlqRkY4bWdXcUlwLVhlaDhvbjJQV3hxVlhESQ?oc=5",
+      "published_at": "Fri, 02 Oct 2026",
+      "category": "debt_raise",
+      "severity": "neutral"
+    },
+    {
+      "operator_id": "nscale",
+      "headline": "Nscale\u2019s Anthropic data center stall exposes the weakest link in Nvidia\u2019s AI financing empire",
+      "source": "Fortune",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNYzMtb1ppV1BEUE9CZm5QOENjR2VOUW5zcjBFUGhVbEFLU2tWNFhJM2dPX2g1MElna18zRzhkcHd0MG80Y0ZzcDFBdzU5QWhaMWwwVFpZTjg2a0pkNk9PVFMtTE1rMllYamZZcllfRnNPMW8yVDFsaFlRSHhobEtvUGlEeXlqSWliYW9Pdk5ESXhUbmc?oc=5",
+      "published_at": "Sat, 12 Dec 2026",
+      "category": "debt_raise",
+      "severity": "neutral"
+    },
+    {
+      "operator_id": "sector",
+      "headline": "\u2018Someone\u2019s Gonna Get Hurt,\u2019 Jamie Dimon Just Warned About AI Data Center Debt. Here\u2019s What His 2006 Subprime Call Did to a 62-Year-Old With $100,000 in Bank Stocks",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOclNrYUlUd01tSElRU2U0Rmd5VGwxQ1lBb0xrWWk0My1RNDRLb1laaVRzdkNxOHFySzNzOWFhamhzYUg4QzlyNmhIRkVtQVhzcm5kV2hXMkoxYlUycDdhY09FTnJlTk1lb05OYV9YZktTb1lQX1ZubDQtVEhIMGhzWWpIQjZ0Tm9GNXlZQ2o0ZW96SjdiUEotUWNn?oc=5",
+      "published_at": "Tue, 15 Dec 2026",
+      "category": "debt_raise",
+      "severity": "neutral"
+    },
+    {
+      "operator_id": "sector",
+      "headline": "Anthropic Offers Rare Interest-Cost Subsidy for Data Center Debt",
+      "source": "Bloomberg.com",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdy1IV2dDcHpHNG11YWp0NHBPSG5OMDVEaFZhWm1fcFo0Y3JJQzZBLWJjMnozTFRGOTVuN3l5VHR2X1R1R2dNSExaeEFZS0U1Rk5oS25UQVY4MDc5bFRHSU5uaHoyWk5VVDA3Mm1KT1pxSGdKcEhhNjZnZFlHM3d2ME5FaWhZZFFXa2ZkdWE5QTEyWERQcE05YTVma2pzZEJCbUVzbFpxNW9sMXRISDlBbmwzb2k?oc=5",
+      "published_at": "Mon, 14 Dec 2026",
+      "category": "debt_raise",
+      "severity": "neutral"
+    },
+    {
+      "operator_id": "sector",
+      "headline": "AI Data Center Debt Surges, Raising Risks for Investors",
+      "source": "Forbes",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPcVV4Z1h0aWtxdG5NUUJtc0Z6UXc1WXZhNGYya0FyT01XbWhGakZCbFM0c0hXNmpGcjN5T2pvQW14MnpVeGFkMmlwTEVyd3F2SEVKVEJBeXhFSU03R2RDYXg3a3FNZWYxRkZlNTRQcjRFbEMzVGw5NUVaaldtUjRFUEpfVEo4aGFOUkhMYlZyM1hYeG0tc2lFUW9qdUxPMXQx?oc=5",
+      "published_at": "Mon, 14 Dec 2026",
+      "category": "debt_raise",
+      "severity": "neutral"
+    },
+    {
+      "operator_id": "coreweave",
+      "headline": "CoreWeave targets \u2018unlimited\u2019 insurance money to fund AI build-out",
+      "source": "Financial Times",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPSXFndnlSQ240UU1vSGc2d1NlbDVJSEcwcmR1b0hGUUVIVjZlWnNCUVNWRGhUNUplcERJdkVDZWZxa09ONDBFVWRPak5uTEp4VU8yTWtLWHo2MnRSZTkwN2lqRnZKRmVDZkk5N2lPNXp0WElJeVJLZ0xkMENrRnhTNU8wZWI?oc=5",
+      "published_at": "Wed, 14 Oct 2026",
+      "category": "capex_expansion",
+      "severity": "positive"
+    },
+    {
+      "operator_id": "lambda",
+      "headline": "Blackstone and Coatue Passed on Lambda Investment, Highlighting Wider Neocloud Woes",
+      "source": "The Information",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNajZlWmxhbkR5YUl5QVFpc0dmZzlmcm01N3ctLUlJQW12ZV95eGRpNTNmWnBXX2JZVTJqdXFpLVYxdEdEOVRHVnRMT21WMUR6WGd5dmw0VzVfOV91dWpJVE9PNFpMQlhXUTRYeU9tbFBMSWFXbjFqMTVDaGJwUFk1SG82WW1fSjhaTm54TnBmR3RTS3BNTVhTOVlXdmM0alhNajFETzYzcmFBenVVWkN3Z1k0TVUxZw?oc=5",
+      "published_at": "Tue, 08 Dec 2026",
+      "category": "capex_expansion",
+      "severity": "positive"
+    },
+    {
+      "operator_id": "lambda",
+      "headline": "Primary Digital Infrastructure sells Lambda-leased Missouri data center campus to new AI investment firm Numerios.AI",
+      "source": "Data Center Dynamics",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQNVU5SDctWG9wTjFtLVBoRXQzX3lFSk1mdjd5VHA5VjJPbmtwaEVTdXd6X1JoRHRSUUV1RlJ0YUxoTVVkTkFxRVBJeUtBUWJaaTFkb3lPYkxqRkZIaHctdjg5dzI5akdLRWxnME1FOTRwQ1Q0UmRqY3NzN1hwQWVPdVdyWW01ZFBKNVVCMHFNUFhHTjdtQVZmVlIxNGJHM002OTFTNDZVdk9kVDNTXzNWS1doUHBVbmtIR1kwRmlKZUdNMzRRT3FuRHFvZVhUTTBPVWY5ZDlWNWlNVmpKY29YMnFMTWFwekNGYnc1Wi1uMnI?oc=5",
+      "published_at": "Wed, 09 Dec 2026",
+      "category": "capex_expansion",
+      "severity": "positive"
+    },
+    {
+      "operator_id": "lambda",
+      "headline": "KC data center leased to Lambda sells to international firm",
+      "source": "The Business Journals",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWUNoZGI5TmM3MmEtZlhrRFBKbHczcHZ1WTF5YXZBUWZiUDJ4VjVfZkNjZ3p5WllpWHNNdlZFZVNrVjNVZHZjOVFxUlZIcmsybnJWeGs1cVUwSTBOdTVyeG9lbmJhOFZhaVpna3R6U3diVnRjc2hKbU5oRzRLcGtRZm5sajNmLUgwLXhBTHRnUkhNOWdrQzFxdUNLNlhualQ2a09HRXBYeU56Z1hVRWc?oc=5",
+      "published_at": "Thu, 10 Dec 2026",
+      "category": "capex_expansion",
+      "severity": "positive"
+    },
+    {
+      "operator_id": "nscale",
+      "headline": "The Deepening Challenges Facing A.I. Data Center Companies",
+      "source": "The New York Times",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQSzY1Uncwc0JucXhIZDIyQ09HZFNXdjNUaHJvalhwU1dJOERBQ1M4T1JkS2IwQU5VMkZ1aGdjVFZrdXJpTlc3YkFILS1MRmQxYjF6cHF0LUJQVE5vai1ZSm9EMjhBTTdKZ2FPYm85N3liMkNxNkZsNmh4TVg5YVVYWHdXaW9tbmZwXzh1c0J3?oc=5",
+      "published_at": "Mon, 14 Dec 2026",
+      "category": "capex_expansion",
+      "severity": "positive"
+    }
+  ]
+}

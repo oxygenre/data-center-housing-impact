@@ -237,12 +237,21 @@
       brands: [], // empty = All
       search: "",
       selectedTown: "Fort Stockton, TX",
+      detailTab: "credit",
+      selectedOperatorId: null,
+      newsFilter: "all",
       basemap: "dark-v11",
       housingHeat: false,
       mapLayer: "impact",
       sortKey: "active_pl_mw",
       sortDir: -1
     };
+
+    let CREDIT_DATA = null;
+    fetch("data/operators_credit.json")
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d) { CREDIT_DATA = d; renderDetail(filteredHubs()); } })
+      .catch(() => {});
 
     let MAPBOX_TOKEN = "pk.eyJ1IjoibG1waWNhcmQiLCJhIjoiY214cWEwYWUzMGttaTJ4cHQxb2h2dHIxdCJ9.dUJd3Oc0SqjWCGuSsWDujg";
 
@@ -439,6 +448,7 @@
       const h = HUBS.find(x => hubKey(x) === townName || x.t === townName);
       if (!h) return;
       state.selectedTown = townName;
+      state.detailTab = "hub";
       const [px, py] = proj(h.lat, h.lon);
       if (vb.w > 240) {
         vb.w = 220;
@@ -1000,6 +1010,7 @@
           if (didDrag) return;
           e.stopPropagation();
           state.selectedTown = el.dataset.town;
+          state.detailTab = "hub";
           render();
         };
         el.onmousemove = (e) => {
@@ -1048,6 +1059,7 @@
           const item = allProjs[Number(el.dataset.projIdx)];
           if (item) {
             state.selectedTown = hubKey(item.h);
+            state.detailTab = "hub";
             render();
           }
         };
@@ -1247,14 +1259,229 @@
       }
     })();
 
+    function matchOperator(name) {
+      if (!CREDIT_DATA || !CREDIT_DATA.operators || !name) return null;
+      const n = String(name).toLowerCase().trim();
+      for (const op of CREDIT_DATA.operators) {
+        if (op.id === n || op.name.toLowerCase() === n) return op;
+        if ((op.aliases || []).some(a => a.toLowerCase() === n)) return op;
+      }
+      for (const op of CREDIT_DATA.operators) {
+        if ((op.aliases || []).some(a => n.includes(a.toLowerCase()))) return op;
+        const first = op.name.split(" ")[0].toLowerCase();
+        if (first.length >= 4 && n.includes(first)) return op;
+      }
+      return null;
+    }
+
+    function creditBandMeta(op) {
+      const b = op?.credit_band || "unrated";
+      if (b === "strong") return { label: "Strong", cls: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30" };
+      if (b === "stable") return { label: "Stable", cls: "bg-sky-500/20 text-sky-300 border-sky-500/30" };
+      if (b === "watch") return { label: "Watch", cls: "bg-amber-500/20 text-amber-300 border-amber-500/30" };
+      if (b === "at_risk") return { label: op?.funding_status === "stalled_funding" ? "Funding Pulled" : "At Risk", cls: "bg-red-500/20 text-red-300 border-red-500/30" };
+      if (b === "distressed") return { label: "Distressed", cls: "bg-red-600/30 text-red-200 border-red-500/50" };
+      return { label: "Unrated", cls: "bg-slate-500/20 text-slate-300 border-slate-500/30" };
+    }
+
+    function defaultOperatorForList(list) {
+      if (!CREDIT_DATA || !CREDIT_DATA.operators) return null;
+      if (state.selectedOperatorId) {
+        const found = CREDIT_DATA.operators.find(o => o.id === state.selectedOperatorId);
+        if (found) return found;
+      }
+      if (state.brands.length) {
+        const m = matchOperator(state.brands[0]);
+        if (m) return m;
+      }
+      // Pick operator with highest active MW across filtered hubs
+      const mwByOp = {};
+      list.forEach(h => {
+        const seen = new Set();
+        (h.br || []).concat(h.devs || []).forEach(b => {
+          const op = matchOperator(b);
+          if (op && !seen.has(op.id)) {
+            seen.add(op.id);
+            mwByOp[op.id] = (mwByOp[op.id] || 0) + (h.active_mw ?? h.tot_mw ?? 0);
+          }
+        });
+      });
+      const top = Object.entries(mwByOp).sort((a, b) => b[1] - a[1])[0];
+      return top ? CREDIT_DATA.operators.find(o => o.id === top[0]) : CREDIT_DATA.operators[0];
+    }
+
     function renderDetail(list) {
       let h = list.find(x => hubKey(x) === state.selectedTown) || list[0];
       const panel = document.getElementById("detail-panel");
-      if (!h) {
+      if (!h && state.detailTab === "hub") {
         panel.innerHTML = `<div class="text-xs text-[var(--muted-foreground)]">No towns match your current filter.</div>`;
         return;
       }
-      state.selectedTown = hubKey(h);
+      if (h) state.selectedTown = hubKey(h);
+
+      const tabBar = `
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <div class="inline-flex rounded-md bg-[var(--content)] p-0.5 border border-[var(--border)] text-[11px]">
+            <button id="tab-credit" type="button" class="px-2.5 py-1 rounded font-medium transition-colors ${state.detailTab === "credit" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">Credit &amp; News</button>
+            <button id="tab-hub" type="button" class="px-2.5 py-1 rounded font-medium transition-colors ${state.detailTab === "hub" ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">${h ? `Hub: ${h.t}` : "Hub Drill-Down"}</button>
+          </div>
+          <span class="text-[10px] text-[var(--muted-foreground)]">${CREDIT_DATA ? `Updated ${CREDIT_DATA.generated_at.slice(0,10)}` : "Loading credit feed..."}</span>
+        </div>
+      `;
+
+      if (state.detailTab === "credit") {
+        if (!CREDIT_DATA) {
+          panel.innerHTML = `${tabBar}<div class="py-8 text-center text-xs text-[var(--muted-foreground)]">Loading live equity, SEC EDGAR &amp; credit news...</div>`;
+          document.getElementById("tab-hub").onclick = () => { state.detailTab = "hub"; renderDetail(list); };
+          return;
+        }
+        const op = defaultOperatorForList(list);
+        const macro = CREDIT_DATA.macro || {};
+        const ust = macro.ust_10y?.value != null ? `${macro.ust_10y.value.toFixed(2)}%` : "—";
+        const ig = macro.ig_oas?.value != null ? `+${Math.round(macro.ig_oas.value * 100)} bps` : "—";
+        const hy = macro.hy_oas?.value != null ? `+${Math.round(macro.hy_oas.value * 100)} bps` : "—";
+        const band = creditBandMeta(op);
+        const eq = op.equity || {};
+        const sec = op.sec || {};
+        const chgCls = eq.change_pct > 0 ? "text-emerald-400" : eq.change_pct < 0 ? "text-red-400" : "text-[var(--muted-foreground)]";
+        const chgStr = eq.change_pct != null ? `${eq.change_pct >= 0 ? "+" : ""}${eq.change_pct.toFixed(2)}%` : "";
+
+        // Operator quick-select pills (prioritize top brands + watch/at_risk neoclouds)
+        const pillOps = CREDIT_DATA.operators.slice(0, 10);
+        const pillsHtml = pillOps.map(o => {
+          const active = o.id === op.id;
+          const b = creditBandMeta(o);
+          const dotCol = o.credit_band === "at_risk" ? "bg-red-400" : o.credit_band === "watch" ? "bg-amber-400" : o.credit_band === "strong" ? "bg-emerald-400" : "bg-sky-400";
+          return `<button data-op-id="${o.id}" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] border transition-colors ${active ? "bg-[var(--primary)]/20 border-[var(--primary)] text-[var(--foreground)] font-semibold" : "bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">
+            <span class="w-1.5 h-1.5 rounded-full ${dotCol}"></span>${o.name.split(" ")[0]}${o.ticker ? ` <span class="opacity-70">${o.ticker}</span>` : ""}
+          </button>`;
+        }).join("");
+
+        const allNews = CREDIT_DATA.news || [];
+        const filteredNews = allNews.filter(n => {
+          if (state.newsFilter === "operator") return n.operator_id === op.id;
+          if (state.newsFilter === "pulled") return n.category === "financing_pulled";
+          if (state.newsFilter === "credit") return n.category === "credit_rating" || n.category === "debt_raise";
+          return true;
+        });
+
+        panel.innerHTML = `
+          <div class="space-y-3">
+            ${tabBar}
+
+            <!-- Macro Credit Benchmark (FRED) -->
+            <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+              <div class="px-2 py-1.5 rounded bg-[var(--content)] border border-[var(--border)]">
+                <div class="text-[10px] text-[var(--muted-foreground)]">10Y UST</div>
+                <div class="font-semibold tabular-nums">${ust}</div>
+              </div>
+              <div class="px-2 py-1.5 rounded bg-[var(--content)] border border-[var(--border)]">
+                <div class="text-[10px] text-[var(--muted-foreground)]">IG Corp OAS</div>
+                <div class="font-semibold tabular-nums text-sky-300">${ig}</div>
+              </div>
+              <div class="px-2 py-1.5 rounded bg-[var(--content)] border border-[var(--border)]">
+                <div class="text-[10px] text-[var(--muted-foreground)]">HY Corp OAS</div>
+                <div class="font-semibold tabular-nums text-amber-300">${hy}</div>
+              </div>
+            </div>
+
+            <!-- Operator Quick Pills -->
+            <div class="flex flex-wrap gap-1">${pillsHtml}</div>
+
+            <!-- Featured Operator Financial & Credit Card -->
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-2 text-xs">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-sm font-semibold text-[var(--foreground)]">${op.name}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[9px] uppercase tracking-wide text-[var(--muted-foreground)]">${op.entity_type.replace("_", " ")}</span>
+                  </div>
+                  <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">
+                    S&amp;P: <span class="text-[var(--foreground)] font-medium">${op.sp_rating}</span> &bull; Moody's: <span class="text-[var(--foreground)] font-medium">${op.moodys_rating}</span>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  ${op.ticker && eq.price != null
+                    ? `<div class="font-mono font-bold text-sm tabular-nums">$${eq.price.toFixed(2)} <span class="text-[11px] ${chgCls}">${chgStr}</span></div>
+                       <div class="text-[10px] text-[var(--muted-foreground)]">${op.ticker} &bull; ${eq.as_of || "Daily"}</div>`
+                    : `<div class="text-xs font-semibold text-[var(--muted-foreground)]">Private Entity</div>`}
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-1 border-t border-[var(--border)]/60">
+                <span class="px-2 py-0.5 rounded border text-[10px] font-semibold ${band.cls}">${band.label}</span>
+                <span class="text-[11px] text-[var(--foreground)] text-right">${op.bond_trading_summary}</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1.5 pt-1 text-[11px]">
+                <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--border)]">
+                  <div class="text-[10px] text-[var(--muted-foreground)]">LT Debt (SEC)</div>
+                  <div class="font-semibold tabular-nums">${sec.long_term_debt_b != null ? `$${sec.long_term_debt_b}B` : "—"}</div>
+                </div>
+                <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--border)]">
+                  <div class="text-[10px] text-[var(--muted-foreground)]">Cash (SEC)</div>
+                  <div class="font-semibold tabular-nums">${sec.cash_b != null ? `$${sec.cash_b}B` : "—"}</div>
+                </div>
+                <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--border)]">
+                  <div class="text-[10px] text-[var(--muted-foreground)]">Latest Filing</div>
+                  ${sec.latest_8k_or_10q
+                    ? `<a href="${sec.latest_8k_or_10q.url}" target="_blank" rel="noopener" class="font-semibold text-[var(--primary)] hover:underline">${sec.latest_8k_or_10q.form} &#8599;</a>`
+                    : `<span class="text-[var(--muted-foreground)]">—</span>`}
+                </div>
+              </div>
+
+              <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">
+                <span class="text-[var(--foreground)] font-medium">Capital Backers:</span> ${op.capital_backers}
+              </div>
+              <div class="text-[11px] text-[var(--muted-foreground)] leading-snug italic">
+                ${op.risk_note}
+              </div>
+            </div>
+
+            <!-- Credit & Financing News Feed -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-medium text-[var(--muted-foreground)]">Credit &amp; Financing News</span>
+                <div class="flex items-center gap-1 text-[10px]">
+                  ${[["all","All"],["pulled","Alerts"],["credit","Debt/Bonds"],["operator",op.name.split(" ")[0]]].map(([k, lbl]) => `
+                    <button data-news-f="${k}" type="button" class="px-1.5 py-0.5 rounded border ${state.newsFilter === k ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)] font-medium" : "bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}">${lbl}</button>
+                  `).join("")}
+                </div>
+              </div>
+              <div class="space-y-1.5 max-h-60 overflow-y-auto pr-0.5">
+                ${filteredNews.length ? filteredNews.map(n => {
+                  const sevCls = n.severity === "critical" ? "bg-red-500/20 text-red-300"
+                               : n.severity === "warning" ? "bg-amber-500/20 text-amber-300"
+                               : n.severity === "neutral" ? "bg-sky-500/20 text-sky-300"
+                               : "bg-emerald-500/20 text-emerald-300";
+                  const catLbl = n.category === "financing_pulled" ? "ALERT"
+                               : n.category === "credit_rating" ? "CREDIT"
+                               : n.category === "debt_raise" ? "DEBT" : "CAPEX";
+                  return `
+                    <a href="${n.url}" target="_blank" rel="noopener" class="block p-2 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-1">
+                      <div class="flex items-center justify-between gap-1.5 text-[10px]">
+                        <span class="px-1.5 py-0.5 rounded font-semibold ${sevCls}">${catLbl}</span>
+                        <span class="text-[var(--muted-foreground)] truncate">${n.source} &bull; ${n.published_at}</span>
+                      </div>
+                      <div class="text-xs font-medium text-[var(--foreground)] leading-snug">${n.headline}</div>
+                    </a>
+                  `;
+                }).join("") : `<div class="text-[11px] text-[var(--muted-foreground)] py-3 text-center">No matching headlines for this filter.</div>`}
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("tab-hub").onclick = () => { state.detailTab = "hub"; renderDetail(list); };
+        panel.querySelectorAll("[data-op-id]").forEach(btn => {
+          btn.onclick = () => { state.selectedOperatorId = btn.dataset.opId; renderDetail(list); };
+        });
+        panel.querySelectorAll("[data-news-f]").forEach(btn => {
+          btn.onclick = () => { state.newsFilter = btn.dataset.newsF; renderDetail(list); };
+        });
+        return;
+      }
+
       const tierVal = h.active_tier ?? h.tier;
       const badgeCls = tierVal === "Critical" ? "bg-[var(--error)] text-white" :
                        tierVal === "High" ? "bg-[var(--warning)] text-black" :
@@ -1279,6 +1506,7 @@
                     : "2029–2030+ Wave";
       panel.innerHTML = `
         <div class="space-y-3">
+          ${tabBar}
           <div class="flex items-start justify-between gap-2">
             <div>
               <h3 class="text-base font-semibold">${h.t}, ${h.st || "TX"}</h3>
@@ -1351,17 +1579,23 @@
                   : isUC
                   ? `<span class="text-sky-200 font-medium">${del}</span>`
                   : `<span class="text-[var(--muted-foreground)]">${del}</span>`;
+                const op = matchOperator(p[1]) || matchOperator(p[0]);
+                const cBadge = op ? (() => {
+                  const bm = creditBandMeta(op);
+                  return `<button data-jump-op="${op.id}" type="button" title="${op.bond_trading_summary}" class="px-1.5 py-0.5 rounded border text-[10px] font-medium ${bm.cls} hover:opacity-85">${op.ticker || op.name.split(" ")[0]} &bull; ${op.sp_rating}</button>`;
+                })() : "";
                 return `
                 <div class="text-xs p-2 rounded border border-[var(--border)] ${cardAccent} bg-[var(--background)] space-y-1">
                   <div class="flex items-start justify-between gap-2">
                     <div class="font-medium leading-snug text-[var(--foreground)]">${p[0]}</div>
                     <div class="font-mono font-semibold whitespace-nowrap tabular-nums text-[var(--foreground)]">${p[3] > 0 ? p[3].toLocaleString() + " MW" : "—"}</div>
                   </div>
-                  <div class="text-[11px] text-[var(--muted-foreground)] truncate">${p[1]}</div>
+                  <div class="text-[11px] text-[var(--muted-foreground)] truncate">${p[1]}${op ? ` &bull; <span class="opacity-80">${op.capital_backers.split(";")[0]}</span>` : ""}</div>
                   <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
                     ${statusBadge}
                     <span class="text-[11px]">${schedBadge}</span>
                     ${rkTag}
+                    ${cBadge}
                   </div>
                 </div>
               `;}).join("")}
@@ -1369,6 +1603,10 @@
           </div>
         </div>
       `;
+      document.getElementById("tab-credit").onclick = () => { state.detailTab = "credit"; renderDetail(list); };
+      panel.querySelectorAll("[data-jump-op]").forEach(btn => {
+        btn.onclick = () => { state.selectedOperatorId = btn.dataset.jumpOp; state.detailTab = "credit"; renderDetail(list); };
+      });
       const tp = document.getElementById("toggle-all-projs");
       if (tp) tp.onclick = () => { state.showAllProjs = !state.showAllProjs; renderDetail(list); };
     }
