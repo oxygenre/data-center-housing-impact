@@ -1390,9 +1390,9 @@
                 <thead class="bg-[var(--background)] text-[var(--muted-foreground)] border-b border-[var(--border)] sticky top-0">
                   <tr>
                     <th class="py-1.5 px-2 font-medium">Operator</th>
-                    <th class="py-1.5 px-1.5 font-medium text-right">Stock</th>
-                    <th class="py-1.5 px-1.5 font-medium">Rating / Band</th>
-                    <th class="py-1.5 px-2 font-medium text-right">LT Debt</th>
+                    <th class="py-1.5 px-1 font-medium text-right">Stock</th>
+                    <th class="py-1.5 px-1 font-medium">Rating</th>
+                    <th class="py-1.5 px-2 font-medium text-right">Debt</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-[var(--border)]/60">
@@ -1401,14 +1401,15 @@
                     const oeq = o.equity || {};
                     const osec = o.sec || {};
                     const isAct = o.id === op.id;
-                    const pxTxt = o.ticker && oeq.price != null ? `$${oeq.price.toFixed(0)}` : "Priv.";
+                    const pxTxt = o.ticker && oeq.price != null ? `$${oeq.price.toFixed(0)}` : "Priv";
                     const chgTxt = o.ticker && oeq.change_pct != null ? ` <span class="${oeq.change_pct >= 0 ? "text-emerald-400" : "text-red-400"}">${oeq.change_pct >= 0 ? "+" : ""}${oeq.change_pct.toFixed(1)}%</span>` : "";
+                    const shortRating = o.sp_rating.replace("Private (NR)", "NR").replace(" (Parent BX)", "").replace("ABS / Private", "ABS");
                     return `
                       <tr data-cmp-op="${o.id}" class="cursor-pointer hover:bg-[var(--background)] transition-colors ${isAct ? "bg-[var(--primary)]/10" : ""}">
-                        <td class="py-1.5 px-2 font-medium text-[var(--foreground)] truncate max-w-[115px]">${o.name.replace(" (Alphabet)", "").replace(" Data Centers", "").replace(" Platforms", "")}</td>
-                        <td class="py-1.5 px-1.5 text-right font-mono tabular-nums whitespace-nowrap">${pxTxt}${chgTxt}</td>
-                        <td class="py-1.5 px-1.5 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded border text-[9px] font-semibold ${bm.cls}">${o.sp_rating.replace("Private (NR)", "NR")} · ${bm.label}</span></td>
-                        <td class="py-1.5 px-2 text-right font-mono tabular-nums text-[var(--muted-foreground)]">${osec.long_term_debt_b != null ? `$${osec.long_term_debt_b}B` : "—"}</td>
+                        <td class="py-1.5 px-2 font-medium text-[var(--foreground)] truncate max-w-[96px]">${o.name.replace(" (Alphabet)", "").replace(" Data Centers", "").replace(" Platforms", "").replace(" Holdings", "").replace(" Group", "")}</td>
+                        <td class="py-1.5 px-1 text-right font-mono tabular-nums whitespace-nowrap text-[10px]">${pxTxt}${chgTxt}</td>
+                        <td class="py-1.5 px-1 whitespace-nowrap"><span title="${o.sp_rating} · ${bm.label}" class="px-1.5 py-0.5 rounded border text-[9px] font-semibold ${bm.cls}">${shortRating}</span></td>
+                        <td class="py-1.5 px-2 text-right font-mono tabular-nums text-[10px] text-[var(--muted-foreground)]">${osec.long_term_debt_b != null ? `$${osec.long_term_debt_b}B` : "—"}</td>
                       </tr>
                     `;
                   }).join("")}
