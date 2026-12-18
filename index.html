@@ -93,6 +93,9 @@
           <button id="btn-risk" title="Exclude On-Hold and Queue-Constrained Planned projects to see de-risked near-term housing demand" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]">
             De-Risked (Excl. Hold/Queue): OFF
           </button>
+          <button id="btn-credit-alerts" title="Filter map &amp; table to hubs with active operator credit/financing alerts (e.g. CoreWeave, Nscale, Lambda)" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]">
+            Credit Alerts: OFF
+          </button>
           <button id="btn-heat" title="Toggle U.S. Census existing housing stock density heatmap (14,462 places & 3,109 counties across the Continental US)" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]">
             Housing Heat: OFF
           </button>
@@ -237,6 +240,8 @@
       ruralOnly: false,
       criticalOnly: false,
       excludeRisk: false,
+      creditAlertOnly: false,
+      alertOperatorId: null,
       brands: [], // empty = All
       search: "",
       selectedTown: "Fort Stockton, TX",
@@ -255,7 +260,7 @@
     let CREDIT_DATA = null;
     fetch("data/operators_credit.json")
       .then(r => r.ok ? r.json() : null)
-      .then(d => { if (d) { CREDIT_DATA = d; renderDetail(filteredHubs()); } })
+      .then(d => { if (d) { CREDIT_DATA = d; render(); } })
       .catch(() => {});
 
     let MAPBOX_TOKEN = "pk.eyJ1IjoibG1waWNhcmQiLCJhIjoiY214cWEwYWUzMGttaTJ4cHQxb2h2dHIxdCJ9.dUJd3Oc0SqjWCGuSsWDujg";
@@ -399,6 +404,55 @@
 
     const TIER_RANK = { "Critical": 4, "High": 3, "Moderate": 2, "Metro-Absorbed": 1 };
 
+    function hubOperatorIds(h) {
+      if (!CREDIT_DATA || !CREDIT_DATA.operators) return new Set();
+      const ids = new Set();
+      (h.br || []).concat(h.devs || []).forEach(s => { const o = matchOperator(s); if (o) ids.add(o.id); });
+      (h.pr || []).forEach(p => {
+        const o = matchOperator(p[1]) || matchOperator(p[0]);
+        if (o) ids.add(o.id);
+      });
+      return ids;
+    }
+
+    function hubCreditExposure(h) {
+      if (!CREDIT_DATA || !CREDIT_DATA.operators) return { hasCriticalAlert: false, hasWatch: false, atStakeMW: 0, alerts: [] };
+      const alertNews = (CREDIT_DATA.news || []).filter(n => n.severity === "critical" || n.category === "financing_pulled");
+      const byOp = {};
+      (h.pr || []).forEach(p => {
+        const o = matchOperator(p[1]) || matchOperator(p[0]);
+        if (!o) return;
+        const opNews = alertNews.filter(n => n.operator_id === o.id);
+        const isCrit = o.funding_status === "stalled_funding" || o.credit_band === "at_risk" || opNews.length > 0;
+        const isWatch = o.credit_band === "watch";
+        if (!isCrit && !isWatch) return;
+        if (!byOp[o.id]) byOp[o.id] = { op: o, mw: 0, projs: [], news: opNews, isCrit };
+        byOp[o.id].mw += (p[3] || 0);
+        byOp[o.id].projs.push(p[0]);
+      });
+      // Fallback if brand is in h.br but project row wasn't matched
+      (h.br || []).forEach(b => {
+        const o = matchOperator(b);
+        if (!o || byOp[o.id]) return;
+        const opNews = alertNews.filter(n => n.operator_id === o.id);
+        const isCrit = o.funding_status === "stalled_funding" || o.credit_band === "at_risk" || opNews.length > 0;
+        const isWatch = o.credit_band === "watch";
+        if (isCrit || isWatch) byOp[o.id] = { op: o, mw: h.active_mw ?? h.tot_mw ?? 0, projs: [], news: opNews, isCrit };
+      });
+      const alerts = Object.values(byOp);
+      const hasCriticalAlert = alerts.some(a => a.isCrit);
+      const hasWatch = alerts.length > 0;
+      const atStakeMW = alerts.reduce((s, a) => s + a.mw, 0);
+      return { hasCriticalAlert, hasWatch, atStakeMW, alerts };
+    }
+
+    function operatorHubStats(opId) {
+      if (!opId) return { hubs: [], totalMW: 0 };
+      const matched = HUBS.filter(h => hubOperatorIds(h).has(opId));
+      const totalMW = matched.reduce((s, h) => s + (h.tot_mw || 0), 0);
+      return { hubs: matched, totalMW };
+    }
+
     function filteredHubs() {
       const q = state.search.trim().toLowerCase();
       return HUBS.map(hubAtHorizon).filter(h => {
@@ -407,6 +461,8 @@
         if (state.mode !== "full" && h.active_mw === 0 && h.active_const === 0 && h.active_fte === 0) return false;
         if (state.ruralOnly && h.m_min <= 40) return false;
         if (state.criticalOnly && h.active_tier !== "Critical") return false;
+        if (state.creditAlertOnly && !hubCreditExposure(h).hasCriticalAlert) return false;
+        if (state.alertOperatorId && !hubOperatorIds(h).has(state.alertOperatorId)) return false;
         if (state.brands.length > 0 && !state.brands.some(b => h.br.includes(b))) return false;
         if (q) {
           const hay = `${h.t} ${h.st} ${h.msa} ${h.br.join(" ")} ${(h.devs||[]).join(" ")}`.toLowerCase();
@@ -808,13 +864,22 @@
           const mwVal = h.active_mw;
           const r = Math.max(4.5, Math.min(28, 3.8 + Math.sqrt(mwVal) * 0.18)) * mScale;
           const isSel = hubKey(h) === state.selectedTown;
+          const exp = hubCreditExposure(h);
           const stroke = isSel ? "var(--foreground)" : (fadeCircles ? tierColor(h.active_tier) : "var(--background)");
           const sw = (isSel ? 2.5 : (fadeCircles ? 1.5 : 1.1)) * mScale;
           const op = fadeCircles ? 0.18 : (h.active_tier === "Metro-Absorbed" ? 0.50 : 0.88);
+          if (exp.hasCriticalAlert && !fadeCircles) {
+            html += `<circle cx="${x}" cy="${y}" r="${(r + 3.2*mScale).toFixed(2)}" fill="none" stroke="#fbbf24" stroke-width="${(1.6*mScale).toFixed(2)}" stroke-dasharray="${2.5*mScale} ${1.8*mScale}" opacity="0.92" pointer-events="none" />`;
+          }
           if (isSel) {
             html += `<circle cx="${x}" cy="${y}" r="${(r + 5*mScale).toFixed(2)}" fill="none" stroke="#38bdf8" stroke-width="${(2.2*mScale).toFixed(2)}" stroke-dasharray="${3*mScale} ${2*mScale}" pointer-events="none" />`;
           }
           html += `<circle data-town="${hubKey(h)}" cx="${x}" cy="${y}" r="${r.toFixed(2)}" fill="${tierColor(h.active_tier)}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${sw.toFixed(2)}" class="cursor-pointer" />`;
+          if (exp.hasCriticalAlert && !fadeCircles) {
+            const bx = x + r * 0.72, by = y - r * 0.72, br = Math.max(3.2, 3.8 * mScale);
+            html += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${br.toFixed(2)}" fill="#f59e0b" stroke="#0f172a" stroke-width="${(0.8*mScale).toFixed(2)}" pointer-events="none" />`;
+            html += `<text x="${bx.toFixed(1)}" y="${(by + br*0.36).toFixed(1)}" text-anchor="middle" font-size="${(br*1.35).toFixed(1)}" font-weight="800" fill="#0f172a" pointer-events="none">!</text>`;
+          }
         });
         // Auto-reveal 3D campus boxes inside viewport when zoomed into Corridor/Site band (>= 4.5x)
         if (fadeCircles) {
@@ -1036,6 +1101,13 @@
           const rkTxt = h.risk_status === "On Hold" ? `<span class="text-red-400 font-medium">On Hold (${h.risk_mw.toLocaleString()} MW)</span>`
                       : h.risk_status === "Queue Risk" ? `<span class="text-orange-300 font-medium">Queue Risk (${h.risk_mw.toLocaleString()} MW)</span>`
                       : `<span class="text-emerald-400">Cleared</span>`;
+          const exp = hubCreditExposure(h);
+          const alertTipHtml = exp.alerts.length ? `
+            <div class="mt-1.5 pt-1 border-t border-[var(--border)] text-[10px] ${exp.hasCriticalAlert ? "text-amber-300" : "text-sky-300"}">
+              <span class="font-semibold">${exp.hasCriticalAlert ? "&#9888; Credit Alert:" : "Watch Credit:"}</span>
+              ${exp.alerts.map(a => `${a.op.name.split(" ")[0]} (${a.mw.toLocaleString()} MW)`).join(", ")}
+              ${exp.alerts[0]?.news[0] ? `<div class="text-[var(--muted-foreground)] truncate">${exp.alerts[0].news[0].headline}</div>` : ""}
+            </div>` : "";
           tip.innerHTML = `
             <div class="flex items-center justify-between gap-2">
               <span class="font-semibold">${h.t}, ${h.st || "TX"}</span>
@@ -1049,6 +1121,7 @@
               <span>Shock: <span class="font-bold ${wfCol}">${wfVal}%</span></span>
               <span>Grid: ${rkTxt}</span>
             </div>
+            ${alertTipHtml}
             <div class="text-[10px] text-[var(--primary)] mt-1">Click to pin &amp; inspect ${(h.pr||[]).length} project${(h.pr||[]).length===1?"":"s"} &rarr;</div>
           `;
           tip.classList.remove("hidden");
@@ -1519,6 +1592,13 @@
                   `).join("")}
                 </div>
               </div>
+              ${state.alertOperatorId ? (() => {
+                const ao = CREDIT_DATA.operators.find(x => x.id === state.alertOperatorId);
+                return `<div class="flex items-center justify-between gap-2 px-2 py-1 rounded bg-amber-500/15 border border-amber-500/40 text-[11px] text-amber-200">
+                  <span>Map filtered to <strong>${ao ? ao.name : state.alertOperatorId}</strong> at-stake hubs</span>
+                  <button id="clear-alert-op" type="button" class="px-1.5 py-0.5 rounded bg-[var(--background)] text-[var(--foreground)] hover:opacity-80 text-[10px]">Clear &times;</button>
+                </div>`;
+              })() : ""}
               <div class="space-y-1.5 max-h-60 overflow-y-auto pr-0.5">
                 ${filteredNews.length ? filteredNews.map(n => {
                   const sevCls = n.severity === "critical" ? "bg-red-500/20 text-red-300"
@@ -1528,14 +1608,22 @@
                   const catLbl = n.category === "financing_pulled" ? "ALERT"
                                : n.category === "credit_rating" ? "CREDIT"
                                : n.category === "debt_raise" ? "DEBT" : "CAPEX";
+                  const stStats = operatorHubStats(n.operator_id);
+                  const isMapFiltered = state.alertOperatorId === n.operator_id;
                   return `
-                    <a href="${n.url}" target="_blank" rel="noopener" class="block p-2 rounded border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition-colors space-y-1">
+                    <div class="p-2 rounded border ${isMapFiltered ? "border-amber-400/70 bg-amber-500/5" : "border-[var(--border)] bg-[var(--background)]"} hover:border-[var(--primary)] transition-colors space-y-1">
                       <div class="flex items-center justify-between gap-1.5 text-[10px]">
                         <span class="px-1.5 py-0.5 rounded font-semibold ${sevCls}">${catLbl}</span>
                         <span class="text-[var(--muted-foreground)] truncate">${n.source} &bull; ${n.published_at}</span>
                       </div>
-                      <div class="text-xs font-medium text-[var(--foreground)] leading-snug">${n.headline}</div>
-                    </a>
+                      <a href="${n.url}" target="_blank" rel="noopener" class="block text-xs font-medium text-[var(--foreground)] hover:text-[var(--primary)] leading-snug">${n.headline} &#8599;</a>
+                      ${stStats.hubs.length ? `
+                        <div class="flex items-center justify-between gap-2 pt-0.5 text-[10px]">
+                          <span class="text-amber-300/90 font-medium">${stStats.hubs.length} hub${stStats.hubs.length===1?"":"s"} &bull; ${(stStats.totalMW/1000).toFixed(1)} GW exposed</span>
+                          <button data-map-op="${n.operator_id}" type="button" class="px-1.5 py-0.5 rounded border ${isMapFiltered ? "bg-amber-400 text-slate-950 border-amber-400 font-semibold" : "bg-[var(--content)] border-[var(--border)] text-[var(--primary)] hover:border-[var(--primary)]"}">${isMapFiltered ? "Shown on Map ✓" : "Show on Map ↗"}</button>
+                        </div>
+                      ` : ""}
+                    </div>
                   `;
                 }).join("") : `<div class="text-[11px] text-[var(--muted-foreground)] py-3 text-center">No matching headlines for this filter.</div>`}
               </div>
@@ -1554,6 +1642,17 @@
           state.compareMode = !state.compareMode;
           renderDetail(list);
         };
+        const cao = document.getElementById("clear-alert-op");
+        if (cao) cao.onclick = () => { state.alertOperatorId = null; fitViewToHubs(filteredHubs()); render(); };
+        panel.querySelectorAll("[data-map-op]").forEach(btn => {
+          btn.onclick = () => {
+            const oid = btn.dataset.mapOp;
+            state.alertOperatorId = state.alertOperatorId === oid ? null : oid;
+            state.creditAlertOnly = false;
+            fitViewToHubs(filteredHubs());
+            render();
+          };
+        });
         panel.querySelectorAll("[data-cmp-op]").forEach(row => {
           row.onclick = () => {
             state.selectedOperatorId = row.dataset.cmpOp;
@@ -1589,6 +1688,22 @@
                     : state.mode === "2027" ? "Through 2027"
                     : state.mode === "2028" ? "Through 2028"
                     : "2029–2030+ Wave";
+      const hubExp = hubCreditExposure(h);
+      const hubAlertBanner = hubExp.alerts.length ? `
+        <div class="p-2.5 rounded-lg border ${hubExp.hasCriticalAlert ? "bg-amber-500/10 border-amber-500/40" : "bg-sky-500/10 border-sky-500/30"} text-xs space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold ${hubExp.hasCriticalAlert ? "text-amber-300" : "text-sky-300"}">${hubExp.hasCriticalAlert ? "&#9888; Credit / Financing Alert" : "Watch Credit Exposure"}</span>
+            <span class="font-mono font-semibold text-[11px] tabular-nums">${hubExp.atStakeMW.toLocaleString()} MW at stake</span>
+          </div>
+          ${hubExp.alerts.map(a => `
+            <div class="text-[11px] text-[var(--muted-foreground)] leading-snug">
+              <button data-jump-op="${a.op.id}" type="button" class="font-semibold text-[var(--foreground)] hover:text-[var(--primary)] underline">${a.op.name}</button> (${a.op.sp_rating}):
+              ${a.projs.length ? `<span class="text-[var(--foreground)]">${a.projs.slice(0,2).join(", ")}</span>` : `${a.mw.toLocaleString()} MW`}
+              ${a.news[0] ? `<div class="mt-0.5"><a href="${a.news[0].url}" target="_blank" rel="noopener" class="text-[var(--primary)] hover:underline">${a.news[0].headline} &#8599;</a></div>` : ""}
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
       panel.innerHTML = `
         <div class="space-y-3">
           ${tabBar}
@@ -1599,6 +1714,7 @@
             </div>
             <span class="px-2 py-0.5 rounded text-xs font-medium ${badgeCls}">${tierVal}</span>
           </div>
+          ${hubAlertBanner}
 
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div class="p-2 rounded bg-[var(--content)] border border-[var(--border)]">
@@ -1824,10 +1940,24 @@
       });
     }
 
+    function renderCreditAlertBtn() {
+      const btn = document.getElementById("btn-credit-alerts");
+      if (!btn) return;
+      const cnt = CREDIT_DATA ? HUBS.filter(h => hubCreditExposure(h).hasCriticalAlert).length : 0;
+      const suffix = cnt > 0 ? ` (${cnt})` : "";
+      btn.textContent = `Credit Alerts: ${state.creditAlertOnly ? "ON" : "OFF"}${suffix}`;
+      btn.className = state.creditAlertOnly
+        ? "px-2.5 py-1.5 rounded-md border border-amber-400 bg-amber-400 text-slate-950 font-semibold"
+        : cnt > 0
+          ? "px-2.5 py-1.5 rounded-md border border-amber-500/40 bg-[var(--card)] font-medium text-amber-300 hover:border-amber-400"
+          : "px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]";
+    }
+
     function render() {
       const list = filteredHubs();
       renderStateBar();
       renderBrandBar();
+      renderCreditAlertBtn();
       renderKPIs(list);
       renderMap(list);
       renderDetail(list);
@@ -1915,6 +2045,12 @@
       e.target.className = state.excludeRisk
         ? "px-2.5 py-1.5 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold"
         : "px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] font-medium text-[var(--muted-foreground)]";
+      fitViewToHubs(filteredHubs());
+      render();
+    };
+    document.getElementById("btn-credit-alerts").onclick = () => {
+      state.creditAlertOnly = !state.creditAlertOnly;
+      if (state.creditAlertOnly) state.alertOperatorId = null;
       fitViewToHubs(filteredHubs());
       render();
     };
