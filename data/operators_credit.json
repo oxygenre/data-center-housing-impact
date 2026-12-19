@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18 15:38 UTC",
+  "generated_at": "2026-12-19 01:36 UTC",
   "sources": {
     "equity": "Tiingo EOD / Yahoo Finance (Daily)",
     "sec": "SEC EDGAR data.sec.gov (picard@oxygenre.com)",
@@ -10,20 +10,20 @@
     "ust_10y": {
       "series": "DGS10",
       "label": "10Y US Treasury",
-      "value": 4.9,
-      "as_of": "2026-12-16"
+      "value": 4.99,
+      "as_of": "2026-12-17"
     },
     "ig_oas": {
       "series": "BAMLC0A0CM",
       "label": "US IG Corp OAS",
-      "value": 1.03,
-      "as_of": "2026-12-16"
+      "value": null,
+      "error": "HTTP Error 403: Forbidden"
     },
     "hy_oas": {
       "series": "BAMLH0A0HYM2",
       "label": "US HY Corp OAS",
-      "value": 3.89,
-      "as_of": "2026-12-16"
+      "value": null,
+      "error": "HTTP Error 403: Forbidden"
     }
   },
   "operators": [
@@ -48,8 +48,8 @@
       "funding_status": "healthy",
       "risk_note": "Fortress IG balance sheet; partner-led behind-the-meter power & build-to-suit campuses.",
       "equity": {
-        "price": 279.14,
-        "change_pct": 3.83,
+        "price": 282.49,
+        "change_pct": 5.07,
         "as_of": "2026-12-18",
         "source": "Yahoo Finance (Daily)"
       },
@@ -90,8 +90,8 @@
       "funding_status": "healthy",
       "risk_note": "Highest total US pipeline MW; execution pace gated mainly by utility/ERCOT/PJM interconnect.",
       "equity": {
-        "price": 264.47,
-        "change_pct": 4.79,
+        "price": 264.38,
+        "change_pct": 4.75,
         "as_of": "2026-12-18",
         "source": "Yahoo Finance (Daily)"
       },
@@ -128,8 +128,8 @@
       "funding_status": "healthy",
       "risk_note": "Only AAA-rated hyperscaler; selective lease pauses/reallocations tied to OpenAI capacity.",
       "equity": {
-        "price": 448.26,
-        "change_pct": 1.9,
+        "price": 452.15,
+        "change_pct": 2.78,
         "as_of": "2026-12-18",
         "source": "Yahoo Finance (Daily)"
       },
@@ -167,8 +167,8 @@
       "funding_status": "healthy",
       "risk_note": "Using off-balance-sheet JVs with private credit (Blue Owl) for multi-GW AI campuses.",
       "equity": {
-        "price": 713.7,
-        "change_pct": 3.84,
+        "price": 712.46,
+        "change_pct": 3.65,
         "as_of": "2026-12-18",
         "source": "Yahoo Finance (Daily)"
       },
@@ -207,8 +207,8 @@
       "funding_status": "healthy",
       "risk_note": "Lowest IG rating among hyperscalers; heavy capex & Stargate lease commitments under rating watch.",
       "equity": {
-        "price": 119.58,
-        "change_pct": 23.05,
+        "price": 120.46,
+        "change_pct": 23.96,
         "as_of": "2026-12-18",
         "source": "Yahoo Finance (Daily)"
       },
@@ -246,8 +246,8 @@
       "funding_status": "watch",
       "risk_note": "High leverage & GPU-collateralized debt; bond spreads sensitive to OpenAI/Microsoft backlog.",
       "equity": {
-        "price": 52.96,
-        "change_pct": 29.96,
+        "price": 55.51,
+        "change_pct": 36.22,
         "as_of": "2026-12-18",
         "source": "Yahoo Finance (Daily)"
       },
@@ -378,8 +378,8 @@
       "funding_status": "healthy",
       "risk_note": "Institutional REIT balance sheet; uses private-capital JVs to fund hyperscale shells.",
       "equity": {
-        "price": 174.62,
-        "change_pct": 7.36,
+        "price": 172.85,
+        "change_pct": 6.27,
         "as_of": "2026-12-18",
         "source": "Yahoo Finance (Daily)"
       },
@@ -416,8 +416,8 @@
       "funding_status": "healthy",
       "risk_note": "Strongest colo REIT credit profile; xScale hyperscale builds co-funded by sovereign wealth.",
       "equity": {
-        "price": 1067.59,
-        "change_pct": 8.3,
+        "price": 1054.31,
+        "change_pct": 6.95,
         "as_of": "2026-12-18",
         "source": "Yahoo Finance (Daily)"
       },
@@ -455,8 +455,8 @@
       "funding_status": "healthy",
       "risk_note": "Deepest private-equity balance sheet; ticker/filings reflect parent Blackstone (BX).",
       "equity": {
-        "price": 114.08,
-        "change_pct": 0.73,
+        "price": 113.67,
+        "change_pct": 0.37,
         "as_of": "2026-12-18",
         "source": "Yahoo Finance (Daily)"
       },
@@ -493,8 +493,8 @@
       "funding_status": "watch",
       "risk_note": "Transitioning from crypto hosting to AI factories; heavy reliance on Macquarie project equity.",
       "equity": {
-        "price": 11.66,
-        "change_pct": 9.33,
+        "price": 12.27,
+        "change_pct": 15.05,
         "as_of": "2026-12-18",
         "source": "Yahoo Finance (Daily)"
       },
@@ -532,8 +532,8 @@
       "funding_status": "watch",
       "risk_note": "Large West Texas GW interconnect portfolio (Sweetwater/Childress); capex needs hyperscaler JVs.",
       "equity": {
-        "price": 13.3,
-        "change_pct": 10.3,
+        "price": 14.18,
+        "change_pct": 17.58,
         "as_of": "2026-12-18",
         "source": "Yahoo Finance (Daily)"
       },
@@ -571,8 +571,8 @@
       "funding_status": "watch",
       "risk_note": "Pivoting Texas BTC/ERCOT sites (Barber Lake, Black Pearl) toward AI colocation.",
       "equity": {
-        "price": 7.64,
-        "change_pct": 15.41,
+        "price": 7.84,
+        "change_pct": 18.43,
         "as_of": "2026-12-18",
         "source": "Yahoo Finance (Daily)"
       },
@@ -610,8 +610,8 @@
       "funding_status": "watch",
       "risk_note": "Power-rich Texas footprint (Granbury, Matagorda); credit tied to BTC/AI conversion execution.",
       "equity": {
-        "price": 4.75,
-        "change_pct": 2.44,
+        "price": 5.04,
+        "change_pct": 8.62,
         "as_of": "2026-12-18",
         "source": "Yahoo Finance (Daily)"
       },
@@ -648,8 +648,8 @@
       "funding_status": "healthy",
       "risk_note": "Lower debt burden than CoreWeave; scaling US AI factories (NJ, PA, MO).",
       "equity": {
-        "price": 103.68,
-        "change_pct": 23.0,
+        "price": 106.17,
+        "change_pct": 25.96,
         "as_of": "2026-12-18",
         "source": "Yahoo Finance (Daily)"
       },
@@ -733,7 +733,7 @@
   "news": [
     {
       "operator_id": "coreweave",
-      "headline": "This Little-Known Company Is Propping Up the A.I. Boom. What if It Collapses?",
+      "headline": "CoreWeave Is Propping Up the A.I. Boom. What if It Collapses?",
       "source": "The New York Times",
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5iTFBTVUVtYy1XYm4tSHg2ODE2bVg2X3NkMEg2cUhBbTB2WFNUUUljOXBVdy04QVY3TXZXSHFuQ0V2Tkt1dm1QcWdJcVU3RnQ3ZjRMMTFldk5LRXdzcTRKLWk1TVg5S1dxNDVub1J3ckF1SjFx?oc=5",
       "published_at": "Fri, 18 Dec 2026",
@@ -751,19 +751,10 @@
     },
     {
       "operator_id": "nscale",
-      "headline": "WSAZ Investigates | Gov. Morrisey says Nscale told him data center pause is a \u2018temporary blip\u2019",
-      "source": "WSAZ",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ092X1k2Q3FHTGFfZEJwTFFpeFRlUkN3NkE4N3B4aXdCMURNdkxOSnlGblc3X2VLbm1WaHFVNzIyeEZZazJZWGktYjJ0WjU2ZFNWZUZwMHRsVi1NVVFQYzUxb1NXU056TERBcjZmVW1PVmNfMHBWYjRfZDBGb3FnbWFSQ1NoeHRXeWlqS2s1SkxieGJhV1JxVXlqNlR1YzlIelREekI1Vzh6RGhUZnlxV3phVUhCMm81cEJiZtIB0AFBVV95cUxPdnY0U3g0UWlBUUM2M3B3VmZzLWV0elBDM255QVFuUldyZmxQX2lybmkzTXM1R1lGSXlqV0lkX2JHRERWajdsY0dKT3VVbm9CbEhiZ3N0b1dESHFwcTZVZFZoS0pYelJUcTRzX09XTUdESms2WE9wcnNFN3Z6TGNiZm40ZTRRdUt0aGc2ZExJOUZ3b0RkMGdyV0NFb2xEcER4d19pVWd1dmVDaGdILVFxVE4tNG1vSG5fdjJicnJySGVIVlZHUHZ2YlYyOVVvbnh2?oc=5",
-      "published_at": "Thu, 17 Dec 2026",
-      "category": "financing_pulled",
-      "severity": "critical"
-    },
-    {
-      "operator_id": "nscale",
       "headline": "Nvidia-Backed Nscale Pauses Anthropic Data-Center Work Over Financing Holdup",
       "source": "WSJ",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZDhrMjhFVHZBWkVLNVBNQ1lfNUhNNjZlWUN3NjZrWFZqa0dnRHlQOVdQVEpxRl92ZjZnWER5Y2wwNmNrbFV0SlpfZWxTY1BqaVRaZUt1ME1zX2dSVzRfZjhqTG5SX191UmJOcXpCcXhudVFzUTF0cnA2TjhTOEVNcjhKY0UwRUJqVjJ2eGQ2WDVYZW5xQkhZVTdzOVRtS0lHUkdFeWZoMmdzeEQ5QmR5bjRQZw?oc=5",
-      "published_at": "Fri, 11 Dec 2026",
+      "published_at": "Thu, 10 Dec 2026",
       "category": "financing_pulled",
       "severity": "critical"
     },
@@ -773,6 +764,15 @@
       "source": "Reuters",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMFdwQ1hZNjZFSll1OGNwYk90MmV5YnRPX25YMkJjTG5EWXdQSjdqekJocWQwS2ZYbXJVUHN5bXdla1dlbkdBOVdmd0tfSWU2a2tHeEJvMHdPQUM0bHVmajJEQXB6NjlaVUpJb1BoaGh1RF9TU3Y5MkxJazhpcTlNVThxSXV1eUc5LUVnSWQyZ1NkWXJfZmFOWWR5WlhqWVg4R2pxU01KNWctZ2JaYnAxMmppTmZTVFhDN2ZNNw?oc=5",
       "published_at": "Mon, 14 Dec 2026",
+      "category": "financing_pulled",
+      "severity": "critical"
+    },
+    {
+      "operator_id": "nscale",
+      "headline": "WSAZ Investigates | Gov. Morrisey says Nscale told him data center pause is a \u2018temporary blip\u2019",
+      "source": "WSAZ",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ092X1k2Q3FHTGFfZEJwTFFpeFRlUkN3NkE4N3B4aXdCMURNdkxOSnlGblc3X2VLbm1WaHFVNzIyeEZZazJZWGktYjJ0WjU2ZFNWZUZwMHRsVi1NVVFQYzUxb1NXU056TERBcjZmVW1PVmNfMHBWYjRfZDBGb3FnbWFSQ1NoeHRXeWlqS2s1SkxieGJhV1JxVXlqNlR1YzlIelREekI1Vzh6RGhUZnlxV3phVUhCMm81cEJiZtIB0AFBVV95cUxPdnY0U3g0UWlBUUM2M3B3VmZzLWV0elBDM255QVFuUldyZmxQX2lybmkzTXM1R1lGSXlqV0lkX2JHRERWajdsY0dKT3VVbm9CbEhiZ3N0b1dESHFwcTZVZFZoS0pYelJUcTRzX09XTUdESms2WE9wcnNFN3Z6TGNiZm40ZTRRdUt0aGc2ZExJOUZ3b0RkMGdyV0NFb2xEcER4d19pVWd1dmVDaGdILVFxVE4tNG1vSG5fdjJicnJySGVIVlZHUHZ2YlYyOVVvbnh2?oc=5",
+      "published_at": "Thu, 17 Dec 2026",
       "category": "financing_pulled",
       "severity": "critical"
     },
@@ -823,15 +823,6 @@
     },
     {
       "operator_id": "sector",
-      "headline": "\u2018Someone\u2019s Gonna Get Hurt,\u2019 Jamie Dimon Just Warned About AI Data Center Debt. Here\u2019s What His 2006 Subprime Call Did to a 62-Year-Old With $100,000 in Bank Stocks",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOclNrYUlUd01tSElRU2U0Rmd5VGwxQ1lBb0xrWWk0My1RNDRLb1laaVRzdkNxOHFySzNzOWFhamhzYUg4QzlyNmhIRkVtQVhzcm5kV2hXMkoxYlUycDdhY09FTnJlTk1lb05OYV9YZktTb1lQX1ZubDQtVEhIMGhzWWpIQjZ0Tm9GNXlZQ2o0ZW96SjdiUEotUWNn?oc=5",
-      "published_at": "Tue, 15 Dec 2026",
-      "category": "debt_raise",
-      "severity": "neutral"
-    },
-    {
-      "operator_id": "sector",
       "headline": "Anthropic Offers Rare Interest-Cost Subsidy for Data Center Debt",
       "source": "Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdy1IV2dDcHpHNG11YWp0NHBPSG5OMDVEaFZhWm1fcFo0Y3JJQzZBLWJjMnozTFRGOTVuN3l5VHR2X1R1R2dNSExaeEFZS0U1Rk5oS25UQVY4MDc5bFRHSU5uaHoyWk5VVDA3Mm1KT1pxSGdKcEhhNjZnZFlHM3d2ME5FaWhZZFFXa2ZkdWE5QTEyWERQcE05YTVma2pzZEJCbUVzbFpxNW9sMXRISDlBbmwzb2k?oc=5",
@@ -841,10 +832,28 @@
     },
     {
       "operator_id": "sector",
+      "headline": "\u2018Someone\u2019s Gonna Get Hurt,\u2019 Jamie Dimon Just Warned About AI Data Center Debt. Here\u2019s What His 2006 Subprime Call Did to a 62-Year-Old With $100,000 in Bank Stocks",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOclNrYUlUd01tSElRU2U0Rmd5VGwxQ1lBb0xrWWk0My1RNDRLb1laaVRzdkNxOHFySzNzOWFhamhzYUg4QzlyNmhIRkVtQVhzcm5kV2hXMkoxYlUycDdhY09FTnJlTk1lb05OYV9YZktTb1lQX1ZubDQtVEhIMGhzWWpIQjZ0Tm9GNXlZQ2o0ZW96SjdiUEotUWNn?oc=5",
+      "published_at": "Tue, 15 Dec 2026",
+      "category": "debt_raise",
+      "severity": "neutral"
+    },
+    {
+      "operator_id": "sector",
       "headline": "AI Data Center Debt Surges, Raising Risks for Investors",
       "source": "Forbes",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPcVV4Z1h0aWtxdG5NUUJtc0Z6UXc1WXZhNGYya0FyT01XbWhGakZCbFM0c0hXNmpGcjN5T2pvQW14MnpVeGFkMmlwTEVyd3F2SEVKVEJBeXhFSU03R2RDYXg3a3FNZWYxRkZlNTRQcjRFbEMzVGw5NUVaaldtUjRFUEpfVEo4aGFOUkhMYlZyM1hYeG0tc2lFUW9qdUxPMXQx?oc=5",
       "published_at": "Mon, 14 Dec 2026",
+      "category": "debt_raise",
+      "severity": "neutral"
+    },
+    {
+      "operator_id": "hyperscale",
+      "headline": "Blue Owl's Marc Lipschultz Says Private Credit Passed Its 2025 Stress Test. Now It Is Financing AI's Data Centers",
+      "source": "BigGo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5nOUNOVi1ERUZEZFR1OEZ5MFd6d3RyOVJld2Z3VE1yVXJnOTVoUVFGbzhLb0xMeFpvRUFTUU5zUnhveWtEZkJTTk9sRlNERHNRdFJWLUs3aEMwakk?oc=5",
+      "published_at": "Fri, 18 Dec 2026",
       "category": "debt_raise",
       "severity": "neutral"
     },
@@ -881,15 +890,6 @@
       "source": "The Business Journals",
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOWUNoZGI5TmM3MmEtZlhrRFBKbHczcHZ1WTF5YXZBUWZiUDJ4VjVfZkNjZ3p5WllpWHNNdlZFZVNrVjNVZHZjOVFxUlZIcmsybnJWeGs1cVUwSTBOdTVyeG9lbmJhOFZhaVpna3R6U3diVnRjc2hKbU5oRzRLcGtRZm5sajNmLUgwLXhBTHRnUkhNOWdrQzFxdUNLNlhualQ2a09HRXBYeU56Z1hVRWc?oc=5",
       "published_at": "Thu, 10 Dec 2026",
-      "category": "capex_expansion",
-      "severity": "positive"
-    },
-    {
-      "operator_id": "nscale",
-      "headline": "The Deepening Challenges Facing A.I. Data Center Companies",
-      "source": "The New York Times",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQSzY1Uncwc0JucXhIZDIyQ09HZFNXdjNUaHJvalhwU1dJOERBQ1M4T1JkS2IwQU5VMkZ1aGdjVFZrdXJpTlc3YkFILS1MRmQxYjF6cHF0LUJQVE5vai1ZSm9EMjhBTTdKZ2FPYm85N3liMkNxNkZsNmh4TVg5YVVYWHdXaW9tbmZwXzh1c0J3?oc=5",
-      "published_at": "Mon, 14 Dec 2026",
       "category": "capex_expansion",
       "severity": "positive"
     }
