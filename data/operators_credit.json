@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25 02:43 UTC",
+  "generated_at": "2026-12-26 02:32 UTC",
   "sources": {
     "equity": "Tiingo EOD / Yahoo Finance (Daily)",
     "sec": "SEC EDGAR data.sec.gov (picard@oxygenre.com)",
@@ -751,15 +751,6 @@
     },
     {
       "operator_id": "nscale",
-      "headline": "Nscale\u2019s $45bn data centre suffered partial collapse days before work halt",
-      "source": "Financial Times",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQbmlObVdiOFhQVVV6bUF1Sk11STg0cllzdDlzWmxrWVlqOXZCdGRpSWM0cmM4a2lnT0VXZnhXcWlHWUdsX3IyQno1d3V2UzJnMlRja1dRaFd6ZWVod1R4MGJxNXplWEhCNGw0eVh6THdNVmlYQkJzbnMwYThCWDN4MTdDTHQ?oc=5",
-      "published_at": "Mon, 21 Dec 2026",
-      "category": "financing_pulled",
-      "severity": "critical"
-    },
-    {
-      "operator_id": "nscale",
       "headline": "Nscale data center project in West Virginia reportedly damaged before construction pause",
       "source": "WV News",
       "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPSGFnM0diQWowRVVBX2Jva0lXcWFZdnp3VW9JcE02OWk2TzVhbGtLZTNpdWZnSXVTWnp3bkR5aF9icVcxOWFQY0oxdGxEVmVxaTRjejlTUi1kSXQwU3cwVWs0UzhhZzRQQ1FxOTV5dXhqalpmUFhYSi13ZG5aTVFIdFpsY3pHbENMQm8wTnJEbUFob29BRDN1NUc2TW9yNjBEQVRncWZCblZ0SFYtM2cwTkJGajRyY01yc1JLR2hlTGZLbWJLTmxuQ2RvVkxjLTUwWnROZDBOSmx1aXNLclF5a2NDSlhOQi0zQkZiY1RxUlVqU3JncmhIVGlueUdrb2hmRkUw?oc=5",
@@ -778,6 +769,15 @@
     },
     {
       "operator_id": "nscale",
+      "headline": "Nscale\u2019s $45bn data centre suffered partial collapse days before work halt",
+      "source": "Financial Times",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQbmlObVdiOFhQVVV6bUF1Sk11STg0cllzdDlzWmxrWVlqOXZCdGRpSWM0cmM4a2lnT0VXZnhXcWlHWUdsX3IyQno1d3V2UzJnMlRja1dRaFd6ZWVod1R4MGJxNXplWEhCNGw0eVh6THdNVmlYQkJzbnMwYThCWDN4MTdDTHQ?oc=5",
+      "published_at": "Mon, 21 Dec 2026",
+      "category": "financing_pulled",
+      "severity": "critical"
+    },
+    {
+      "operator_id": "nscale",
       "headline": "Nscale's paused Monarch Compute Campus suffered partial structural collapse",
       "source": "Data Center Dynamics",
       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOcFJTQVFHanVQSzY2NW9WZ0hxTS1LeVVJcTd6bC00eXVMS1ZDcnRqNmFtTXk0VkR2ak5HTnNTMTVfV2pQdXo2ckY1N0haS1h1UVg4eHN0YnJFeHk4RWg4dC1mQjZqYU5xYmQ2LUx3NllaeHRWRno3eVR5anBMTERhV0RlaGRtcW9McWtxR1hTbXpLREd0WGQwSzJ6d2VfVkhTUURLN0FpSFdVaWd2N2ctcVNGX0xfVTJaMG1ya2UtVEQ?oc=5",
@@ -786,31 +786,22 @@
       "severity": "critical"
     },
     {
-      "operator_id": "nscale",
-      "headline": "What the Partial Collapse of a $45 Billion Anthropic Data Center Signals for the AI Buildout",
-      "source": "Yahoo Finance",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORDNUX0ZrUnAwZklMUC1pY3lfWUUweURieTEwd3JIVkxsWTNMbjNRTE9wR1Q5S2hLdzlsRVpkbDNUTG5UcTlkQ1RPdmFSaGJuY2d6WkowSXF4OVBtY25HaGk0bG5nVER6akVPaVNCQ3ByVEJfZGNIclYtYlRyNW43dnlSWV9LdFhyUFZ0WU0teVVOU1l2X2k4S1JxTGJHei05U1Y4?oc=5",
-      "published_at": "Tue, 22 Dec 2026",
-      "category": "financing_pulled",
-      "severity": "critical"
-    },
-    {
-      "operator_id": "sector",
-      "headline": "Anthropic Agreed to Help Pay Interest on TeraWulf's Bond. It's a Major Bullish Sign for the AI Data Center Trade.",
-      "source": "The Motley Fool",
-      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQYmpHT1NodVdLc0FWeEw2WEMybTFIYlN2eGZPRGdYZ2FxT2dUYWV6eENYd3UzR18yOE1lUHpCWWI4UVM1NE5YRTZ0Wng3a2ZtNnRoNzVyODE5WlVkOUt2bDBVVkg4NFBRYmlOSEs1QnVnT2VwN1pYdHRPTGc2NUlkY2JKUWphS3hzNjZfS0J1T25UbndJd0dBVXhzZ2p5VWQ3MFZQc1hTWG1ZYkhCQ1dFNzNrUmZIbG9faVBpdE5YTEhQRGl0V1UwYXFoMFNHT1lQQ1FJSEUwTDJscGp1MEc0cVpFU0VxMHJiaFE?oc=5",
-      "published_at": "Tue, 22 Dec 2026",
+      "operator_id": "coreweave",
+      "headline": "CoreWeave and Data Center Bonds Slide on Capex and Debt Overhang Concerns",
+      "source": "Morningstar",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNV3NUSXl3MWlnMGVxQVJJdkRJU3JPR2FTbXBTVWFlZUFnTmIyZmc5c3ZEMlNXX2YtZWlMQ1Z1aGFXVGZZVTJVVFEyU1pFc0o1bG5RYjVZXzdkTlBSX1lfci1tQ1ZMblhlTGVab3RRXzBmMFJpdGYwckJSdEJodEFPT2F1eGlJVXlqdklQeXI2S3FCRlQyOUZvejg3dHk?oc=5",
+      "published_at": "Fri, 16 Oct 2026",
       "category": "credit_rating",
       "severity": "warning"
     },
     {
-      "operator_id": "coreweave",
-      "headline": "CoreWeave secures further $4.3 billion credit facility for GPU purchases",
-      "source": "Data Center Dynamics",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNR2xYQXhvMkY5Y1BJWlJMNG5LTkp4d2thWVNpTjVUSWhFaHVDT01MN3Rqa042WkpuYU96N1Bqb0hCckxUU3FvQ2VBeFl0LUd5c1RvaGZXdk0yaFlJQWEwSUVRMTlPYkY2d1FKWTB1X09fbWtLZWMyWEJZYy1pb2RkWEMwdUJJSnJNNUJRY0RiRDBNaTZGUnNJZEVmLUUtcFJFVjBhUlhlbkhRclE4YnpUNkZ5S3E?oc=5",
-      "published_at": "Tue, 15 Dec 2026",
-      "category": "debt_raise",
-      "severity": "neutral"
+      "operator_id": "sector",
+      "headline": "Anthropic Agreed to Help Pay Interest on TeraWulf's Bond. It's a Major Bullish Sign for the AI Data Center Trade.",
+      "source": "Webull",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1yTFM0LWEwS05LYTZsVVJHWDJTZmdFbkg5bTZjcUdhYmhMVEtaTmhESkU0LVRyTnUyWWt2eHpjbkxsSzliczJPZkpaM0V5cG1zQ2hMRWdpcko?oc=5",
+      "published_at": "Wed, 23 Dec 2026",
+      "category": "credit_rating",
+      "severity": "warning"
     },
     {
       "operator_id": "coreweave",
@@ -826,16 +817,25 @@
       "headline": "How Contracts Turn GPUs Into Investment-Grade Debt",
       "source": "Global Data Center Hub",
       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE8tQWY2X0lsQWY4NWhtMU9jUUFZXzF2bU56bkZXWXhuaHBuYVhGS3ZURmZKdVZfV3FSVnQ5Q1ZqdS1pM25ZZ0VKenByMWR0SU1YVGtFS1Q1ckNIaTZhM25pTFNpVWhfSUpYMDBkUkJITVNhYXNRaVUtTlEtVQ?oc=5",
-      "published_at": "Tue, 06 Oct 2026",
+      "published_at": "Mon, 05 Oct 2026",
       "category": "debt_raise",
       "severity": "neutral"
     },
     {
       "operator_id": "lambda",
-      "headline": "Sharon AI and Lambda secure GPU-backed debt funding",
-      "source": "Data Center Dynamics",
-      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxORkg1UzFjWm81OW5XMGhhSEU1Ty0tR0FLYjFxclF0bEpJUEVsUTE0SWZqcmhFZUNnZS1MVmRFa1MwVXVFM0V0TERMQ3RHLTJTSWh4dm1wZ1V2UEJEa1F4UlA5blRYNHlEVFB0NG9CSG0yZEF2N0hadmJkdjk5dDEwOHlqRkY4bWdXcUlwLVhlaDhvbjJQV3hxVlhESQ?oc=5",
-      "published_at": "Fri, 02 Oct 2026",
+      "headline": "Anthropic signs $35 billion Lambda cloud deal: WSJ",
+      "source": "Blockspace Media",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFB5MlM5d2VhM0ctMG9fTDBKZEowempUejd2dDR6WjRaV1F6aTJINEQ2MFlLcDgwZXJ3M1hZWTVZbDJHeFMtRkF2N3diaGRHQkVOWWI0MTYtRkdkZUg0UC1zOWFtQkFyc1drSlotaWVCTXFzLUYtdmVZa1ROT00?oc=5",
+      "published_at": "Tue, 01 Sep 2026",
+      "category": "debt_raise",
+      "severity": "neutral"
+    },
+    {
+      "operator_id": "sector",
+      "headline": "AI Data Center Risk: Demand Isn\u2019t The Problem, Financing Is.",
+      "source": "Real Investment Advice",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZWppVTNpbUNEckpzN3NzWU15QXdrTmZsa2tERUhQeW8xQnhnMHRSWVZWN2hpN014Ukw0Rk9zMW9iRG11c2NDNTREMmdwVUwyZ2J3bHBVejBVQ3JpSVI4MEFXOXU5TmI5dHc0el9DcFRma2NiS1RfN2xISjFhamhSZU82S2I5c1MwVmh2Rzd0RWo3bmpCUllyQnBKUm9BM3J5NzFzcVFpQmg?oc=5",
+      "published_at": "Fri, 25 Dec 2026",
       "category": "debt_raise",
       "severity": "neutral"
     },
@@ -845,15 +845,6 @@
       "source": "Forbes",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPcVV4Z1h0aWtxdG5NUUJtc0Z6UXc1WXZhNGYya0FyT01XbWhGakZCbFM0c0hXNmpGcjN5T2pvQW14MnpVeGFkMmlwTEVyd3F2SEVKVEJBeXhFSU03R2RDYXg3a3FNZWYxRkZlNTRQcjRFbEMzVGw5NUVaaldtUjRFUEpfVEo4aGFOUkhMYlZyM1hYeG0tc2lFUW9qdUxPMXQx?oc=5",
       "published_at": "Mon, 14 Dec 2026",
-      "category": "debt_raise",
-      "severity": "neutral"
-    },
-    {
-      "operator_id": "sector",
-      "headline": "Pay bumps await securitized debt traders after 2026 AI binge",
-      "source": "Asset Securitization Report",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNblh1cFVIdDJaZkRZdG9SQy1LdWV6aU5Jd1YtbzllRmk2VFFPOU9jNWpSSy00RS10ZVp2ZTVsTE9OSWt4TkJHQV9CRUtfQ0t5MVU2RWFhNUV4ODB3bEtiQjVLQmRqR3ZFMkVXZFV5VEJrWWtYTE1kWDdmaGRkQTBsaURHSDdlTXloU2tUMHZsZ0txRU1NazhQbXpMTUZPd09uTnRyTmhmMnRoWkFFWS1xS1ppZw?oc=5",
-      "published_at": "Thu, 24 Dec 2026",
       "category": "debt_raise",
       "severity": "neutral"
     },
@@ -868,19 +859,19 @@
     },
     {
       "operator_id": "hyperscale",
-      "headline": "AI is hungry for energy and debt \u2014 and individual investors could help feed it in 2027",
-      "source": "MarketWatch",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTWtNUlFrLWhPZlJLcFJoNWtKUXdISFJpcTNNY29fZTdBa1IzNzF1NC1Ld0w1dlJINWhfWndqSExfaHd3LTZIWjVtcHMyWHJDR0xoaDc2YkJmcG93ZmJDVC1aSllkNW9JckVoejJlZTZTekdVbVkzVFdodUFmRlJtSkhoSFJGaUF2bzRLUEEyelRZRkFsTWNKSExBajBTNHZlY2k1dl9zZzY5bnBoN2Z1VmF1YnVRdnhLeHVsdzl2MW0wcHZ5VWc?oc=5",
-      "published_at": "Wed, 23 Dec 2026",
-      "category": "debt_raise",
-      "severity": "neutral"
-    },
-    {
-      "operator_id": "hyperscale",
       "headline": "HSBC Sold $300 Million Troubled Data Center Loan at Discount",
       "source": "Bloomberg.com",
       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQeUdDXzVqbUpCb3VibUI5M1JDbWEwcnZFVUdQT05zQWxfNHRIQVkzTUZ4YVhfS2hKSzdkRm1yRzkxaHRkZGxpem1COVNEQk80VFhhSmFqTnNzc2owM0NlUTc1dXoxRE9mNmI1alZUSWh6ZWhFRjVCV0tYSkF0bnBqVUJhY0UxZE9qbjhubXFJMS1wc1g1VWdqZWhkaHQ2UkpkVGZIOGlYeExRbzV1cHNR?oc=5",
       "published_at": "Mon, 16 Nov 2026",
+      "category": "debt_raise",
+      "severity": "neutral"
+    },
+    {
+      "operator_id": "meta",
+      "headline": "News | Nearly $1 billion in Meta-backed data center financing hinges on power approval",
+      "source": "CoStar",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNWDM5MnhSMGFEUnBXekExNkE0UktPbURnQk9IRXNJT1dlYUpwUEZuODU2ckN1U19rbDlSTHlIQlFMdDlaZGpkUnZRY2tYQXJnelRFaGNZYnJOUmhNVHBHb0NXWFFOY1hLOTNQUVozbVhPb2stRGZmQmllaElIQWJiWVlBbWExeGRtVmZzRHVHb0ZrSlMtaVpZdWxFSURUUnlKS0UxeUZNVk5LTlFnZE4xQ3BqZkRScF9EM2pz?oc=5",
+      "published_at": "Thu, 10 Dec 2026",
       "category": "debt_raise",
       "severity": "neutral"
     },
@@ -890,6 +881,15 @@
       "source": "Nasdaq",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPaUl5c3htZTJNLWRmOTZqM2NJMl9uNEpmOWlOZ3EzZ294eVRTSzZud2w5eFVXbEVqbzlhLVRmTi1nVWIyaUxRSkhta1VDMDZOSVZHak91ZTFmTGJuWlJHTmtSNWczRV83bGVDN0RQbHNfc3R1ajlyRTI4MGxTdjRsd0FQZVJoaUlxZTg1SGVZaHVCYVdJeUllUkplckx2aUlVMWMyVjRndWpicFI2SU1YRlM0MUtpa2NnSmc?oc=5",
       "published_at": "Thu, 10 Dec 2026",
+      "category": "capex_expansion",
+      "severity": "positive"
+    },
+    {
+      "operator_id": "lambda",
+      "headline": "Blackstone and Coatue Passed on Lambda Investment, Highlighting Wider Neocloud Woes",
+      "source": "The Information",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNajZlWmxhbkR5YUl5QVFpc0dmZzlmcm01N3ctLUlJQW12ZV95eGRpNTNmWnBXX2JZVTJqdXFpLVYxdEdEOVRHVnRMT21WMUR6WGd5dmw0VzVfOV91dWpJVE9PNFpMQlhXUTRYeU9tbFBMSWFXbjFqMTVDaGJwUFk1SG82WW1fSjhaTm54TnBmR3RTS3BNTVhTOVlXdmM0alhNajFETzYzcmFBenVVWkN3Z1k0TVUxZw?oc=5",
+      "published_at": "Tue, 08 Dec 2026",
       "category": "capex_expansion",
       "severity": "positive"
     }
