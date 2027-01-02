@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01 03:03 UTC",
+  "generated_at": "2027-01-02 02:50 UTC",
   "sources": {
     "equity": "Tiingo EOD / Yahoo Finance (Daily)",
     "sec": "SEC EDGAR data.sec.gov (picard@oxygenre.com)",
@@ -760,21 +760,12 @@
     },
     {
       "operator_id": "nscale",
-      "headline": "Nvidia-backed Nscale halts work on Anthropic data center over funding crunch",
-      "source": "Reuters",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOMFdwQ1hZNjZFSll1OGNwYk90MmV5YnRPX25YMkJjTG5EWXdQSjdqekJocWQwS2ZYbXJVUHN5bXdla1dlbkdBOVdmd0tfSWU2a2tHeEJvMHdPQUM0bHVmajJEQXB6NjlaVUpJb1BoaGh1RF9TU3Y5MkxJazhpcTlNVThxSXV1eUc5LUVnSWQyZ1NkWXJfZmFOWWR5WlhqWVg4R2pxU01KNWctZ2JaYnAxMmppTmZTVFhDN2ZNNw?oc=5",
-      "published_at": "Mon, 14 Dec 2026",
+      "headline": "Nvidia-Backed Data Center Player Nscale Pauses Construction Due To Financing Issues",
+      "source": "The Motley Fool",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNUVZIekFiV3hjOUQ3Tm5xNHZlRnRqOVQ3QW9TaUswVXlhYnZyQnFmLTBoUkZqeV9HMjZfLVlZSmRhX1ZkOTFMQmhNY1o4c2wwZHVhR1QxQ0dRWHBsd3JCUlNyT2ZQNUg3bHBxRXEyRWd5SXMzaW5zeVNlRWVEa1g2bEo2aEtiWGVfNDhsd3JEZmhOMzkzMjNVaUExbHRDRmNLWWVIR1hMWkhMUEU4YUdXRmV2eTVpVWNwMGMwNTBRdGV5ZE1R?oc=5",
+      "published_at": "Fri, 11 Dec 2026",
       "category": "financing_pulled",
       "severity": "critical"
-    },
-    {
-      "operator_id": "coreweave",
-      "headline": "CoreWeave and Data Center Bonds Slide on Capex and Debt Overhang Concerns",
-      "source": "Morningstar",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNV3NUSXl3MWlnMGVxQVJJdkRJU3JPR2FTbXBTVWFlZUFnTmIyZmc5c3ZEMlNXX2YtZWlMQ1Z1aGFXVGZZVTJVVFEyU1pFc0o1bG5RYjVZXzdkTlBSX1lfci1tQ1ZMblhlTGVab3RRXzBmMFJpdGYwckJSdEJodEFPT2F1eGlJVXlqdklQeXI2S3FCRlQyOUZvejg3dHk?oc=5",
-      "published_at": "Fri, 16 Oct 2026",
-      "category": "credit_rating",
-      "severity": "warning"
     },
     {
       "operator_id": "coreweave",
@@ -782,15 +773,6 @@
       "source": "Data Center Dynamics",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNR2xYQXhvMkY5Y1BJWlJMNG5LTkp4d2thWVNpTjVUSWhFaHVDT01MN3Rqa042WkpuYU96N1Bqb0hCckxUU3FvQ2VBeFl0LUd5c1RvaGZXdk0yaFlJQWEwSUVRMTlPYkY2d1FKWTB1X09fbWtLZWMyWEJZYy1pb2RkWEMwdUJJSnJNNUJRY0RiRDBNaTZGUnNJZEVmLUUtcFJFVjBhUlhlbkhRclE4YnpUNkZ5S3E?oc=5",
       "published_at": "Tue, 15 Dec 2026",
-      "category": "debt_raise",
-      "severity": "neutral"
-    },
-    {
-      "operator_id": "coreweave",
-      "headline": "News | CoreWeave gains $4.3 billion in new financing as challenges facing data centers mount",
-      "source": "CoStar",
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPaFVTUWVnaGljYTFyYjFGN0plN2VqQVJ4ajl6V3pZc1hZSjFhSUdyYkk5WU5lTkstckpNSnpvTWhlQUFrSG9jbFVnMkNfbVR5bGx4QzdNd1FtZ09Ca1V6WjgyOHlMdDZLNWktSmFzLW9QWEZIOHRIMjllSzNrWnE1MjEyajQ4TnpYUDVIV2IzX3pTNzBOdU5leXBFUzRZaTJzeFZ4aHJYdTQxTVVhOHVFTFROSHVaUW02dXRJaGJ3b0Y?oc=5",
-      "published_at": "Mon, 14 Dec 2026",
       "category": "debt_raise",
       "severity": "neutral"
     },
@@ -841,15 +823,6 @@
     },
     {
       "operator_id": "sector",
-      "headline": "VanEck Flags Power Bottlenecks and Debt Costs Across AI Data Center Stocks for 2027",
-      "source": "TipRanks",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNbjZ3eC1jVnZEd3oyVkVOeTgzcjgzRGNpak5YR0p0bU1QbFlSbzJXM0lTNEVyQnhXQXQ3NVJ3dVRpZ1E1VldvRUJEdThQdDdvN0NPd1JnNjJ5d1QwODJjVTcwUmpVUjhHWUZPQnRyeGt4c1R0TWI1elE5TGxVNEhLejRVOFRxdnRRRFRhcHQxOXBwMkpBZERVdVNIVHkzcXJza1FTTDZhalFjMW9zUzlVZ3UxTQ?oc=5",
-      "published_at": "Thu, 31 Dec 2026",
-      "category": "debt_raise",
-      "severity": "neutral"
-    },
-    {
-      "operator_id": "sector",
       "headline": "AI Data Center Debt Surges, Raising Risks for Investors",
       "source": "Forbes",
       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPcVV4Z1h0aWtxdG5NUUJtc0Z6UXc1WXZhNGYya0FyT01XbWhGakZCbFM0c0hXNmpGcjN5T2pvQW14MnpVeGFkMmlwTEVyd3F2SEVKVEJBeXhFSU03R2RDYXg3a3FNZWYxRkZlNTRQcjRFbEMzVGw5NUVaaldtUjRFUEpfVEo4aGFOUkhMYlZyM1hYeG0tc2lFUW9qdUxPMXQx?oc=5",
@@ -858,11 +831,11 @@
       "severity": "neutral"
     },
     {
-      "operator_id": "oracle",
-      "headline": "Oracle Borrowing Up To $16 Billion to Buy OpenAI\u2019s Jalape\u00f1o Chips",
-      "source": "The Information",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeUdsWUdFS294cnRnYno1UkFrc0xqQTJpbzhNWlRWaUs2bmdiSjhEVDc4QVVNcXFwMGtRVFRPOGEyVFZIRW5mTUVqR0FMWHM0T0c1MFJVcVVzWS1RM1lHaUZpRDRkRzJRa1VfNVBVX2tHMG8yT0lNbmdMeVJPbHJISnFfdmFNVlZoeWQ2WDV6M013b3BhV28wZmVR?oc=5",
-      "published_at": "Wed, 30 Dec 2026",
+      "operator_id": "sector",
+      "headline": "The debt market is slamming the brakes on the AI trade",
+      "source": "Business Insider",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPY0h3dUpVakh2Qlp4OGVWQi1mSElqS1Uyc3cycVJ1WVJvV1I0ZkN5YmdUbE1EMGxtNThJY1ZOVF91aWNDaml1VTZCdjVhd3Jzb2tUTkZoVE93MDhJaXdzMEo4N1oxZFA5TWhwNkFCZm5DcW11Y1VqRTduazFxTnhfX0JTTWV3bmp2aFFN?oc=5",
+      "published_at": "Fri, 11 Dec 2026",
       "category": "debt_raise",
       "severity": "neutral"
     },
@@ -871,6 +844,15 @@
       "headline": "How much does it take to build a data center for Meta? One developer is issuing $1.49 billion in debt",
       "source": "Fortune",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbXN5VUlKQmoxbjktRGNpczVXMGhaWk0xclpISVcyTXp5WC1yS3hfdldzYV9YYWFtaF9CS0V1Z0ZURnpSUThpRTEtY3lidlpGVzlWWDFELUVydGlVTFh4ZXI1M1htQUpzN25jemVWcV9LTDZZWGhHUy1nS2NnZGZ1T2ln?oc=5",
+      "published_at": "Thu, 10 Dec 2026",
+      "category": "debt_raise",
+      "severity": "neutral"
+    },
+    {
+      "operator_id": "meta",
+      "headline": "News | Nearly $1 billion in Meta-backed data center financing hinges on power approval",
+      "source": "CoStar",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNWDM5MnhSMGFEUnBXekExNkE0UktPbURnQk9IRXNJT1dlYUpwUEZuODU2ckN1U19rbDlSTHlIQlFMdDlaZGpkUnZRY2tYQXJnelRFaGNZYnJOUmhNVHBHb0NXWFFOY1hLOTNQUVozbVhPb2stRGZmQmllaElIQWJiWVlBbWExeGRtVmZzRHVHb0ZrSlMtaVpZdWxFSURUUnlKS0UxeUZNVk5LTlFnZE4xQ3BqZkRScF9EM2pz?oc=5",
       "published_at": "Thu, 10 Dec 2026",
       "category": "debt_raise",
       "severity": "neutral"
@@ -885,13 +867,31 @@
       "severity": "neutral"
     },
     {
-      "operator_id": "meta",
-      "headline": "News | Nearly $1 billion in Meta-backed data center financing hinges on power approval",
-      "source": "CoStar",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNWDM5MnhSMGFEUnBXekExNkE0UktPbURnQk9IRXNJT1dlYUpwUEZuODU2ckN1U19rbDlSTHlIQlFMdDlaZGpkUnZRY2tYQXJnelRFaGNZYnJOUmhNVHBHb0NXWFFOY1hLOTNQUVozbVhPb2stRGZmQmllaElIQWJiWVlBbWExeGRtVmZzRHVHb0ZrSlMtaVpZdWxFSURUUnlKS0UxeUZNVk5LTlFnZE4xQ3BqZkRScF9EM2pz?oc=5",
-      "published_at": "Thu, 10 Dec 2026",
+      "operator_id": "oracle",
+      "headline": "Oracle Reportedly Seeks $16B Loan To Buy OpenAI\u2019s AI Chips After Saying No More Capital Raises Till 2030 \u2013 ORCL Stock Heads For Worst Year Since 2001",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbWtBdWhsdDltaUdObFVUeGFPaFpDYVR0a2NGaE5RN05naUpXa1B4Rkd3YzBqZGxNbWlsd1JZckJjWVdNVFJDbk0xdnQzRDg5SVFmY3pneDVXeXRyN0FELWZFUEFCeWFqRmhIZzBhNmFWYlZBYm5CUEJROTdoUEZMaFlmeUZTM1dhb2MzWTAtODdJRTZ3WjRKQVNaMDY?oc=5",
+      "published_at": "Wed, 30 Dec 2026",
       "category": "debt_raise",
       "severity": "neutral"
+    },
+    {
+      "operator_id": "hyperscale",
+      "headline": "HSBC Sold $300 Million Troubled Data Center Loan at Discount",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQeUdDXzVqbUpCb3VibUI5M1JDbWEwcnZFVUdQT05zQWxfNHRIQVkzTUZ4YVhfS2hKSzdkRm1yRzkxaHRkZGxpem1COVNEQk80VFhhSmFqTnNzc2owM0NlUTc1dXoxRE9mNmI1alZUSWh6ZWhFRjVCV0tYSkF0bnBqVUJhY0UxZE9qbjhubXFJMS1wc1g1VWdqZWhkaHQ2UkpkVGZIOGlYeExRbzV1cHNR?oc=5",
+      "published_at": "Mon, 16 Nov 2026",
+      "category": "debt_raise",
+      "severity": "neutral"
+    },
+    {
+      "operator_id": "coreweave",
+      "headline": "One Stock Surged 464% on AI Memory While CoreWeave Bled 28%\u2014Retail Bought the Wrong Side of the Data Center",
+      "source": "Yahoo Finance",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPU2ZhSHoycy1GWGFUQ1BTdHJKR1ZiYnhrYnRaV1hNY3ZsTnJMa3JBSUxnZTRaUnlUeTA0RXhhb1hjREdHejBKV2hqellnRGRzQTlwbUd5Y0JJWTdrTGF0emNyTkt3YkxfZHhBVXU1dy1ua1pUSTh3TmJzS2QyN0k2S0JnS0xQUU93cTNoR2x3Y21Mdw?oc=5",
+      "published_at": "Fri, 01 Jan 2027",
+      "category": "capex_expansion",
+      "severity": "positive"
     }
   ]
 }
